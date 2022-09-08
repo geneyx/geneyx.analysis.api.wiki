@@ -14,7 +14,7 @@ POST
 *** Payload:
 JSON Structure
 
-
+*** Table:
 |Category|    Parameter  |          		Description     |		Required|
 |---||---||---||---|
 |Auth|        ApiUserId|            		The API user Id  |   	Yes|
@@ -22,23 +22,13 @@ JSON Structure
 |Sample|		sampleSn					|The VCF serial ID|		Yes|
 
 *** Example
+
 #+BEGIN_QUOTE
 {
-
-#+END_QUOTE
-#+BEGIN_QUOTE
      "ApiUserKey": "enter api key",
-
-#+END_QUOTE
-#+BEGIN_QUOTE
      "ApiUserId": "enter api ID",
-
-#+END_QUOTE
-#+BEGIN_QUOTE
      "sampleSn": "Sample3b",
 
-#+END_QUOTE
-#+BEGIN_QUOTE
 }
 #+END_QUOTE
 
