@@ -1,1 +1,0 @@
-[GetVcfSampleCoverage.md](https://github.com/geneyx/geneyx.analysis.api/files/9530874/GetVcfSampleCoverage.md)
