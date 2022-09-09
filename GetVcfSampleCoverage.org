@@ -23,14 +23,13 @@ JSON Structure
 
 *** Example
 
-#+BEGIN_QUOTE
+#+BEGIN_Example
 {
      "ApiUserKey": "enter api key",
      "ApiUserId": "enter api ID",
      "sampleSn": "Sample3b",
-
 }
-#+END_QUOTE
+#+END_Example
 
 
 *** Response 
