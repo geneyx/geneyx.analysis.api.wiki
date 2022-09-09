@@ -1,5 +1,5 @@
 *** GetVcfSampleQcData
-The get vcf sample qc data API is used for retrieving the vcf qc statistics.  
+The get vcf sample qc data API is used for retrieving the vcf qc statistics. Sample must have coverage statistics available. 
 
 *** URL:
 https://analysis.geneyx.com/api/GetVcfSampleQcData
@@ -25,7 +25,7 @@ JSON Structure
 {
     "ApiUserKey": "enter api key",
     "ApiUserId": "enter api ID",
-    "sampleSn": "Sample3b",
+    "sampleSn": "Sample3b"
 }
 #+END_Example
 *** Response 
