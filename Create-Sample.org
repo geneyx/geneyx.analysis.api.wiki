@@ -9,7 +9,7 @@ To run this code, you will need to navigate to https://github.com/geneyx/geneyx.
 There is a green icon for Code. Select the icon and click Download Zip. Extract the files, then navigate 
 to the script directory. 
 
-The scripts directory contains:
+The [[https://github.com/geneyx/geneyx.analysis.api/tree/main/scripts]] directory contains:
 
 - ga.config.yml
 - ga_uploadSample.py
