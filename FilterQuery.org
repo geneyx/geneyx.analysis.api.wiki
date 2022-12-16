@@ -15,9 +15,14 @@
 |		|	CODON	|	#CODON	|	Codon change 	|	String	|	 'ggC/ggT'	|	#CODON=='ggC/ggT'	|	|
 |		|	DBSNP	|	#RS_NUMBER	|	Known identifier (dbSNP RSID)	|	String	|	 'rs746751083'	|	#RS_NUMBER=='rs746751083'	|	|
 |		|	DBSNP VERSION	|	#DBVER	|	The earliest dbSNP version which included the variant	|	Interger	|	144	|	#DBVER>144	|	|
+|		|	RMSK	|	#RMSK	|	Percentage of bases overlapping genomic repeats	|	Float (0-100)	|	10	|	#RMSK>10	|	|
+|		|	PAF	|	#PAF	|	Phenotype Allele Frequency 	|	Float	|	10	|	#PAF>10	|	|
+|		|	MOTHER_AFF	|	#MOTHER_AFF	|	Affection status in Mother 	|	String	|	'Unkown','Affected','Unaffected'	|	#MOTHER_AFF=='Affected'	|	|
+|		|	FATHER_AFF	|	#FATHER_AFF	|	Affection status in Father 	|	String	|	'Unkown','Affected','Unaffected'	|	#FATHER_AFF=='Affected'	|	|
 |	ACMG	|	ACMG	|	#ACMG	|	ACMG Classification	|	String	|	 'Pathogenic', 'Likely Pathogenic', 'Variant of Unknown Significance', 'Likely Benign', 'Benign'	|	#ACMG=='Pathogenic'|	|
 |		|		|	#ACMGLEVEL	|	The ACMG class level in number	|	integer	|	"Benign': 1,'Likely benign': 2,'Uncertain significance': 3,'Uncertain-significance': -3,'Likely pathogenic': 4,'Pathogenic': 5,'0': 0"	|	#ACMGLEVEL==1	|	|
 |		|	DOM/REC	|	#ACMG_REC_DOM_LEVEL	|	The MAX acmg level between REC/DOM - for fast track only	|	integer	|	1	|	#ACMG_REC_DOM_LEVEL>1	|	|
+|		|	INT_DOMAIN	|	#INT_DOMAIN	|	Interger Domain	|	integer	|	1	|	#INT_DOMAIN>1	|	|
 |	VARIANT CALLING Q&R	|	Q&R	|	#QR_Score	|	"Classifies calls by quality. Low = coverage < 10x and GQ < 15; Med = coverage < 20x and GQ < 50; High = coverage >20x and GQ = 50."	| String	|	 'High', 'Med', 'Low'	|	#QR_Score=='High'	| 
 |		|	DEPTH	|	#DEPTH	|	Read depth (total reads)	|	Interger	|	50	|	#DEPTH>50	|	|
 |		|	DP2	|	#DP2	|	Read Depth (Ref/Alt)	|	String	|	 '12,24'	|	#DP2=='12,24'	|	|
@@ -57,10 +62,20 @@
 |		|	UNIPROT	|	#UNIPROT_ACC|	The Universal Protein Resource (UniProt) is a comprehensive resource for protein sequence and annotation data. The entry is the accession of the protein.	|	String	|	 'P07602'	|	"#UNIPROT_ACC=='P07602'|	|
 |		|	ADA SCORE	|	#ADA_SCORE	|	Ensembl prediction score based on ada-boost. Ranges 0 to 1. The larger the score the higher probability the scSNV will affect splicing. The suggested cutoff for a binary prediction (affecting splicing vs. not affecting splicing) is 0.6.	|	Integer	|	 0.1	|	#ADA_SCORE>0.1	|	|
 |		|	RF SCORE	|	#RF_SCORE|	Ensembl prediction score based on random forests. Ranges 0 to 1. The larger the score the higher probability the scSNV will affect splicing. The suggested cutoff for a binary prediction (affecting splicing vs. not affecting splicing) is 0.6.	|	Interger	|	0.5	|	#RF_SCORE>0.5"	|	|
+|		|	LEN	|	#SV_LEN	|	The CNV/SV length	|	Interger	|	123|	#SV_LEN>123	|	|
+|		|	%RMSK	|	#SV_RSML_PERCENT	|	The percentage of bases overlapping genomic repeats	|	Float (0-100)	|	10|	#SV_RSML_PERCENT>10	|	|
+|		|	M.EXONS	|	#SV_EXONS	|	Maximum nuber of exons affected within genes by this CNV	|	Interger	|	10|	#SV_EXONS>10	|	|
+|		|	ENHS	|	#SV_ENHANCERS	|	Number of enhancers affected by this CNV	|	Interger	|	10|	#SV_ENHANCERS>1	|	|
+|		|	GENES	|	#SV_GENES	|	Number of genes affected by this CNV	|	Interger	|	10|	#SV_GENES>1	|	|
+|		|	MAX AF (GAIN)	|	#SV_MAX_AF_GAIN	|	Maximum allele frequency for duplications in reference populations	|	Interger (<100)	|	10|	#SV_MAX_AF_GAIN	<10	|	|
+|		|	MAX AF (LOSS)	|	#SV_MAX_AF_LOSS	|	Maximum allele frequency for deletions in reference populations	|	Interger (<100)	|	10|	#SV_MAX_AF_LOSS	<10	|	|
 |	FREQUENCY 	|	MAX AF(%)	|	#MAX_AF	|	Maximum observed allele frequency in 1000 Genomes, ESP and gnomAD 	|	Interger	|	1	|	#MAX_AF>1	|	|
 |		|	#HOM	|	#HOM_TOTAL	|	The count of samples with this homozygous allele in gnomAD	|	Interger	|	10	|	#HOM_TOTAL<10	|	|
 |		|	#HET	|	#HET_TOTAL	|	The count of samples with this heterozygous allele in gnomAD 	|	Interger	|	2	|	N/A	|	|
 |		|	#HEM	|	#HEM_TOTAL	|	The count of samples with this hemizygous allele in gnomAD 	|	Interger	|	3	|	#HEM_TOTAL>3	|	|
+|		|	MitoMap AF (%)	|	#MM_AF	|	The allele frequency of the variant in MitoMap 	|	Float (0-100)	|	.2	|	#MM_AF>.2	|	|
+|		|	Internal Allele Frequency in WGS(%)	|	#INT_WGS_AF	|	Internal allele frequency of this variant in WGS 	|	Float (0-100)	|	.2	|	#INT_WGS_AF>.2	|	|
+|		|	Internal Allele Frequency in WES(%)	|	#INT_WES_AF	|	Internal allele frequency of this variant in WES 	|	Float (0-100)	|	.2	|	#INT_WES_AF>.2	|	|
 |		|	1K GENOME AF (%)	|	#1000GP1_AF	|	The allele frequency of the variant in 1000 Genome 	|	Interger	|	.2	|	#1000GP1_AF>.2	|	|
 |		|	ESP AFRICAN AF (%)	|	#ESP6500_AA_AF	|	The allele frequency of the variant in ESP (Exome Sequencing Project) African Americans population 	|	Interger	|	.3	|	#ESP6500_AA_AF>.3	|	|
 |		|	ESP EUROPEAN AF (%)	|	#ESP6500_EA_AF	|	The allele frequency of the variant in ESP (Exome Sequencing Project) European population	|	Interger	|	.4	|	#ESP6500_EA_AF>.4	|	|
