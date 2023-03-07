@@ -41,6 +41,13 @@ JSON Structure
   "ProbandSampleId": "Example1",
   "ApiUserId": "xxx",
   "ApiUserKey": "xxx",
+  "AssociatedSamples": [ 
+     {
+        "Relation": "Mother",
+	"SampleId": "Example2",
+	"Affected": "Unaffected"
+     }
+  ]
 }
 #+END_Example
 
