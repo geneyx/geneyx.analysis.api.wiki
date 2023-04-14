@@ -1,4 +1,4 @@
-#API Workflow
+##API Workflow
 
 The API feature allows an account to automate sample workflows by pushing and pulling patient metadata from LIMS and EHR systems to and from Geneyx. 
 
