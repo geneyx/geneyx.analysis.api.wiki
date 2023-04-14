@@ -1,0 +1,1 @@
+This API allows the user to upload patient/subject information prior to a VCF sample being uploaded.
