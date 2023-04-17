@@ -1,6 +1,6 @@
 *** API Workflow
 
-The API feature allows an account to automate sample workflows by pushing and pulling patient metadata from LIMS and EHR systems to and from Geneyx. This directory contains all of the scripts, with details of each field. Additionally, a collection of the scripts is available [[https://github.com/geneyx/geneyx.analysis.api]]: 
+The API feature allows an account to automate sample workflows by pushing and pulling patient metadata from LIMS and EHR systems to and from Geneyx. This directory contains all of the scripts, with details of each field. Additionally, a collection of the scripts is available here: [[https://github.com/geneyx/geneyx.analysis.api]]: 
 
 If you want to use an example API platform, a pubic source can be downloaded here: https://www.postman.com/. 
 
