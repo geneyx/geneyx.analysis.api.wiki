@@ -1,8 +1,8 @@
-***  Patient			
+***  CreatePatient			
 This API allows the user to upload patient/subject information prior to a VCF sample being uploaded. 			
 			
 *** URL:			
-https://analysis.geneyx.com/api/Patient			
+https://analysis.geneyx.com/api/CreatePatient			
 *** Action:			
 POST			
 *** Payload:			
