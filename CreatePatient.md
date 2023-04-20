@@ -1,1 +1,0 @@
-This API used to create a new patient in Geneyx Analysis (use the same API to update an existing patient, providing a serial number of that patient)
