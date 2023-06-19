@@ -1,5 +1,5 @@
 ***  CreatePatient			
-This API allows the user to upload patient/subject information prior to a VCF sample being uploaded. 			
+This API allows the user to upload patient/subject information prior to a VCF sample being uploaded. If you would like to load the patient data using a JSON file, please use the command line feature available here: https://github.com/geneyx/geneyx.analysis.api/tree/main/scripts. 		
 			
 *** URL:			
 https://analysis.geneyx.com/api/Patient			
