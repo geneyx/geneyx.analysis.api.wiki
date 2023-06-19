@@ -15,8 +15,8 @@ JSON Structure
 |           |ApiUserKey     		|The API user key             																			|Yes
 |Subject	|SubjectId  			|The Subject ID																							|Yes
 |			|RecordDate				|Date record was recorded.																				|Yes
-|			|Description			|Clinical description.																					|Yes
-|			|PhenotypeCodes			|Human Phenotype, or free search terms																	|Yes
+|			|Description			|Clinical description.																					|No
+|			|PhenotypeCodes			|Human Phenotype, or free search terms																	|No
 			
 *** Request	
 #+BEGIN_Example		
