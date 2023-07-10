@@ -19,6 +19,13 @@ JSON Structure
 |Auth      | ApiUserId      |      		The API user Id     |	Yes
 |          | ApiUserKey     |      		The API user key    |	Yes
 |Sample		|sampleSn		|			The vcf serial ID	|	Yes
+|          | FailedReadsNum  | Number of reads that failed               |    Yes      |
+|          | MappedReadsNum  | Number of mapped reads              |   Yes       |
+|          | PairedReadsNum  | Number of paired reads                |      Yes    |
+|          | MeanCoverage    | Mean sample coverage             |     Yes     |
+|          | Percent5x       | Percent coverage at 5X             |   Yes       |
+|          | Percent20x      | Percent Coverage at 20X             |   Yes       |
+|          | Percent50x      | Percent Coverage at 50X              |    Yes      |
 
 *** Example
 #+BEGIN_Example
