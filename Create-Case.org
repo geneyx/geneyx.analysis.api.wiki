@@ -23,7 +23,7 @@ JSON Structure
 |			|GeneList					|A gene list to assocaite with the case. 																	|No
 |			|ProtocolId					|The protocol ID to create the case from. 																	|Yes
 |Subject	|	SubjectId				|	An existing subject ID. 																				|	Yes
-|Sample		|ProbandSampleId			|	Same as the name given to the VCF file (SampleSerialNumber, sampleId) 									|	Yes
+|Sample		|ProbandSampleId			|	Same as the name given to the VCF file (SampleSerialNumber, sampleId) 									|	No
 |			|AssociatedSamples			|Each array shall have: Relation-sample relation, SampleId-sample Id, Affected- affect indication. 			|No
 |Assignment	|AssignedToUserId			|The user Id the case is assigned to. 																		|No
 |			|AssignedToFullName			|The full name of the user the case is assigned to. 														|	No
