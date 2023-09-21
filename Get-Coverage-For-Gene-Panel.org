@@ -1,0 +1,40 @@
+***  GetCoverageForGenePanel’
+Geneyx now supports the ability to download the full coverage profile for a given sample that was processed from the secondary pipeline using a specified gene panel. A gene panel must first be created in the Gene Panel directory in the settings dialog. The files are accessible using the following API infrastructure and the output will be in JSON format. 
+
+*** URL:
+https://analysis.geneyx.com/api/GetCoverageForGenePanel
+
+*** Action:
+POST
+*** Payload:
+JSON Structure
+
+*** Requirements:
+ 
+|Category   | Parameter            		|Description              																					|Required
+|Auth       | apiUserId            		|The API user Id              																				|Yes
+|           | apiUserKey           		|The API user key             																				|Yes
+|Sample		|sampleSn			|	Same as the name given to the VCF file (SampleSerialNumber, sampleId) 									|	Yes
+|		|genePanelSn			|	Gene Panel ID 									|	Yes
+
+			
+			
+*** Request
+#+BEGIN_Example
+{
+  "apiUserId": "enter api user ID
+  "apiUserKey": "enter api user key",
+  "sampleSn": "DNA23645_S.dragen.wgs.grch37.20230920-125748",
+  "genePanelSn": "CHD7"
+}
+
+#+END_Example
+
+*** Response
+{
+    "Code": "success",
+    "Data": "{\"Genes\":{\"CHD7\":{\"Chromosome\":\"chr8\",\"Exons\":[{\"StartPosition\":61653991,\"EndPosition\":61655656,\"MeanCoverage\":38.67,\"MinCoverage\":24,\"MaxCoverage\":53,\"BasesBelow10\":0,\"ExonLen\":1666},{\"StartPosition\":61693558,\"EndPosition\":61693989,\"MeanCoverage\":48.4,\"MinCoverage\":38,\"MaxCoverage\":59,\"BasesBelow10\":0,\"ExonLen\":432},{\"StartPosition\":61707544,\"EndPosition\":61707686,\"MeanCoverage\":35.97,\"MinCoverage\":31,\"MaxCoverage\":39,\"BasesBelow10\":0,\"ExonLen\":143},{\"StartPosition\":61712946,\"EndPosition\":61713084,\"MeanCoverage\":37.03,\"MinCoverage\":32,\"MaxCoverage\":43,\"BasesBelow10\":0,\"ExonLen\":139},{\"StartPosition\":61714086,\"EndPosition\":61714152,\"MeanCoverage\":42.55,\"MinCoverage\":40,\"MaxCoverage\":45,\"BasesBelow10\":0,\"ExonLen\":67},{\"StartPosition\":61720775,\"EndPosition\":61720831,\"MeanCoverage\":37.95,\"MinCoverage\":33,\"MaxCoverage\":41,\"BasesBelow10\":0,\"ExonLen\":57},{\"StartPosition\":61728945,\"EndPosition\":61729060,\"MeanCoverage\":42.7,\"MinCoverage\":38,\"MaxCoverage\":47,\"BasesBelow10\":0,\"ExonLen\":116},{\"StartPosition\":61732565,\"EndPosition\":61732649,\"MeanCoverage\":38.51,\"MinCoverage\":32,\"MaxCoverage\":42,\"BasesBelow10\":0,\"ExonLen\":85},{\"StartPosition\":61734348,\"EndPosition\":61734486,\"MeanCoverage\":34.47,\"MinCoverage\":27,\"MaxCoverage\":41,\"BasesBelow10\":0,\"ExonLen\":139},{\"StartPosition\":61734582,\"EndPosition\":61734704,\"MeanCoverage\":39.76,\"MinCoverage\":33,\"MaxCoverage\":47,\"BasesBelow10\":0,\"ExonLen\":123},{\"StartPosition\":61735061,\"EndPosition\":61735305,\"MeanCoverage\":33.17,\"MinCoverage\":28,\"MaxCoverage\":43,\"BasesBelow10\":0,\"ExonLen\":245},{\"StartPosition\":61736398,\"EndPosition\":61736575,\"MeanCoverage\":42.2,\"MinCoverage\":31,\"MaxCoverage\":50,\"BasesBelow10\":0,\"ExonLen\":178},{\"StartPosition\":61741221,\"EndPosition\":61741365,\"MeanCoverage\":38.62,\"MinCoverage\":35,\"MaxCoverage\":43,\"BasesBelow10\":0,\"ExonLen\":145},{\"StartPosition\":61742880,\"EndPosition\":61743136,\"MeanCoverage\":43.46,\"MinCoverage\":36,\"MaxCoverage\":51,\"BasesBelow10\":0,\"ExonLen\":257},{\"StartPosition\":61748631,\"EndPosition\":61748842,\"MeanCoverage\":47.75,\"MinCoverage\":38,\"MaxCoverage\":53,\"BasesBelow10\":0,\"ExonLen\":212},{\"StartPosition\":61749375,\"EndPosition\":61749571,\"MeanCoverage\":37.58,\"MinCoverage\":31,\"MaxCoverage\":46,\"BasesBelow10\":0,\"ExonLen\":197},{\"StartPosition\":61750226,\"EndPosition\":61750394,\"MeanCoverage\":38.49,\"MinCoverage\":33,\"MaxCoverage\":43,\"BasesBelow10\":0,\"ExonLen\":169},{\"StartPosition\":61750634,\"EndPosition\":61750814,\"MeanCoverage\":37.52,\"MinCoverage\":32,\"MaxCoverage\":46,\"BasesBelow10\":0,\"ExonLen\":181},{\"StartPosition\":61754202,\"EndPosition\":61754313,\"MeanCoverage\":45.23,\"MinCoverage\":37,\"MaxCoverage\":52,\"BasesBelow10\":0,\"ExonLen\":112},{\"StartPosition\":61754405,\"EndPosition\":61754611,\"MeanCoverage\":34.75,\"MinCoverage\":27,\"MaxCoverage\":41,\"BasesBelow10\":0,\"ExonLen\":207},{\"StartPosition\":61757422,\"EndPosition\":61757622,\"MeanCoverage\":29.24,\"MinCoverage\":23,\"MaxCoverage\":37,\"BasesBelow10\":0,\"ExonLen\":201},{\"StartPosition\":61757808,\"EndPosition\":61757968,\"MeanCoverage\":48.34,\"MinCoverage\":37,\"MaxCoverage\":56,\"BasesBelow10\":0,\"ExonLen\":161},{\"StartPosition\":61761073,\"EndPosition\":61761163,\"MeanCoverage\":52.7,\"MinCoverage\":46,\"MaxCoverage\":59,\"BasesBelow10\":0,\"ExonLen\":91},{\"StartPosition\":61761609,\"EndPosition\":61761713,\"MeanCoverage\":40.86,\"MinCoverage\":38,\"MaxCoverage\":44,\"BasesBelow10\":0,\"ExonLen\":105},{\"StartPosition\":61763051,\"EndPosition\":61763181,\"MeanCoverage\":44.99,\"MinCoverage\":41,\"MaxCoverage\":49,\"BasesBelow10\":0,\"ExonLen\":131},{\"StartPosition\":61763590,\"EndPosition\":61763663,\"MeanCoverage\":28.81,\"MinCoverage\":26,\"MaxCoverage\":34,\"BasesBelow10\":0,\"ExonLen\":74},{\"StartPosition\":61763820,\"EndPosition\":61763878,\"MeanCoverage\":37.27,\"MinCoverage\":34,\"MaxCoverage\":40,\"BasesBelow10\":0,\"ExonLen\":59},{\"StartPosition\":61764577,\"EndPosition\":61764806,\"MeanCoverage\":39.13,\"MinCoverage\":33,\"MaxCoverage\":44,\"BasesBelow10\":0,\"ExonLen\":230},{\"StartPosition\":61765056,\"EndPosition\":61765265,\"MeanCoverage\":30.18,\"MinCoverage\":27,\"MaxCoverage\":36,\"BasesBelow10\":0,\"ExonLen\":210},{\"StartPosition\":61765387,\"EndPosition\":61766059,\"MeanCoverage\":39.66,\"MinCoverage\":28,\"MaxCoverage\":53,\"BasesBelow10\":0,\"ExonLen\":673},{\"StartPosition\":61766921,\"EndPosition\":61767082,\"MeanCoverage\":31.14,\"MinCoverage\":26,\"MaxCoverage\":42,\"BasesBelow10\":0,\"ExonLen\":162},{\"StartPosition\":61768533,\"EndPosition\":61768761,\"MeanCoverage\":40.45,\"MinCoverage\":33,\"MaxCoverage\":47,\"BasesBelow10\":0,\"ExonLen\":229},{\"StartPosition\":61769003,\"EndPosition\":61769447,\"MeanCoverage\":40.09,\"MinCoverage\":32,\"MaxCoverage\":52,\"BasesBelow10\":0,\"ExonLen\":445},{\"StartPosition\":61773462,\"EndPosition\":61773684,\"MeanCoverage\":36.27,\"MinCoverage\":31,\"MaxCoverage\":45,\"BasesBelow10\":0,\"ExonLen\":223},{\"StartPosition\":61774754,\"EndPosition\":61774895,\"MeanCoverage\":45.44,\"MinCoverage\":38,\"MaxCoverage\":51,\"BasesBelow10\":0,\"ExonLen\":142},{\"StartPosition\":61775106,\"EndPosition\":61775211,\"MeanCoverage\":39.57,\"MinCoverage\":34,\"MaxCoverage\":44,\"BasesBelow10\":0,\"ExonLen\":106},{\"StartPosition\":61777574,\"EndPosition\":61778492,\"MeanCoverage\":41.66,\"MinCoverage\":26,\"MaxCoverage\":53,\"BasesBelow10\":0,\"ExonLen\":919}]}}}",
+    "Info": null,
+    "MoreInfo": null,
+    "NeedEval": false
+}
