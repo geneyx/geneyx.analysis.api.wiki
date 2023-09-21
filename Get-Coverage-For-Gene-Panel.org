@@ -1,4 +1,4 @@
-***  GetCoverageForGenePanel’
+***  Get Coverage For Gene Panel
 Geneyx now supports the ability to download the full coverage profile for a given sample that was processed from the secondary pipeline using a specified gene panel. A gene panel must first be created in the Gene Panel directory in the settings dialog. The files are accessible using the following API infrastructure and the output will be in JSON format. 
 
 *** URL:
