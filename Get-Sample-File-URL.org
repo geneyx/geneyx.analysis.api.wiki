@@ -1,5 +1,5 @@
 ***  GetSampleFileURL
-Geneyx now supports the ability to download the BAM and BAI files of a given sample that was processed from the secondary implemented within Geneyx. The files are accessible using the following API infrastructure. It is important to note that this functionality is subject to fees associated with bandwidth consumption, and should be discussed with your sales representative. 
+Geneyx now supports the ability to download the BAM, BAI, and QcMetrics files of a given sample that was processed from the secondary implemented within Geneyx. The files are accessible using the following API infrastructure. This API will provide a URL that will enable download of the requested file. It is important to note that this functionality is subject to fees associated with bandwidth consumption, and should be discussed with your sales representative. 
 
 *** URL:
 https://analysis.geneyx.com/api/GetSampleFileURL
@@ -15,7 +15,7 @@ JSON Structure
 |Auth       | apiUserId            		|The API user Id              																				|Yes
 |           | apiUserKey           		|The API user key             																				|Yes
 |Sample		|sampleSn			|	Same as the name given to the VCF file (SampleSerialNumber, sampleId) 									|	Yes
-|		|fileType			|	BAM or BAI 									|	Yes
+|		|fileType			|	BAM, BAI, or QcMetrics									|	Yes
 
 			
 			
