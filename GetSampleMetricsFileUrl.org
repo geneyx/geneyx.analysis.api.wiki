@@ -17,10 +17,10 @@ JSON Structure
 |Sample		|sampleSn			|	Same as the name given to the VCF file (SampleSerialNumber, sampleId) 									|	Yes
 
 *** Output Metrics
-The mapping_metrics information can be found here: https://support.illumina.com/help/DRAGEN_Germline_Pipeline_v337_OLH_1000000083701/content/source/informatics/apps/mapalignmetrics_swbs_appdraggp.htm
+The mapping_metrics information can be found here: [[https://support.illumina.com/help/DRAGEN_Germline_Pipeline_v337_OLH_1000000083701/content/source/informatics/apps/mapalignmetrics_swbs_appdraggp.htm]]
 
 The vc_metrics information can be found here:
-https://support.illumina.com/help/DRAGEN_Germline_Pipeline_v337_OLH_1000000083701/content/source/informatics/dragen/softwarevarcal_appdrag.htm			
+[[https://support.illumina.com/help/DRAGEN_Germline_Pipeline_v337_OLH_1000000083701/content/source/informatics/dragen/softwarevarcal_appdrag.htm]]			
 			
 *** Request
 #+BEGIN_Example
