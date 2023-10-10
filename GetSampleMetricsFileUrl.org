@@ -25,7 +25,7 @@ The vc_metrics information can be found here:
 *** Request
 #+BEGIN_Example
 {
-  "apiUserId": "enter api user ID
+  "apiUserId": "enter api user ID"
   "apiUserKey": "enter api user key",
   "sampleSn": "10230396_S29_L001.dragen.wes.grch37.20230811-162804",
 }
