@@ -33,7 +33,385 @@ JSON Structure
 *** Response
 {
     "Code": "success",
-    "Data": "{\"Genes\":{\"CHD7\":{\"Chromosome\":\"chr8\",\"Exons\":[{\"StartPosition\":61653991,\"EndPosition\":61655656,\"MeanCoverage\":38.67,\"MinCoverage\":24,\"MaxCoverage\":53,\"BasesBelow10\":0,\"ExonLen\":1666},{\"StartPosition\":61693558,\"EndPosition\":61693989,\"MeanCoverage\":48.4,\"MinCoverage\":38,\"MaxCoverage\":59,\"BasesBelow10\":0,\"ExonLen\":432},{\"StartPosition\":61707544,\"EndPosition\":61707686,\"MeanCoverage\":35.97,\"MinCoverage\":31,\"MaxCoverage\":39,\"BasesBelow10\":0,\"ExonLen\":143},{\"StartPosition\":61712946,\"EndPosition\":61713084,\"MeanCoverage\":37.03,\"MinCoverage\":32,\"MaxCoverage\":43,\"BasesBelow10\":0,\"ExonLen\":139},{\"StartPosition\":61714086,\"EndPosition\":61714152,\"MeanCoverage\":42.55,\"MinCoverage\":40,\"MaxCoverage\":45,\"BasesBelow10\":0,\"ExonLen\":67},{\"StartPosition\":61720775,\"EndPosition\":61720831,\"MeanCoverage\":37.95,\"MinCoverage\":33,\"MaxCoverage\":41,\"BasesBelow10\":0,\"ExonLen\":57},{\"StartPosition\":61728945,\"EndPosition\":61729060,\"MeanCoverage\":42.7,\"MinCoverage\":38,\"MaxCoverage\":47,\"BasesBelow10\":0,\"ExonLen\":116},{\"StartPosition\":61732565,\"EndPosition\":61732649,\"MeanCoverage\":38.51,\"MinCoverage\":32,\"MaxCoverage\":42,\"BasesBelow10\":0,\"ExonLen\":85},{\"StartPosition\":61734348,\"EndPosition\":61734486,\"MeanCoverage\":34.47,\"MinCoverage\":27,\"MaxCoverage\":41,\"BasesBelow10\":0,\"ExonLen\":139},{\"StartPosition\":61734582,\"EndPosition\":61734704,\"MeanCoverage\":39.76,\"MinCoverage\":33,\"MaxCoverage\":47,\"BasesBelow10\":0,\"ExonLen\":123},{\"StartPosition\":61735061,\"EndPosition\":61735305,\"MeanCoverage\":33.17,\"MinCoverage\":28,\"MaxCoverage\":43,\"BasesBelow10\":0,\"ExonLen\":245},{\"StartPosition\":61736398,\"EndPosition\":61736575,\"MeanCoverage\":42.2,\"MinCoverage\":31,\"MaxCoverage\":50,\"BasesBelow10\":0,\"ExonLen\":178},{\"StartPosition\":61741221,\"EndPosition\":61741365,\"MeanCoverage\":38.62,\"MinCoverage\":35,\"MaxCoverage\":43,\"BasesBelow10\":0,\"ExonLen\":145},{\"StartPosition\":61742880,\"EndPosition\":61743136,\"MeanCoverage\":43.46,\"MinCoverage\":36,\"MaxCoverage\":51,\"BasesBelow10\":0,\"ExonLen\":257},{\"StartPosition\":61748631,\"EndPosition\":61748842,\"MeanCoverage\":47.75,\"MinCoverage\":38,\"MaxCoverage\":53,\"BasesBelow10\":0,\"ExonLen\":212},{\"StartPosition\":61749375,\"EndPosition\":61749571,\"MeanCoverage\":37.58,\"MinCoverage\":31,\"MaxCoverage\":46,\"BasesBelow10\":0,\"ExonLen\":197},{\"StartPosition\":61750226,\"EndPosition\":61750394,\"MeanCoverage\":38.49,\"MinCoverage\":33,\"MaxCoverage\":43,\"BasesBelow10\":0,\"ExonLen\":169},{\"StartPosition\":61750634,\"EndPosition\":61750814,\"MeanCoverage\":37.52,\"MinCoverage\":32,\"MaxCoverage\":46,\"BasesBelow10\":0,\"ExonLen\":181},{\"StartPosition\":61754202,\"EndPosition\":61754313,\"MeanCoverage\":45.23,\"MinCoverage\":37,\"MaxCoverage\":52,\"BasesBelow10\":0,\"ExonLen\":112},{\"StartPosition\":61754405,\"EndPosition\":61754611,\"MeanCoverage\":34.75,\"MinCoverage\":27,\"MaxCoverage\":41,\"BasesBelow10\":0,\"ExonLen\":207},{\"StartPosition\":61757422,\"EndPosition\":61757622,\"MeanCoverage\":29.24,\"MinCoverage\":23,\"MaxCoverage\":37,\"BasesBelow10\":0,\"ExonLen\":201},{\"StartPosition\":61757808,\"EndPosition\":61757968,\"MeanCoverage\":48.34,\"MinCoverage\":37,\"MaxCoverage\":56,\"BasesBelow10\":0,\"ExonLen\":161},{\"StartPosition\":61761073,\"EndPosition\":61761163,\"MeanCoverage\":52.7,\"MinCoverage\":46,\"MaxCoverage\":59,\"BasesBelow10\":0,\"ExonLen\":91},{\"StartPosition\":61761609,\"EndPosition\":61761713,\"MeanCoverage\":40.86,\"MinCoverage\":38,\"MaxCoverage\":44,\"BasesBelow10\":0,\"ExonLen\":105},{\"StartPosition\":61763051,\"EndPosition\":61763181,\"MeanCoverage\":44.99,\"MinCoverage\":41,\"MaxCoverage\":49,\"BasesBelow10\":0,\"ExonLen\":131},{\"StartPosition\":61763590,\"EndPosition\":61763663,\"MeanCoverage\":28.81,\"MinCoverage\":26,\"MaxCoverage\":34,\"BasesBelow10\":0,\"ExonLen\":74},{\"StartPosition\":61763820,\"EndPosition\":61763878,\"MeanCoverage\":37.27,\"MinCoverage\":34,\"MaxCoverage\":40,\"BasesBelow10\":0,\"ExonLen\":59},{\"StartPosition\":61764577,\"EndPosition\":61764806,\"MeanCoverage\":39.13,\"MinCoverage\":33,\"MaxCoverage\":44,\"BasesBelow10\":0,\"ExonLen\":230},{\"StartPosition\":61765056,\"EndPosition\":61765265,\"MeanCoverage\":30.18,\"MinCoverage\":27,\"MaxCoverage\":36,\"BasesBelow10\":0,\"ExonLen\":210},{\"StartPosition\":61765387,\"EndPosition\":61766059,\"MeanCoverage\":39.66,\"MinCoverage\":28,\"MaxCoverage\":53,\"BasesBelow10\":0,\"ExonLen\":673},{\"StartPosition\":61766921,\"EndPosition\":61767082,\"MeanCoverage\":31.14,\"MinCoverage\":26,\"MaxCoverage\":42,\"BasesBelow10\":0,\"ExonLen\":162},{\"StartPosition\":61768533,\"EndPosition\":61768761,\"MeanCoverage\":40.45,\"MinCoverage\":33,\"MaxCoverage\":47,\"BasesBelow10\":0,\"ExonLen\":229},{\"StartPosition\":61769003,\"EndPosition\":61769447,\"MeanCoverage\":40.09,\"MinCoverage\":32,\"MaxCoverage\":52,\"BasesBelow10\":0,\"ExonLen\":445},{\"StartPosition\":61773462,\"EndPosition\":61773684,\"MeanCoverage\":36.27,\"MinCoverage\":31,\"MaxCoverage\":45,\"BasesBelow10\":0,\"ExonLen\":223},{\"StartPosition\":61774754,\"EndPosition\":61774895,\"MeanCoverage\":45.44,\"MinCoverage\":38,\"MaxCoverage\":51,\"BasesBelow10\":0,\"ExonLen\":142},{\"StartPosition\":61775106,\"EndPosition\":61775211,\"MeanCoverage\":39.57,\"MinCoverage\":34,\"MaxCoverage\":44,\"BasesBelow10\":0,\"ExonLen\":106},{\"StartPosition\":61777574,\"EndPosition\":61778492,\"MeanCoverage\":41.66,\"MinCoverage\":26,\"MaxCoverage\":53,\"BasesBelow10\":0,\"ExonLen\":919}]}}}",
+    "Data": "{
+  "Genes": {
+    "CHD7": {
+      "Chromosome": "chr8",
+      "Exons": [
+        {
+          "StartPosition": 60741432,
+          "EndPosition": 60743097,
+          "MeanCoverage": 120.2,
+          "MinCoverage": 59,
+          "MaxCoverage": 206,
+          "BasesBelow10": 0,
+          "ExonLen": 1666,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60780999,
+          "EndPosition": 60781430,
+          "MeanCoverage": 52.82,
+          "MinCoverage": 17,
+          "MaxCoverage": 112,
+          "BasesBelow10": 0,
+          "ExonLen": 432,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60794985,
+          "EndPosition": 60795127,
+          "MeanCoverage": 78.89,
+          "MinCoverage": 61,
+          "MaxCoverage": 91,
+          "BasesBelow10": 0,
+          "ExonLen": 143,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60800387,
+          "EndPosition": 60800525,
+          "MeanCoverage": 94.64,
+          "MinCoverage": 49,
+          "MaxCoverage": 114,
+          "BasesBelow10": 0,
+          "ExonLen": 139,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60801527,
+          "EndPosition": 60801593,
+          "MeanCoverage": 85.48,
+          "MinCoverage": 73,
+          "MaxCoverage": 91,
+          "BasesBelow10": 0,
+          "ExonLen": 67,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60808216,
+          "EndPosition": 60808272,
+          "MeanCoverage": 42.07,
+          "MinCoverage": 37,
+          "MaxCoverage": 48,
+          "BasesBelow10": 0,
+          "ExonLen": 57,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60816386,
+          "EndPosition": 60816501,
+          "MeanCoverage": 61.59,
+          "MinCoverage": 49,
+          "MaxCoverage": 71,
+          "BasesBelow10": 0,
+          "ExonLen": 116,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60820006,
+          "EndPosition": 60820090,
+          "MeanCoverage": 113.74,
+          "MinCoverage": 97,
+          "MaxCoverage": 125,
+          "BasesBelow10": 0,
+          "ExonLen": 85,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60821789,
+          "EndPosition": 60821927,
+          "MeanCoverage": 136.68,
+          "MinCoverage": 100,
+          "MaxCoverage": 153,
+          "BasesBelow10": 0,
+          "ExonLen": 139,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60822023,
+          "EndPosition": 60822145,
+          "MeanCoverage": 68.67,
+          "MinCoverage": 38,
+          "MaxCoverage": 92,
+          "BasesBelow10": 0,
+          "ExonLen": 123,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60822502,
+          "EndPosition": 60822746,
+          "MeanCoverage": 103.33,
+          "MinCoverage": 54,
+          "MaxCoverage": 141,
+          "BasesBelow10": 0,
+          "ExonLen": 245,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60823839,
+          "EndPosition": 60824016,
+          "MeanCoverage": 109.1,
+          "MinCoverage": 78,
+          "MaxCoverage": 131,
+          "BasesBelow10": 0,
+          "ExonLen": 178,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60828662,
+          "EndPosition": 60828806,
+          "MeanCoverage": 98.88,
+          "MinCoverage": 75,
+          "MaxCoverage": 119,
+          "BasesBelow10": 0,
+          "ExonLen": 145,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60830321,
+          "EndPosition": 60830577,
+          "MeanCoverage": 81.44,
+          "MinCoverage": 49,
+          "MaxCoverage": 105,
+          "BasesBelow10": 0,
+          "ExonLen": 257,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60836072,
+          "EndPosition": 60836283,
+          "MeanCoverage": 104.25,
+          "MinCoverage": 49,
+          "MaxCoverage": 129,
+          "BasesBelow10": 0,
+          "ExonLen": 212,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60836816,
+          "EndPosition": 60837012,
+          "MeanCoverage": 115.93,
+          "MinCoverage": 72,
+          "MaxCoverage": 143,
+          "BasesBelow10": 0,
+          "ExonLen": 197,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60837667,
+          "EndPosition": 60837835,
+          "MeanCoverage": 84.15,
+          "MinCoverage": 42,
+          "MaxCoverage": 106,
+          "BasesBelow10": 0,
+          "ExonLen": 169,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60838075,
+          "EndPosition": 60838255,
+          "MeanCoverage": 68.7,
+          "MinCoverage": 33,
+          "MaxCoverage": 92,
+          "BasesBelow10": 0,
+          "ExonLen": 181,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60841643,
+          "EndPosition": 60841754,
+          "MeanCoverage": 131.91,
+          "MinCoverage": 103,
+          "MaxCoverage": 145,
+          "BasesBelow10": 0,
+          "ExonLen": 112,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60841846,
+          "EndPosition": 60842052,
+          "MeanCoverage": 84.33,
+          "MinCoverage": 64,
+          "MaxCoverage": 105,
+          "BasesBelow10": 0,
+          "ExonLen": 207,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60844863,
+          "EndPosition": 60845063,
+          "MeanCoverage": 131.75,
+          "MinCoverage": 107,
+          "MaxCoverage": 152,
+          "BasesBelow10": 0,
+          "ExonLen": 201,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60845249,
+          "EndPosition": 60845409,
+          "MeanCoverage": 96.34,
+          "MinCoverage": 63,
+          "MaxCoverage": 111,
+          "BasesBelow10": 0,
+          "ExonLen": 161,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60848514,
+          "EndPosition": 60848604,
+          "MeanCoverage": 134.92,
+          "MinCoverage": 90,
+          "MaxCoverage": 173,
+          "BasesBelow10": 0,
+          "ExonLen": 91,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60849050,
+          "EndPosition": 60849154,
+          "MeanCoverage": 97.33,
+          "MinCoverage": 65,
+          "MaxCoverage": 112,
+          "BasesBelow10": 0,
+          "ExonLen": 105,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60850492,
+          "EndPosition": 60850622,
+          "MeanCoverage": 97.52,
+          "MinCoverage": 69,
+          "MaxCoverage": 124,
+          "BasesBelow10": 0,
+          "ExonLen": 131,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60851031,
+          "EndPosition": 60851104,
+          "MeanCoverage": 55.82,
+          "MinCoverage": 51,
+          "MaxCoverage": 63,
+          "BasesBelow10": 0,
+          "ExonLen": 74,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60851261,
+          "EndPosition": 60851319,
+          "MeanCoverage": 48.22,
+          "MinCoverage": 38,
+          "MaxCoverage": 55,
+          "BasesBelow10": 0,
+          "ExonLen": 59,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60852018,
+          "EndPosition": 60852247,
+          "MeanCoverage": 62.29,
+          "MinCoverage": 40,
+          "MaxCoverage": 79,
+          "BasesBelow10": 0,
+          "ExonLen": 230,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60852497,
+          "EndPosition": 60852706,
+          "MeanCoverage": 74.72,
+          "MinCoverage": 45,
+          "MaxCoverage": 91,
+          "BasesBelow10": 0,
+          "ExonLen": 210,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60852828,
+          "EndPosition": 60853500,
+          "MeanCoverage": 124.61,
+          "MinCoverage": 60,
+          "MaxCoverage": 196,
+          "BasesBelow10": 0,
+          "ExonLen": 673,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60854362,
+          "EndPosition": 60854523,
+          "MeanCoverage": 74.46,
+          "MinCoverage": 58,
+          "MaxCoverage": 89,
+          "BasesBelow10": 0,
+          "ExonLen": 162,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60855974,
+          "EndPosition": 60856202,
+          "MeanCoverage": 89.61,
+          "MinCoverage": 55,
+          "MaxCoverage": 107,
+          "BasesBelow10": 0,
+          "ExonLen": 229,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60856444,
+          "EndPosition": 60856888,
+          "MeanCoverage": 114.67,
+          "MinCoverage": 85,
+          "MaxCoverage": 149,
+          "BasesBelow10": 0,
+          "ExonLen": 445,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60860903,
+          "EndPosition": 60861125,
+          "MeanCoverage": 115.3,
+          "MinCoverage": 68,
+          "MaxCoverage": 138,
+          "BasesBelow10": 0,
+          "ExonLen": 223,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60862195,
+          "EndPosition": 60862336,
+          "MeanCoverage": 72.06,
+          "MinCoverage": 48,
+          "MaxCoverage": 84,
+          "BasesBelow10": 0,
+          "ExonLen": 142,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60862547,
+          "EndPosition": 60862652,
+          "MeanCoverage": 69.87,
+          "MinCoverage": 47,
+          "MaxCoverage": 79,
+          "BasesBelow10": 0,
+          "ExonLen": 106,
+          "ManeTrid": "NM_017780.4"
+        },
+        {
+          "StartPosition": 60865015,
+          "EndPosition": 60865933,
+          "MeanCoverage": 116.84,
+          "MinCoverage": 75,
+          "MaxCoverage": 197,
+          "BasesBelow10": 0,
+          "ExonLen": 919,
+          "ManeTrid": "NM_017780.4"
+        }
+      ]
+    }
+  }
+}",
     "Info": null,
     "MoreInfo": null,
     "NeedEval": false
