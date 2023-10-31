@@ -17,6 +17,7 @@ The [[https://github.com/geneyx/geneyx.analysis.api/tree/main/scripts]] director
 - UnifiedVcf.py
 
 Additionally, the [[https://github.com/geneyx/geneyx.analysis.api/tree/main/scripts/templates]] directory contains:
+
 -sample.json
 
 First you will need to modify the ga.config.yml file to reflect your api ID and api key. Once saved, you can then define
