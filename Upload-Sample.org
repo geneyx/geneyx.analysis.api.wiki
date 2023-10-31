@@ -1,11 +1,11 @@
 *** Create Sample
-This API call allows a user/integrator to upload a VCF file and create a corresponding Sample
+This API call allows a user to upload a VCF file and create a corresponding Sample
 entry in Geneyx Analysis. Other than the VCF file, additional metadata may be included in the
-Sample. Optionally, the Sample entry may be associated with an existing Subject entry (by ID).
+Sample with or without an associated JSON file. Optionally, the Sample entry may be associated with an existing Subject entry (by ID).
 
 *** Implementation 
 
-To run this code, you will need to navigate to https://github.com/geneyx/geneyx.analysis.api/. 
+To run this code, you will need to navigate to [[https://github.com/geneyx/geneyx.analysis.api/]]. 
 There is a green icon for Code. Select the icon and click Download Zip. Extract the files, then navigate 
 to the script directory. 
 
@@ -13,10 +13,14 @@ The [[https://github.com/geneyx/geneyx.analysis.api/tree/main/scripts]] director
 
 - ga.config.yml
 - ga_uploadSample.py
+- ga_uploadSample_json.py
 - UnifiedVcf.py
 
-First you will need to modify the ga.config.yml file to reflect your api ID and api key. Once saved you can then define
-the parameters which are listed below. The CMD values will be used for the command line. Please see below, command line request, 
+Additionally, the [[https://github.com/geneyx/geneyx.analysis.api/tree/main/scripts/templates]] directory contains:
+-sample.json
+
+First you will need to modify the ga.config.yml file to reflect your api ID and api key. Once saved, you can then define
+the parameters which are listed below. The CMD values will be used for the command line. Please see the command line request below, 
 which provides an example of the process.
 
 *** Request URL:
@@ -61,34 +65,16 @@ https://fa.shanyint.com/api/createSample
 |           | GroupAssignment         	|GroupAssignment		|	List of groups the sample is assigned to. Each list item has: Code, Name 								|	No
 |File       | Files                   	|snvVcf, svVcf, cnvVcf	|Parameter of type File, must be .vcf or .vcf.gz															|	No
 
-*** Request Example
-#+BEGIN_Example
-{
---snvVcf "C:\Users\eliws\OneDrive\Desktop\Geneyx\Production\scripts\GeneyxEval.vcf.gz" 
---sampleId New3 
---sampleSequenceDate 01/02/03 
---sampleTakenDate 02/03/04 
---sampleReceiveDate 03/18/22 
---seqMachineId "NextSeq 2000" 
---kitId "Default - Exons only" 
---sampleType DnaSeq 
---sampleTarget Exome 
---sampleSource GermLine 
---genomeBuild hg19 
---sampleNotes DemonstrationImport 
---sampleRelation Self 
---patientId ExampleImporta 
---patientName Example12 
---patientGender M 
---patientDateOfBirth 08/04/1969 
---patientConsanguinity Unknown
-
-}
-#+END_Example
-*** Complete Command Line Request 
+*** Complete Command Line Request without JSON
 #+BEGIN_Example
 C:\Dev\geneyx.analysis.api\scripts>python ga_uploadSamples.py --snvVcf "C:\Users\eliws\OneDrive\Desktop\Geneyx\Production\scripts\GeneyxEval.vcf.gz" --sampleId Example3 --sampleSequenceDate 01/02/03 --sampleTakenDate 02/03/04 --sampleReceiveDate 03/18/22 --seqMachineId "NextSeq 2000" --kitId "Default - Exons only" --sampleType DnaSeq --sampleTarget Exome --sampleSource GermLine --genomeBuild hg19 --sampleNotes DemonstrationImport --sampleRelation Self --patientId ExampleImporta --patientName Example12 --patientGender M --patientDateOfBirth 08/04/1969 --patientConsanguinity Unknown
 #+END_Example
+
+*** Complete Command Line Request with JSON
+#+BEGIN_Example
+C:\Dev\geneyx.analysis.api\scripts>python ga_uploadSample_json.py --snvVcf "C:\Users\eliws\OneDrive\Desktop\Geneyx\Production\scripts\GeneyxEval.vcf.gz" --data sample.json
+#+END_Example
+
 *** Response 
 #+BEGIN_Example
 Uploading sample(s)
