@@ -18,7 +18,7 @@ JSON Structure
 |			|Descrition      			|The clinical description.        																			|No
 |			|PhenAlleleFreq		   		|Phenotype allele frequency. In case empty the value is taken from the protocol. 							|No
 |			|Phenotypes					|The phenotypes to use. 																					|	No
-|			|ConcatSubjectPhenotypes					|TRUE/FALSE, will add the phenotype to the case. 																					|	No
+|			|ConcatSubjectPhenotypes					|TRUE/FALSE, will add the existing phenotype/clinical record to the case. 																					|	No
 |			|Owner						|The case doctor owner. 																					|	No
 |			|OwnerDepartment			|	The case doctor department.																				|	No
 |			|GeneList					|A gene list to assocaite with the case. 																	|No
