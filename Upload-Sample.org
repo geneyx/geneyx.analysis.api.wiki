@@ -43,7 +43,7 @@ https://fa.shanyint.com/api/createSample
 |			|SampleSequencingMachineID	|seqMachineId			|ID of Sequencing Machine entry as defined in customer account.  											|No
 |			|SampleEnrichmentKitId  	|	kitId				|	ID of Enrichment Kit entry as defined in account  														|	No
 |           | SampleType       	 		|sampleType				|May be one of the following: RnaSeq , DnaSeq																|No
-|           | SampleTarget      		|	sampleTarget		|	May be one of the following: WholeGenome, Exome,GenePanel, TargetRegion									|	No
+|           | SampleTarget      		|	sampleTarget		|	May be one of the following: WholeGenome, Exome,GenePanel, TargetRegion									|	Yes
 |           | SampleSource      		|	sampleSource		|	May be one of the following: Germline, Tumor, Blood, Buccal, Fetal, Saliva, Other						|	No
 |			|SampleGenomeBuild    		|genomeBuild			|	Maybe one of the following: hg19,hg38																	|	No
 |           | SampleRelation     		|	sampleRelation		|	The sample relation, can be: Self, Mother, Father, Sibling, Twin, MotherRelative, FatherRelative, Other	|	No
