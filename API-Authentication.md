@@ -4,6 +4,7 @@ each API could be authenticated in the following ways
 1. API Key and API UserId
 Each user that wishes to use Geneyx API could receive from supports their API Key and API User ID. those could be used wither in the request body or request headers
 Request body:
+
 `
 {
     "apiUserKey": "xxx",
