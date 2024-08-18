@@ -1,8 +1,8 @@
 All API calls are secured and requires authentication.
 each API could be authenticated in the following ways
 
-### 1. API Key and API UserId
-Each user that wishes to use Geneyx API could receive from supports their API Key and API User ID. those could be used wither in the request body or request headers
+### 1. API User Key and API UserId
+Each user that wishes to use Geneyx API could receive from supports their API User Key and API User ID. those could be used in the request body or request headers
 Request body:
 
 `
