@@ -20,9 +20,9 @@ JSON Structure
 | Auth     | ApiUserId | The API user Id | Yes |
 |          | ApiUserKey | The API user key | Yes |
 | Sample   | SampleSerialNumber | The VCF serial ID | Yes |
-|          | SampleTakenDate | Sample taken date | No |
-|          | SampleSequenceDate | Sample sequencing date | No |
-|          | SampleReceivedDate | Sample Received Date | No |
+|          | SampleTakenDate | Sample taken date yyyy/mm/dd | No |
+|          | SampleSequenceDate | Sample sequencing date yyyy/mm/dd| No |
+|          | SampleReceivedDate | Sample Received Dateyyyy/mm/dd | No |
 |          | SampleType | May be one of the following: RnaSeq, DnaSeq | No |
 |          | SampleTarget | May be one of the following: WholeGenome, Exome, GenePanel, TargetRegion | No |
 |          | SampleSource | May be one of the following: Germline, Tumor, Blood, Buccal, Fetal, Saliva, Other | No |
@@ -31,7 +31,7 @@ JSON Structure
 |          | SampleQcData | Sample QC Data, such as gene coverage, in JSON format | No |
 |          | SubjectName | Name of Subject | No |
 |          | SubjectGender | M, or F | No |
-|          | SubjectDateOfBirth | Date of birth of subject | No |
+|          | SubjectDateOfBirth | Date of birth of subject yyyy/mm/dd| No |
 |          | SampleNotes | Sample Notes | No |
 |          | SubjectHasBioSample | Bio sample available | No |
 |          | SubjectUseConsentPersonal | Personal consent | No |
