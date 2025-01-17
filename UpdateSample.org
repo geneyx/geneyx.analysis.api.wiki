@@ -2,10 +2,10 @@
 This script is used to update the sample level data, such as BAM and Methylation file URLs. 
 
 *** URL: 
-https://analysis.geneyx.com/api/UpdateSample
+https://analysis.geneyx.com/api/updateSample
 
 *** China Domain: 
-https://fa.shanyint.com/api/UpdateSample
+https://fa.shanyint.com/api/updateSample
 
 *** Action:
 POST
