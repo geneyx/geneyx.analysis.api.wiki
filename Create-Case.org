@@ -36,7 +36,7 @@ JSON Structure
   "SerialNumber": "Test1a",
   "Name": "Create Case Example",
   "Description": "This is to demo the create case api",
-  "Phenotypes": "global developmental delay",
+  "Phenotypes": "HP:0000189,HP:0000219",   OR  "Phenotypes": "\"Narrow palate\", \"Thin upper lip vermilion\"",
   "ProtocolId": "RG_SINGLE",
   "SubjectId": "ExampleImporta",
   "ProbandSampleId": "Example1",
