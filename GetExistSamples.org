@@ -31,12 +31,12 @@ JSON Structure
 *** Response
 #+BEGIN_Example
 {
-    "Code": "success",
-    "Data": [
-        "BLN-179-01.dragen_4_0_5.wes.grch37.20241215-093558"
-    ],
-    "Info": null,
-    "MoreInfo": null,
-    "NeedEval": false
+  "Code": "success",
+  "Data": [
+      "BLN-179-01.dragen_4_0_5.wes.grch37.20241215-093558"
+  ],
+  "Info": null,
+  "MoreInfo": null,
+  "NeedEval": false
 }
 #+END_Example
