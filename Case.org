@@ -1,1 +1,130 @@
-Case
+*** Case
+Generates a summary of all the details of a case 
+
+*** URL:
+https://analysis.geneyx.com/api/Case
+
+*** China Domain:
+https://fa.shanyint.com/api/Case
+
+*** Action:
+POST
+
+*** Payload:
+JSON Structure
+
+*** Requirements 
+
+|Category | Parameter          | 		Description     	|Required
+|Auth     | ApiUserId          | 		The API user Id     |Yes
+|         | ApiUserKey         | 		The API user key    |Yes
+|Case		|CaseSn			|		This is the cases/analysis serial number		|Yes
+
+*** Example
+#+BEGIN_Example
+{
+  "ApiUserId": "enter api user id",
+  "ApiUserKey": "enter api user key",
+  "CaseSn": "string"
+}
+#+END_Example
+*** Response
+#+BEGIN_Example
+{
+  "Code": "success",
+  "Data": {
+      "PatientId": "0e8fb3d3-4947-4ed2-8002-8df926cf43fb",
+      "Patient": "7263",
+      "SerialNumber": "ENE250702153621",
+      "Name": "Single Sample Analysis SNV",
+      "Description": null,
+      "VersionSetId": "d7e90a46-d237-4f13-8d88-9cc02e48a44e",
+      "VersionSetName": "v6.2_pre",
+      "VersionSetNumber": 69,
+      "VersionSetArchived": false,
+      "VersionSetLatest": false,
+      "Status": 0,
+      "StatusName": "Open",
+      "SubStatusId": "75afd66d-59b7-4070-834f-35c9f2ed233f",
+      "SubStatusName": "test Close Sub",
+      "MainSampleId": "f4879bd5-e195-4ecb-adc6-8361feb525a0",
+      "MainSampleSerialNumber": "100626.dragen.wes.hg38.20250428-144455.vcf.gz",
+      "MainSample": null,
+      "MainSampleStats": null,
+      "PhenAlleleFreq": 0.001,
+      "Phenotypes": "",
+      "IsAdvancedPhenotypes": false,
+      "Owner": null,
+      "OwnerDepartment": null,
+      "GeneticModels": [
+          1,
+          2,
+          4,
+          8,
+          128,
+          256,
+          1024,
+          1073741824
+      ],
+      "GeneticModelNames": [
+          "Recessive HOM",
+          "Recessive Compound HET",
+          "Dominant HET",
+          "Recessive HET",
+          "Mitochondria",
+          "Secondary Findings",
+          "Other Findings",
+          "Fast Track"
+      ],
+      "AnalysisModeName": "Individual",
+      "ProtocolTat": 7,
+      "AnalysisWaitTime": 13,
+      "TAT": null,
+      "DefaultGeneticModel": null,
+      "DefaultGeneticModelName": null,
+      "ProtocolId": "de505551-1cec-4aa8-bd69-359b5324e0b3",
+      "ProtocolName": "Single Sample Analysis SNV",
+      "ProtocolTypeName": "RareGenetics",
+      "ProtocolSerialNumber": "RG_SINGLE_SNV",
+      "SingleGenModelVariantSelection": true,
+      "Recommendations": "Follow-up with the referral clinician is advised.",
+      "Introduction": "<!DOCTYPE html>\n<html>\n<head>\n</head>\n<body>\n<p style=\"font-weight: 400;\">Carrier screening analysis was performed on the above mentioned patient sample. In this screening, pathogenic or likely pathogenic variants in OMIM-morbid genes associated with severe childhood onset disease are reported.&nbsp;</p>\n<p style=\"font-weight: 400;\">&nbsp;</p>\n</body>\n</html>",
+      "Methods": "<!DOCTYPE html>\n<html>\n<head>\n</head>\n<body>\n<p>Genomic DNA obtained from the submitted sample (is enriched for targeted regions using a hybridization-based protocol) and sequenced using XXXXX technology. Reads are aligned to a reference sequence (GRCh37/ GRCh38). Secondary pipeline was performed using <a href=\"https://support.illumina.com/content/dam/illumina-support/documents/downloads/software/dragen/200016065_00_DRAGEN-3.10-Customer-Release-Notes.pdf\">DRAGEN </a>V3 on Geneyx platform.</p>\n</body>\n</html>",
+      "Signature": "<!DOCTYPE html>\n<html>\n<head>\n</head>\n<body>\n<p><em>Dr</em>. <em>Pavel from QA</em></p>\n</body>\n</html>",
+      "AutoAnalyze": false,
+      "AutoReport": false,
+      "VariantNoteTemplate": null,
+      "CalcLocalFreq": true,
+      "LocalFreqDate": "2025-07-02T13:10:01.753",
+      "LocalFreqSamples": 1384,
+      "LocalFreqSvSamples": 1263,
+      "AccountGroupFreqSamples": 509,
+      "AlwaysShowPathogenicVariants": false,
+      "AlwaysShowInHousePathogenicVariants": false,
+      "GeneList": null,
+      "Disease": null,
+      "ReadyForAnalysis": true,
+      "SamplesReady": true,
+      "HasAnalysis": true,
+      "HasReport": false,
+      "VariantMapId": null,
+      "VariantMapName": null,
+      "GenomeBuild": 1,
+      "AcmgCalcDate": "2025-07-02T13:10:39.003",
+      "IbdParentsCalcStatus": "None",
+      "AssociatedSamples": null,
+      "Assignment": null,
+      "IsTrio": false,
+      "Preparing": false,
+      "InBgProcess": false,
+      "ID": "3c4870cd-da91-4166-87c7-1eccde75d411",
+      "CreatedByUser": "Pavel Shataylo",
+      "CreateDate": "2025-07-02T12:36:23.79",
+      "ModifiedByUser": "Pavel Shataylo",
+      "ModifyDate": "2025-07-02T12:36:23.79"
+  },
+  "Info": null,
+  "MoreInfo": null,
+  "NeedEval": false
+}
+#+END_Example
