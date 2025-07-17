@@ -1,4 +1,4 @@
-*** GetSampleMetricsFile
+*** GetSampleTsv
 Initiates a download of the TSV file for the provided sample ID for a given pipeline and system version
 
 *** Request URL:
