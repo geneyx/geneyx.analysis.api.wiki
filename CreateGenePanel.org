@@ -1,0 +1,10 @@
+*** CreateGenePanel
+Creates a new gene panel
+
+*** Request URL:
+https://analysis.geneyx.com/api/CreateGenePanel
+
+*** China Domain:
+https://fa.shanyint.com/api/CreateGenePanel
+
+*** Requirements 
