@@ -1,0 +1,144 @@
+*** Sample
+Returns a description of the sample (e.g. its associated files and locations, setup configurations, when and by it was created etc.)
+
+*** Request URL:
+https://analysis.geneyx.com/api/Sample
+
+*** China Domain:
+https://fa.shanyint.com/api/Sample
+
+*** Action:
+POST
+
+*** Payload:
+JSON Structure
+
+*** Requirements 
+
+|Category | Parameter          | 		Description     	|Required
+|Auth     | ApiUserId          | 		The API user Id     |Yes
+|         | ApiUserKey         | 		The API user key    |Yes
+|Sample         | SampleSn| 		Sample ID, name given to the VCF file    |Yes
+
+*** Example
+#+BEGIN_Example
+{
+  "ApiUserId": "enter api user id",
+  "ApiUserKey": "enter api user key",
+  "SampleSn": "string"
+}
+#+END_Example
+*** Response
+#+BEGIN_Example
+{
+  "Code": "success",
+  "Data": {
+      "PatientId": "06a65454-d658-4f45-8f96-a093031bbb3f",
+      "Patient": "BLN-179-01",
+      "SerialNumber": "BLN-179-01.dragen_4_0_5.wes.grch37.20241215-093558",
+      "SequenceMachineId": "8ae2047a-8cc8-4986-b3b4-488d75b8ce51",
+      "SequenceMachine": "400",
+      "EnrichmentKitId": "554d962a-3844-420c-951c-3d82818d2e27",
+      "EnrichmentKit": "Default - Exons only",
+      "EnrichmentKitDescription": "Default - Exons only",
+      "TakenDate": "2024-06-17T00:00:00",
+      "SeqDate": "2024-06-17T00:00:00",
+      "ReceivedDate": "2024-06-17T00:00:00",
+      "StatusName": null,
+      "Type": 1,
+      "TypeName": "RnaSeq",
+      "Target": 2,
+      "TargetName": "Exome",
+      "Source": 1,
+      "SourceName": "GermLine",
+      "BamUrl": "https://analysis-qa.geneyx.com/api/gdfile?file=c8aaa29c-3cff-46de-adf2-cdfd3c62cf16/BLN-179-01.dragen_4_0_5.wes.grch37.20241215-093558.bam",
+      "BamFileExists": true,
+      "MethylationUrl": null,
+      "MethylationFileExists": false,
+      "CnvNormUrl": null,
+      "CnvNormFileExists": false,
+      "QcMetricsUrl": "https://analysis-qa.geneyx.com/api/gdfile?file=c8aaa29c-3cff-46de-adf2-cdfd3c62cf16/BLN-179-01.dragen_4_0_5.wes.grch37.20241215-093558.qc-metrics.zip",
+      "QcMetricsFileExists": true,
+      "LocalBamUrl": null,
+      "LocalMethylationUrl": null,
+      "ErrorDescription": null,
+      "Notes": "DRAGEN Exome",
+      "QcData": null,
+      "SeqQcData": null,
+      "Relation": 1,
+      "RelationName": "Mother",
+      "GenomeBuild": 0,
+      "GenomeBuildName": "hg19",
+      "SeqSampleId": "6de2a4d5-94b0-4bdf-abeb-51a6bdf22f1c",
+      "Assignment": {
+          "UserId": null,
+          "FullName": null,
+          "Name": null,
+          "Email": null,
+          "AssignedBy": null,
+          "AssignDate": "0001-01-01T00:00:00",
+          "GroupCodes": [],
+          "Groups": []
+      },
+      "Files": [
+          {
+              "ID": "788d0229-d19d-4989-adb0-0484528d719a",
+              "FileTypeName": "BAM",
+              "FileType": 40,
+              "FileSubType": 0,
+              "FileName": "BLN-179-01.dragen_4_0_5.wes.grch37.20241215-093558.bam",
+              "CreateDate": "2024-12-15T09:58:00.627",
+              "TotalVariants": null
+          },
+          {
+              "ID": "26c5eb0b-9550-42c7-98aa-a104581913ae",
+              "FileTypeName": "BAI",
+              "FileType": 41,
+              "FileSubType": 0,
+              "FileName": "BLN-179-01.dragen_4_0_5.wes.grch37.20241215-093558.bam.bai",
+              "CreateDate": "2024-12-15T09:58:00.627",
+              "TotalVariants": null
+          },
+          {
+              "ID": "d5e79f8e-a9af-467c-8bfd-0117312c9efd",
+              "FileTypeName": "QcMetrics",
+              "FileType": 5,
+              "FileSubType": 0,
+              "FileName": "BLN-179-01.dragen_4_0_5.wes.grch37.20241215-093558.qc-metrics.zip",
+              "CreateDate": "2024-12-15T09:58:00.923",
+              "TotalVariants": null
+          },
+          {
+              "ID": "02838982-74cf-4073-a8a7-b87413998a6c",
+              "FileTypeName": "SV",
+              "FileType": 21,
+              "FileSubType": 0,
+              "FileName": "BLN-179-01.dragen_4_0_5.wes.grch37.20241215-093558.sv.unified.vcf.gz",
+              "CreateDate": "2024-12-15T09:58:00.627",
+              "TotalVariants": 280
+          },
+          {
+              "ID": "1ace5cf1-d851-4b46-93c4-bffa08f55f4d",
+              "FileTypeName": "SNV",
+              "FileType": 1,
+              "FileSubType": 0,
+              "FileName": "BLN-179-01.dragen_4_0_5.wes.grch37.20241215-093558.vcf.gz",
+              "CreateDate": "2024-12-15T09:57:59.72",
+              "TotalVariants": 424119
+          }
+      ],
+      "NewFiles": null,
+      "ExcludeFromLAF": false,
+      "LatestVS": "",
+      "RunPgx": false,
+      "ID": "c8aaa29c-3cff-46de-adf2-cdfd3c62cf16",
+      "CreatedByUser": "Pavel Shataylo",
+      "CreateDate": "2024-12-15T09:35:58.937",
+      "ModifiedByUser": "Lina Zelinger",
+      "ModifyDate": "2025-07-16T08:11:06.887"
+  },
+  "Info": null,
+  "MoreInfo": null,
+  "NeedEval": false
+}
+#+END_Example
