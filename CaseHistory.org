@@ -1,0 +1,209 @@
+*** CaseHistory
+Creates a summary of actions that were taken for this case 
+
+*** URL:
+https://analysis.geneyx.com/api/CaseHistory
+
+*** China Domain:
+https://fa.shanyint.com/api/CaseHistory
+
+*** Action:
+POST
+
+*** Payload:
+JSON Structure
+
+*** Requirements 
+
+|Category | Parameter          | 		Description     	|Required
+|Auth     | ApiUserId          | 		The API user Id     |Yes
+|         | ApiUserKey         | 		The API user key    |Yes
+|Case		|CaseSn			|		This is the cases/analysis serial number		|Yes
+
+*** Example
+#+BEGIN_Example
+{
+  "ApiUserId": "enter api user id",
+  "ApiUserKey": "enter api user key",
+  "CaseSn": "string"
+}
+#+END_Example
+*** Response
+#+BEGIN_Example
+{
+  "Code": "success",
+  "Data": [
+      {
+          "Type": 15,
+          "TypeName": "FilterRemove",
+          "Data": {
+              "Comment": "noREF auto"
+          },
+          "ID": "0616b0b5-e7cf-42c2-9fbf-be5b759afa32",
+          "CreatedByUser": "Pavel Shataylo",
+          "CreateDate": "2025-07-02T13:19:03.913",
+          "ModifiedByUser": "Pavel Shataylo",
+          "ModifyDate": "2025-07-02T13:19:03.913"
+      },
+      {
+          "Type": 15,
+          "TypeName": "FilterRemove",
+          "Data": {
+              "Comment": "CompHet auto"
+          },
+          "ID": "571eb335-c003-41b0-a008-faee35f90198",
+          "CreatedByUser": "Pavel Shataylo",
+          "CreateDate": "2025-07-02T13:19:03.867",
+          "ModifiedByUser": "Pavel Shataylo",
+          "ModifyDate": "2025-07-02T13:19:03.867"
+      },
+      {
+          "Type": 15,
+          "TypeName": "FilterRemove",
+          "Data": {
+              "Comment": "Depth auto"
+          },
+          "ID": "19130aaf-76b2-4ccb-b7d8-c9572d548c31",
+          "CreatedByUser": "Pavel Shataylo",
+          "CreateDate": "2025-07-02T13:19:03.867",
+          "ModifiedByUser": "Pavel Shataylo",
+          "ModifyDate": "2025-07-02T13:19:03.867"
+      },
+      {
+          "Type": 15,
+          "TypeName": "FilterRemove",
+          "Data": {
+              "Comment": "noREF auto"
+          },
+          "ID": "af49a036-c01a-4cd0-8071-27521533b87a",
+          "CreatedByUser": "Pavel Shataylo",
+          "CreateDate": "2025-07-02T13:17:26.553",
+          "ModifiedByUser": "Pavel Shataylo",
+          "ModifyDate": "2025-07-02T13:17:26.553"
+      },
+      {
+          "Type": 15,
+          "TypeName": "FilterRemove",
+          "Data": {
+              "Comment": "#COLOR_AF<10"
+          },
+          "ID": "ff892d60-cd7b-48ef-8acd-782a3b283c10",
+          "CreatedByUser": "Pavel Shataylo",
+          "CreateDate": "2025-07-02T13:17:26.553",
+          "ModifiedByUser": "Pavel Shataylo",
+          "ModifyDate": "2025-07-02T13:17:26.553"
+      },
+      {
+          "Type": 15,
+          "TypeName": "FilterRemove",
+          "Data": {
+              "Comment": "EliNew"
+          },
+          "ID": "dadf45a4-9d4c-46e8-93d5-2d52c78c0112",
+          "CreatedByUser": "Pavel Shataylo",
+          "CreateDate": "2025-07-02T13:17:26.54",
+          "ModifiedByUser": "Pavel Shataylo",
+          "ModifyDate": "2025-07-02T13:17:26.54"
+      },
+      {
+          "Type": 15,
+          "TypeName": "FilterRemove",
+          "Data": {
+              "Comment": "mex"
+          },
+          "ID": "adb09f6d-0259-4a2a-8448-10255ef5da47",
+          "CreatedByUser": "Pavel Shataylo",
+          "CreateDate": "2025-07-02T13:17:26.527",
+          "ModifiedByUser": "Pavel Shataylo",
+          "ModifyDate": "2025-07-02T13:17:26.527"
+      },
+      {
+          "Type": 15,
+          "TypeName": "FilterRemove",
+          "Data": {
+              "Comment": "FastTrack auto"
+          },
+          "ID": "19ed46b7-df2b-4cec-838f-3b0b1e8a8c25",
+          "CreatedByUser": "Pavel Shataylo",
+          "CreateDate": "2025-07-02T13:17:26.48",
+          "ModifiedByUser": "Pavel Shataylo",
+          "ModifyDate": "2025-07-02T13:17:26.48"
+      },
+      {
+          "Type": 15,
+          "TypeName": "FilterRemove",
+          "Data": {
+              "Comment": "eli"
+          },
+          "ID": "06919c5f-1745-4271-a6fc-4d1a51c4c520",
+          "CreatedByUser": "Pavel Shataylo",
+          "CreateDate": "2025-07-02T13:17:26.48",
+          "ModifiedByUser": "Pavel Shataylo",
+          "ModifyDate": "2025-07-02T13:17:26.48"
+      },
+      {
+          "Type": 15,
+          "TypeName": "FilterRemove",
+          "Data": {
+              "Comment": "emc  #MAX_AF>1 COPY"
+          },
+          "ID": "e739865d-b704-4570-93ce-8b723f48bb89",
+          "CreatedByUser": "Pavel Shataylo",
+          "CreateDate": "2025-07-02T13:17:26.433",
+          "ModifiedByUser": "Pavel Shataylo",
+          "ModifyDate": "2025-07-02T13:17:26.433"
+      },
+      {
+          "Type": 15,
+          "TypeName": "FilterRemove",
+          "Data": {
+              "Comment": "Depth auto"
+          },
+          "ID": "5493ab5c-0a90-483f-be37-fd32004c975d",
+          "CreatedByUser": "Pavel Shataylo",
+          "CreateDate": "2025-07-02T13:17:26.307",
+          "ModifiedByUser": "Pavel Shataylo",
+          "ModifyDate": "2025-07-02T13:17:26.307"
+      },
+      {
+          "Type": 15,
+          "TypeName": "FilterRemove",
+          "Data": {
+              "Comment": "emc  #MAX_AF>1"
+          },
+          "ID": "5c9ff2b8-750e-42a4-ad5a-28b7e3b61bc8",
+          "CreatedByUser": "Pavel Shataylo",
+          "CreateDate": "2025-07-02T13:17:25.993",
+          "ModifiedByUser": "Pavel Shataylo",
+          "ModifyDate": "2025-07-02T13:17:25.993"
+      },
+      {
+          "Type": 15,
+          "TypeName": "FilterRemove",
+          "Data": {
+              "Comment": "FastTrack Jawahar"
+          },
+          "ID": "a5867432-7cbd-4f16-a381-401e2c24a32e",
+          "CreatedByUser": "Pavel Shataylo",
+          "CreateDate": "2025-07-02T13:17:25.977",
+          "ModifiedByUser": "Pavel Shataylo",
+          "ModifyDate": "2025-07-02T13:17:25.977"
+      },
+      {
+          "Type": 19,
+          "TypeName": "RecalcLocalFreq",
+          "Data": {
+              "Comment": null
+          },
+          "ID": "2d467b9d-1504-48c2-807c-ea0328ac40a1",
+          "CreatedByUser": "Pavel Shataylo",
+          "CreateDate": "2025-07-02T13:10:08.66",
+          "ModifiedByUser": "Pavel Shataylo",
+          "ModifyDate": "2025-07-02T13:10:08.66"
+      }
+  ],
+  "Info": null,
+  "MoreInfo": null,
+  "NeedEval": false
+}
+#+END_Example
