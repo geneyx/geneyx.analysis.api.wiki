@@ -1,5 +1,5 @@
 *** UpdateSampleSequencingQc
-This script is used to update the sample sequencing qc data. 
+Allows the user to update Sequencing QC information for the given sample on the VCF sample display screen (QC Data section) manually
 
 *** URL:
 https://analysis.geneyx.com/api/UpdateSampleSequencingQc
@@ -65,6 +65,10 @@ JSON Structure
 *** Response 
 #+BEGIN_Example
 {
-    "Code": "success",
+  "Code": "success",
+  "Data": "Done",
+  "Info": null,
+  "MoreInfo": null,
+  "NeedEval": false
 }
 #+END_Example
