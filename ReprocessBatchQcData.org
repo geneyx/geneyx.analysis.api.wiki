@@ -1,0 +1,40 @@
+*** ReprocessBatchQcData
+Initiates a reprocessing of the QC step for the provided batch ID
+
+*** Request URL:
+https://analysis.geneyx.com/api/ReprocessBatchQcData
+
+*** China Domain:
+https://fa.shanyint.com/api/ReprocessBatchQcData
+
+*** Action:
+POST
+
+*** Payload:
+JSON Structure
+
+*** Requirements 
+
+|Category | Parameter          | 		Description     	|Required
+|Auth     | ApiUserId          | 		The API user Id     |Yes
+|         | ApiUserKey         | 		The API user key    |Yes
+|subject         | BatchName| 		This is the Batch File Name assigned by Geneyx to the uploaded file    |Yes
+
+*** Example
+#+BEGIN_Example
+{
+  "ApiUserId": "enter api user id",
+  "ApiUserKey": "enter api user key",
+  "BatchName": "string"
+}
+#+END_Example
+*** Response
+#+BEGIN_Example
+{
+  "Code": "success",
+  "Data": "Done",
+  "Info": null,
+  "MoreInfo": null,
+  "NeedEval": false
+}
+#+END_Example
