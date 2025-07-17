@@ -5,7 +5,7 @@ The get vcf sample coverage API is used for retrieving the vcf coverage statisti
 *** URL:
 https://analysis.geneyx.com/api/GetVcfSampleCoverage
 
-*China Domain*:
+*** China Domain:
 https://fa.shanyint.com/api/GetVcfSampleCoverage
 
 *** Action:
