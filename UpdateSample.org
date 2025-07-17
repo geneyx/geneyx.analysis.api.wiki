@@ -1,4 +1,4 @@
-*** UpdateSampleSequencingQc 
+*** UpdateSample 
 This script is used to update the sample level data, such as BAM and Methylation file URLs. 
 
 *** URL: 
