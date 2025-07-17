@@ -2,8 +2,6 @@
 
 The cases API is used to retrieve the list of cases in the account.
 
-*** URL: 
-<domain>/api/cases
 
 *** URL:
 https://analysis.geneyx.com/api/cases
