@@ -1,0 +1,221 @@
+*** PatientReports
+Returns a list of reports generated for the patient
+
+*** Request URL:
+https://analysis.geneyx.com/api/PatientReports
+
+*** China Domain:
+https://fa.shanyint.com/api/PatientReports
+
+*** Action:
+POST
+
+*** Payload:
+JSON Structure
+
+*** Requirements 
+
+|Category | Parameter          | 		Description     	|Required
+|Auth     | ApiUserId          | 		The API user Id     |Yes
+|         | ApiUserKey         | 		The API user key    |Yes
+|subject         | patientSn| 		Patient ID    |Yes
+
+*** Example
+#+BEGIN_Example
+{
+  "ApiUserId": "enter api user id",
+  "ApiUserKey": "enter api user key",
+  "patientSn": "string"
+}
+#+END_Example
+*** Response
+#+BEGIN_Example
+{
+  "Code": "success",
+  "Data": [
+      {
+          "ID": "815cdf56-1d58-4ba8-851a-570b79fd5e4b",
+          "ReportFileUrl": "ENE250211102918 - Carrier-Couple - 250712_1957.pdf",
+          "ReportFileUrl1": null,
+          "DataFileUrl": null,
+          "ModelFileUrl": null,
+          "Notes": null,
+          "CreatedByUser": "Yaron Mazor",
+          "CreateDate": "2025-07-12T19:57:27.78",
+          "PatientSn": "SuzieTestSamples",
+          "PatientName": "",
+          "CaseSn": "ENE250211102918",
+          "CaseName": "Carrier-Couple",
+          "CaseStatus": "Open",
+          "CaseSubStatus": "test Close Sub",
+          "CaseAssignedToUser": null,
+          "CaseModifyDate": "2025-02-11T10:29:19.157",
+          "SampleSn": "ENE250211102918",
+          "SampleVcfUrl": null
+      },
+      {
+          "ID": "4ea11905-72a8-4c8a-a2c8-a0c11db25e9c",
+          "ReportFileUrl": "ENE250702130512 - AutoReport - 250702_1256.pdf",
+          "ReportFileUrl1": null,
+          "DataFileUrl": "ENE250702130512 - AutoReport - 250702_1256 - data.tsv.zip",
+          "ModelFileUrl": "ENE250702130512 - AutoReport - 250702_1256.json.gz",
+          "Notes": null,
+          "CreatedByUser": "Suzanne Drury",
+          "CreateDate": "2025-07-02T12:56:54.28",
+          "PatientSn": "SuzieTestSamples",
+          "PatientName": "",
+          "CaseSn": "ENE250702130512",
+          "CaseName": "AutoReport",
+          "CaseStatus": "Open",
+          "CaseSubStatus": "test Close Sub",
+          "CaseAssignedToUser": null,
+          "CaseModifyDate": "2025-07-02T12:05:15.92",
+          "SampleSn": "TESTFASTQ.sentieon.wes.hg38.20250106-084004",
+          "SampleVcfUrl": "TESTFASTQ.sentieon.wes.hg38.20250106-084004.vcf.gz"
+      },
+      {
+          "ID": "397939bf-17e3-4613-aa3d-21ac6c12084e",
+          "ReportFileUrl": "ENE250702130512 - AutoReport - 250702_1233.pdf",
+          "ReportFileUrl1": null,
+          "DataFileUrl": "ENE250702130512 - AutoReport - 250702_1233 - data.tsv.zip",
+          "ModelFileUrl": "ENE250702130512 - AutoReport - 250702_1233.json.gz",
+          "Notes": null,
+          "CreatedByUser": "Suzanne Drury",
+          "CreateDate": "2025-07-02T12:33:42.82",
+          "PatientSn": "SuzieTestSamples",
+          "PatientName": "",
+          "CaseSn": "ENE250702130512",
+          "CaseName": "AutoReport",
+          "CaseStatus": "Open",
+          "CaseSubStatus": "test Close Sub",
+          "CaseAssignedToUser": null,
+          "CaseModifyDate": "2025-07-02T12:05:15.92",
+          "SampleSn": "TESTFASTQ.sentieon.wes.hg38.20250106-084004",
+          "SampleVcfUrl": "TESTFASTQ.sentieon.wes.hg38.20250106-084004.vcf.gz"
+      },
+      {
+          "ID": "0f8aa2c6-0111-4b05-b94c-20438864f91f",
+          "ReportFileUrl": "ENE250331150101 - Copy - Single Sample Analysis SNV - 250604_0454.pdf",
+          "ReportFileUrl1": null,
+          "DataFileUrl": "ENE250331150101 - Copy - Single Sample Analysis SNV - 250604_0454 - data.tsv.zip",
+          "ModelFileUrl": "ENE250331150101 - Copy - Single Sample Analysis SNV - 250604_0454.json.gz",
+          "Notes": null,
+          "CreatedByUser": "Geneyx Support",
+          "CreateDate": "2025-06-04T04:54:15.29",
+          "PatientSn": "SuzieTestSamples",
+          "PatientName": "",
+          "CaseSn": "ENE250331150101 - Copy",
+          "CaseName": "Single Sample Analysis SNV",
+          "CaseStatus": "Open",
+          "CaseSubStatus": "test Close Sub",
+          "CaseAssignedToUser": null,
+          "CaseModifyDate": "2025-05-27T10:54:14.613",
+          "SampleSn": "wgs_S12790Nrms-2.dragen.wgs.hg38.20250311-075031.vcf.gz",
+          "SampleVcfUrl": "wgs_S12790Nrms-2.dragen.wgs.hg38.20250311-075031.vcf.gz"
+      },
+      {
+          "ID": "fbd51370-2014-4781-af0c-19d53d7b6250",
+          "ReportFileUrl": "ENE250401095703 - WGS - no CNV_SV - 250423_0911.pdf",
+          "ReportFileUrl1": null,
+          "DataFileUrl": "ENE250401095703 - WGS - no CNV_SV - 250423_0911 - data.tsv.zip",
+          "ModelFileUrl": "ENE250401095703 - WGS - no CNV_SV - 250423_0911.json.gz",
+          "Notes": null,
+          "CreatedByUser": "Suzanne Drury",
+          "CreateDate": "2025-04-23T09:11:00.56",
+          "PatientSn": "SuzieTestSamples",
+          "PatientName": "",
+          "CaseSn": "ENE250401095703",
+          "CaseName": "WGS - no CNV/SV",
+          "CaseStatus": "Closed",
+          "CaseSubStatus": "ClosedForTAT",
+          "CaseAssignedToUser": null,
+          "CaseModifyDate": "2025-05-28T17:09:08.223",
+          "SampleSn": "Gennet_WGS.wf_snp.vcf.gz",
+          "SampleVcfUrl": "Gennet_WGS.wf_snp.vcf.gz"
+      },
+      {
+          "ID": "8d90c2d4-2884-4332-a46d-16de26fa8424",
+          "ReportFileUrl": "ENE250403123216 - PharmaGeneYX - 250403_1210.pdf",
+          "ReportFileUrl1": null,
+          "DataFileUrl": null,
+          "ModelFileUrl": null,
+          "Notes": null,
+          "CreatedByUser": "Suzanne Drury",
+          "CreateDate": "2025-04-03T12:10:12.577",
+          "PatientSn": "SuzieTestSamples",
+          "PatientName": "",
+          "CaseSn": "ENE250403123216",
+          "CaseName": "PharmaGeneYX",
+          "CaseStatus": "Open",
+          "CaseSubStatus": "test Close Sub",
+          "CaseAssignedToUser": null,
+          "CaseModifyDate": "2025-04-03T11:32:19.57",
+          "SampleSn": "NA12878.dragen_4_0_5.wes.grch37.20241003-164145.vcf.gz",
+          "SampleVcfUrl": "NA12878.dragen_4_0_5.wes.grch37.20241003-164145.vcf.gz"
+      },
+      {
+          "ID": "4cfa4024-d72e-4fb1-b3e8-cda4786645b3",
+          "ReportFileUrl": "ENE250211102918 - Carrier-Couple - 250401_1333.pdf",
+          "ReportFileUrl1": null,
+          "DataFileUrl": null,
+          "ModelFileUrl": null,
+          "Notes": null,
+          "CreatedByUser": "Eldar Dedic",
+          "CreateDate": "2025-04-01T13:33:16.793",
+          "PatientSn": "SuzieTestSamples",
+          "PatientName": "",
+          "CaseSn": "ENE250211102918",
+          "CaseName": "Carrier-Couple",
+          "CaseStatus": "Open",
+          "CaseSubStatus": "test Close Sub",
+          "CaseAssignedToUser": null,
+          "CaseModifyDate": "2025-02-11T10:29:19.157",
+          "SampleSn": "ENE250211102918",
+          "SampleVcfUrl": null
+      },
+      {
+          "ID": "f78776c6-5b29-4ff9-9fec-d96264d527bd",
+          "ReportFileUrl": "ENE250204083740 - Single Sample Analysis SNV - 250205_0403.pdf",
+          "ReportFileUrl1": null,
+          "DataFileUrl": "ENE250204083740 - Single Sample Analysis SNV - 250205_0403 - data.tsv.zip",
+          "ModelFileUrl": "ENE250204083740 - Single Sample Analysis SNV - 250205_0403.json.gz",
+          "Notes": null,
+          "CreatedByUser": "Nana Wu",
+          "CreateDate": "2025-02-05T04:03:39.507",
+          "PatientSn": "SuzieTestSamples",
+          "PatientName": "",
+          "CaseSn": "ENE250204083740",
+          "CaseName": "Single Sample Analysis SNV",
+          "CaseStatus": "Open",
+          "CaseSubStatus": "test Close Sub",
+          "CaseAssignedToUser": null,
+          "CaseModifyDate": "2025-02-05T08:21:49.513",
+          "SampleSn": "ErasmusChr7.vcf.gz",
+          "SampleVcfUrl": "ErasmusChr7.vcf.gz"
+      },
+      {
+          "ID": "dd2a0cc0-afcb-438e-9af0-f17974efb278",
+          "ReportFileUrl": "ENE250113170016 - CNV Only Analysis - 250113_1751.pdf",
+          "ReportFileUrl1": null,
+          "DataFileUrl": "ENE250113170016 - CNV Only Analysis - 250113_1751 - data.tsv.zip",
+          "ModelFileUrl": "ENE250113170016 - CNV Only Analysis - 250113_1751.json.gz",
+          "Notes": null,
+          "CreatedByUser": "Geneyx Support",
+          "CreateDate": "2025-01-13T17:51:50.297",
+          "PatientSn": "SuzieTestSamples",
+          "PatientName": "",
+          "CaseSn": "ENE250113170016",
+          "CaseName": "CNV Only Analysis",
+          "CaseStatus": "Open",
+          "CaseSubStatus": "test Close Sub",
+          "CaseAssignedToUser": "Suzanne Drury (suzie@geneyx.com)",
+          "CaseModifyDate": "2025-04-03T11:59:21.12",
+          "SampleSn": "star-fusion.vcf.gz",
+          "SampleVcfUrl": null
+      }
+  ],
+  "Info": null,
+  "MoreInfo": null,
+  "NeedEval": false
+}
+#+END_Example
