@@ -2,7 +2,11 @@
 This API allows the user to add a clinical record to an existing patient. 			
 			
 *** URL:			
-https://analysis.geneyx.com/api/AddClinicalRecord		
+https://analysis.geneyx.com/api/AddClinicalRecord	
+
+*** China Domain:
+https://fa.shanyint.com/api/AddClinicalRecord
+	
 *** Action:			
 POST			
 *** Payload:			
