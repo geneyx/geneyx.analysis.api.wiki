@@ -4,7 +4,7 @@ This endpoint allows you to add a clinical record associated with a specific sub
 
 ### Request Method
 
-**POST**
+POST
     
 
 ### Request URL
