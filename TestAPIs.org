@@ -2,35 +2,40 @@
 
 *** AddClinicalRecord
 
-** Add Clinical Record API
+*** Add Clinical Record API
 
 This endpoint allows you to add a clinical record associated with a specific subject already present in the system. It requires a POST request to the ~/AddClinicalRecord~ endpoint.
 
 ** Request Method
-- /POST/
+- *POST*
     
 
 ** Request Body
 
 The request body should be in JSON format and include the following parameters:
-- /SubjectId/ (string): The unique identifier for the subject to whom the clinical record pertains.
-- /RecordDate/ (string): The date and time when the record is created, formatted in ISO 8601.
-- /Description/ (string): A brief description of the clinical record.
+- *SubjectId* (string): The unique identifier for the subject to whom the clinical record pertains.
+- *RecordDate* (string): The date and time when the record is created, formatted in ISO 8601.
+- *Description* (string): A brief description of the clinical record.
 - *PhenotypeCodes** (array of strings): An array containing phenotype codes relevant to the clinical record.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/AddClinicalRecord
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/AddClinicalRecord
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -41,7 +46,7 @@ JSON Structure
 |Body|Description|||
 |Body|PhenotypeCodes|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "SubjectId": "string",
@@ -53,7 +58,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Add Clinical Record)
+**** Request – 200-Success (Add Clinical Record)
 #+BEGIN_EXAMPLE
 {
   "SubjectId": "12345",
@@ -66,7 +71,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Add Clinical Record)
+**** Response – 200-Success (Add Clinical Record)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -92,40 +97,40 @@ JSON Structure
 
 *** AnnotateSample
 
-** /Endpoint Description/
+*** *Endpoint Description*
 
 This endpoint triggers annotation for a sample based on the provided ~SampleSn~ (sample serial number). It will annotate the sample using the most up-to-date version of the Geneyx platform.
 
 ---
 
-** /Request Parameters/
+** *Request Parameters*
 
 The request body should be formatted as a JSON object with the following parameter:
-- /SampleSn/ (string, required): The unique serial number of the sample to be annotated.
+- *SampleSn* (string, required): The unique serial number of the sample to be annotated.
     
 
-/Example Request:/
+*Example Request:*
 
 #+BEGIN_EXAMPLE
 {
-  "SampleSn": "GT_test_001.vcf.gz"
+  "SampleSn": "GT/test/001.vcf.gz"
 }
 
  ``~
 
 ---
 
-** /Expected Response/
+** *Expected Response*
 
 Upon successful execution, the server will return a JSON object with the following fields:
-- /Code/ (string): A status string, typically ~"success"~ when annotation is initiated successfully.
-- /Data/ (boolean): ~true~ if the annotation task was successfully queued or initiated.
-- /Info/ (nullable): May include additional information; ~null~ in standard responses.
-- /MoreInfo/ (nullable): Additional optional context; typically ~null~.
-- /NeedEval/ (boolean): Indicates whether further evaluation is needed. Usually ~false~.
+- *Code* (string): A status string, typically ~"success"~ when annotation is initiated successfully.
+- *Data* (boolean): ~true~ if the annotation task was successfully queued or initiated.
+- *Info* (nullable): May include additional information; ~null~ in standard responses.
+- *MoreInfo* (nullable): Additional optional context; typically ~null~.
+- *NeedEval* (boolean): Indicates whether further evaluation is needed. Usually ~false~.
     
 
-/Example Response:/
+*Example Response:*
 
 #+END_EXAMPLE
 {
@@ -140,24 +145,29 @@ Upon successful execution, the server will return a JSON object with the followi
 
 ---
 
-** /Notes/
+** *Notes**
 - Ensure the ~SampleSn~ is valid and corresponds to an uploaded sample.
 - A response with ~Data: true~ confirms that annotation has been successfully initiated, not that it has completed.
 - The fields ~Info~ and ~MoreInfo` may contain diagnostic messages or warnings in error cases.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/AnnotateSample
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/AnnotateSample
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -165,21 +175,21 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|SampleSn|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "SampleSn": "string"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Annotate Sample to latest version)
+**** Request – 200-Success (Annotate Sample to latest version)
 #+BEGIN_EXAMPLE
 {
   "SampleSn": "12345"
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Annotate Sample to latest version)
+**** Response – 200-Success (Annotate Sample to latest version)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -190,7 +200,7 @@ JSON Structure
 
 *** BatchCases
 
-** Endpoint Overview
+*** Endpoint Overview
 
 The ~POST /BatchCases~ endpoint is used to create a new batch case in the system. This allows users to submit batch-related data for processing, typically involving patient information and associated metadata.
 
@@ -205,7 +215,7 @@ The request must be sent as a JSON object in the body. The expected format for t
 
  #+BEGIN_EXAMPLE
 ** Request Parameters
-- /BatchName/ (string): A unique identifier for the batch case being created. This should be a descriptive name that helps in identifying the batch.
+- *BatchName* (string): A unique identifier for the batch case being created. This should be a descriptive name that helps in identifying the batch.
     
 
 ** Response Structure
@@ -298,28 +308,33 @@ Upon a successful request, the API will return a JSON response with a status cod
  ~``
 
 ** Response Parameters
-- /Code/ (string): A code indicating the result of the operation (e.g., success or error).
-- /Data/ (array): An array of objects containing detailed information about the batch case created.
-- /Info/ (string or null): Additional information regarding the request.
-- /MoreInfo/ (string or null): Further details if available.
+- *Code* (string): A code indicating the result of the operation (e.g., success or error).
+- *Data* (array): An array of objects containing detailed information about the batch case created.
+- *Info* (string or null): Additional information regarding the request.
+- *MoreInfo* (string or null): Further details if available.
 - *NeedEval** (boolean): Indicates if further evaluation is needed.
     
 
 This endpoint is essential for managing batch cases effectively and provides structured data for further analysis and reporting.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/BatchCases
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/BatchCases
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -327,21 +342,21 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|BatchName|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "BatchName": "string"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (List Batch Cases)
+**** Request – 200-Success (List Batch Cases)
 #+BEGIN_EXAMPLE
 {
   "BatchName": "1.Txt-20250724-174435"
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (List Batch Cases)
+**** Response – 200-Success (List Batch Cases)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -427,17 +442,17 @@ JSON Structure
 
 *** BatchReportList
 
-** Endpoint Description
+*** Endpoint Description
 
 The ~POST /BatchReportList~ endpoint is designed to retrieve a list of batch reports based on the provided batch name. This request is essential for clients who need to access specific report data associated with a given batch.
 
 ** Request Parameters
 
 The request body must be in JSON format and include the following parameter:
-- /BatchName/ (string): The name of the batch for which reports are being requested. This is a required field.
+- *BatchName* (string): The name of the batch for which reports are being requested. This is a required field.
     
 
-/Example Request Body:/
+*Example Request Body:*
 
 ``~ json
 {
@@ -448,29 +463,29 @@ The request body must be in JSON format and include the following parameter:
 ** Response Structure
 
 Upon a successful request, the server responds with a JSON object containing the following fields:
-- /Code/ (string): An error or status code. An empty string indicates a successful operation.
-- /Data/ (array): An array of report objects, each containing:
-- /ID/ (string): The unique identifier for the report.
-- /ReportFileUrl/ (string): The URL to access the report file.
-- /ReportFileUrl1/ (string or null): An additional URL for the report file, if available.
-- /DataFileUrl/ (string): The URL to access the data file associated with the report.
-- /ModelFileUrl/ (string): The URL to the model file, if applicable.
-- /Notes/ (string or null): Any notes related to the report.
-- /CreatedByUser/ (string): The user who created the report.
-- /CreateDate/ (string): The date when the report was created.
-- /PatientSn/ (string): The serial number of the patient.
-- /PatientName/ (string): The name of the patient.
-- /CaseSn/ (string): The serial number of the case.
-- /CaseName/ (string): The name of the case.
-- /CaseStatus/ (string): The current status of the case.
-- /CaseSubStatus/ (string): The sub-status of the case.
-- /CaseAssignedToUser/ (string or null): The user to whom the case is assigned.
-- /CaseModifyDate/ (string): The date when the case was last modified.
-- /SampleSn/ (string): The serial number of the sample.
-- /SampleVcfUrl/ (string): The URL to access the sample VCF file.
-- /Info/ (null): Additional information, if any.
-- /MoreInfo/ (null): Further details, if necessary.
-- /NeedEval/ (boolean): Indicates whether evaluation is required for the report.
+- *Code* (string): An error or status code. An empty string indicates a successful operation.
+- *Data* (array): An array of report objects, each containing:
+- *ID* (string): The unique identifier for the report.
+- *ReportFileUrl* (string): The URL to access the report file.
+- *ReportFileUrl1* (string or null): An additional URL for the report file, if available.
+- *DataFileUrl* (string): The URL to access the data file associated with the report.
+- *ModelFileUrl* (string): The URL to the model file, if applicable.
+- *Notes* (string or null): Any notes related to the report.
+- *CreatedByUser* (string): The user who created the report.
+- *CreateDate* (string): The date when the report was created.
+- *PatientSn* (string): The serial number of the patient.
+- *PatientName* (string): The name of the patient.
+- *CaseSn* (string): The serial number of the case.
+- *CaseName* (string): The name of the case.
+- *CaseStatus* (string): The current status of the case.
+- *CaseSubStatus* (string): The sub-status of the case.
+- *CaseAssignedToUser* (string or null): The user to whom the case is assigned.
+- *CaseModifyDate* (string): The date when the case was last modified.
+- *SampleSn* (string): The serial number of the sample.
+- *SampleVcfUrl* (string): The URL to access the sample VCF file.
+- *Info* (null): Additional information, if any.
+- *MoreInfo* (null): Further details, if necessary.
+- *NeedEval* (boolean): Indicates whether evaluation is required for the report.
     
 
 *Example Response:**
@@ -509,19 +524,24 @@ Upon a successful request, the server responds with a JSON object containing the
 
 This structure provides a comprehensive overview of the reports associated with the specified batch, allowing clients to process and utilize the report data effectively.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/BatchReportList
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/BatchReportList
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -529,21 +549,21 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|BatchName|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "BatchName": "string"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Reports from Batch Upload)
+**** Request – 200-Success (Reports from Batch Upload)
 #+BEGIN_EXAMPLE
 {
   "BatchName": "12345.txt-20250728-060012"
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Reports from Batch Upload)
+**** Response – 200-Success (Reports from Batch Upload)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -591,86 +611,91 @@ JSON Structure
 
 *** BatchSeqSamples
 
-** Endpoint Description
+*** Endpoint Description
 
 The ~POST /BatchSeqSamples~ endpoint is used to obtain batch sequence sample data from the server.
 
 ** Request Body
 
 The request must include a JSON object with the following key:
-- /BatchName/ (string): The name of the batch being uploaded. This is a required field that identifies the batch of sequence samples.
+- *BatchName* (string): The name of the batch being uploaded. This is a required field that identifies the batch of sequence samples.
     
 
 ** Response Structure
 
 Upon a successful request, the server will respond with a JSON object containing the following structure:
-- /Code/ (string): An empty string indicating the success of the operation.
-- /Data/ (array): An array of objects, each representing a sequence sample with the following properties:
-- /PatientId/ (string): Identifier for the patient.
-- /Patient/ (string): Name of the patient.
-- /SerialNumber/ (string): Serial number associated with the sample.
-- /SequenceMachineId/ (nullable): ID of the sequencing machine used.
-- /SequenceMachine/ (nullable): Name of the sequencing machine.
-- /EnrichmentKitId/ (string): ID of the enrichment kit used.
-- /EnrichmentKit/ (string): Name of the enrichment kit.
-- /EnrichmentKitDescription/ (string): Description of the enrichment kit.
-- /TakenDate/ (nullable): Date when the sample was taken.
-- /SeqDate/ (nullable): Date when sequencing was performed.
-- /ReceivedDate/ (nullable): Date when the sample was received.
-- /StatusName/ (nullable): Current status of the sample.
-- /Type/ (nullable): Type of the sample.
-- /TypeName/ (nullable): Name of the sample type.
-- /Target/ (integer): Target value associated with the sample.
-- /TargetName/ (string): Name of the target.
-- /Source/ (nullable): Source of the sample.
-- /SourceName/ (nullable): Name of the source.
-- /Notes/ (nullable): Additional notes related to the sample.
-- /Relation/ (integer): Relation value.
-- /RelationName/ (string): Name of the relation.
-- /UseConsent/ (nullable): Indicates if consent was used.
-- /CollectionSampleId/ (nullable): ID of the collection sample.
-- /FastqFilesCount/ (integer): Count of FASTQ files associated with the sample.
-- /DataSourceId/ (string): ID of the data source.
-- /DataSource/ (string): Name of the data source.
-- /Files/ (array): An array of file objects associated with the sample, each containing:
-- /ID/ (string): Identifier for the file.
-- /SeqSampleId/ (string): ID of the sequence sample.
-- /FileTypeName/ (string): Name of the file type.
-- /FileType/ (integer): Type of the file.
-- /FileSubType/ (integer): Subtype of the file.
-- /FileName/ (string): Name of the file.
-- /Ordinal/ (integer): Ordinal number of the file.
-- /Status/ (integer): Status code of the file.
-- /StatusName/ (string): Name of the file status.
-- /CreateDate/ (string): Date the file was created.
-- /FileSize/ (integer): Size of the file in bytes.
-- /DownloadedSize/ (integer): Size of the file that has been downloaded.
-- /Retries/ (integer): Number of retry attempts for the file upload.
-- /ErrorMessage/ (nullable): Error message if any issue occurred during the file upload.
-- /ExcludeFromLAF/ (boolean): Indicates if the sample should be excluded from LAF processing.
-- /PcrFree/ (nullable): Indicates if the sample is PCR-free.
-- /ID/ (string): Identifier for the batch sequence sample.
-- /CreatedByUser/ (string): User who created the batch.
-- /CreateDate/ (string): Date when the batch was created.
-- /ModifiedByUser/ (string): User who last modified the batch.
-- /ModifyDate/ (string): Date when the batch was last modified.
-- /Info/ (nullable): Additional information about the response.
-- /MoreInfo/ (nullable): Further details if available.
+- *Code* (string): An empty string indicating the success of the operation.
+- *Data* (array): An array of objects, each representing a sequence sample with the following properties:
+- *PatientId* (string): Identifier for the patient.
+- *Patient* (string): Name of the patient.
+- *SerialNumber* (string): Serial number associated with the sample.
+- *SequenceMachineId* (nullable): ID of the sequencing machine used.
+- *SequenceMachine* (nullable): Name of the sequencing machine.
+- *EnrichmentKitId* (string): ID of the enrichment kit used.
+- *EnrichmentKit* (string): Name of the enrichment kit.
+- *EnrichmentKitDescription* (string): Description of the enrichment kit.
+- *TakenDate* (nullable): Date when the sample was taken.
+- *SeqDate* (nullable): Date when sequencing was performed.
+- *ReceivedDate* (nullable): Date when the sample was received.
+- *StatusName* (nullable): Current status of the sample.
+- *Type* (nullable): Type of the sample.
+- *TypeName* (nullable): Name of the sample type.
+- *Target* (integer): Target value associated with the sample.
+- *TargetName* (string): Name of the target.
+- *Source* (nullable): Source of the sample.
+- *SourceName* (nullable): Name of the source.
+- *Notes* (nullable): Additional notes related to the sample.
+- *Relation* (integer): Relation value.
+- *RelationName* (string): Name of the relation.
+- *UseConsent* (nullable): Indicates if consent was used.
+- *CollectionSampleId* (nullable): ID of the collection sample.
+- *FastqFilesCount* (integer): Count of FASTQ files associated with the sample.
+- *DataSourceId* (string): ID of the data source.
+- *DataSource* (string): Name of the data source.
+- *Files* (array): An array of file objects associated with the sample, each containing:
+- *ID* (string): Identifier for the file.
+- *SeqSampleId* (string): ID of the sequence sample.
+- *FileTypeName* (string): Name of the file type.
+- *FileType* (integer): Type of the file.
+- *FileSubType* (integer): Subtype of the file.
+- *FileName* (string): Name of the file.
+- *Ordinal* (integer): Ordinal number of the file.
+- *Status* (integer): Status code of the file.
+- *StatusName* (string): Name of the file status.
+- *CreateDate* (string): Date the file was created.
+- *FileSize* (integer): Size of the file in bytes.
+- *DownloadedSize* (integer): Size of the file that has been downloaded.
+- *Retries* (integer): Number of retry attempts for the file upload.
+- *ErrorMessage* (nullable): Error message if any issue occurred during the file upload.
+- *ExcludeFromLAF* (boolean): Indicates if the sample should be excluded from LAF processing.
+- *PcrFree* (nullable): Indicates if the sample is PCR-free.
+- *ID* (string): Identifier for the batch sequence sample.
+- *CreatedByUser* (string): User who created the batch.
+- *CreateDate* (string): Date when the batch was created.
+- *ModifiedByUser* (string): User who last modified the batch.
+- *ModifyDate* (string): Date when the batch was last modified.
+- *Info* (nullable): Additional information about the response.
+- *MoreInfo* (nullable): Further details if available.
 - *NeedEval** (boolean): Indicates if evaluation is needed for the samples.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/BatchSeqSamples
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/BatchSeqSamples
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -678,21 +703,21 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|BatchName|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "BatchName": "string"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Batch Samples JSON)
+**** Request – 200-Success (Batch Samples JSON)
 #+BEGIN_EXAMPLE
 {
   "BatchName": "12345.txt-20250728-060012"
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Batch Samples JSON)
+**** Response – 200-Success (Batch Samples JSON)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -799,17 +824,17 @@ JSON Structure
 
 *** BatchVcfSamples
 
-** Endpoint Description
+*** Endpoint Description
 
 The ~POST /BatchVcfSamples~ endpoint is designed to obtain the list of generated files for each sample submitted in the batch upload of fastq files.
 
 ** Request Body
 
 The request body must be in JSON format and should contain the following key:
-- /BatchName/ (string): The name identifier for the batch of samples being submitted. This is a required field.
+- *BatchName* (string): The name identifier for the batch of samples being submitted. This is a required field.
     
 
-/Example Request Body:/
+*Example Request Body:*
 
 ``~ json
 {
@@ -821,49 +846,54 @@ The request body must be in JSON format and should contain the following key:
 ** Response Structure
 
 Upon successful execution of the request, the server will respond with a status code of ~200` and a JSON object containing the following structure:
-- /Code/ (string): An empty string indicating no error codes.
-- /Data/ (array): An array of objects, each representing a sample with the following fields:
-- /PatientId/ (string): Identifier for the patient (if applicable).
-- /Patient/ (string): Name of the patient (if applicable).
-- /SerialNumber/ (string): Serial number associated with the sample.
-- /SequenceMachineId/ (null or string): Identifier for the sequencing machine.
-- /EnrichmentKitId/ (string): Identifier for the enrichment kit used.
-- /TakenDate/ (string): Date when the sample was taken.
-- /SeqDate/ (string): Date of sequencing.
-- /ReceivedDate/ (string): Date when the sample was received.
-- /StatusName/ (null or string): Current status of the sample.
-- /Type/ (integer): Numeric type identifier for the sample.
-- /Target/ (integer): Target identifier related to the sample.
-- /Source/ (integer): Source identifier for the sample.
-- /BamFileExists/ (boolean): Indicates if the BAM file exists.
-- /MethylationFileExists/ (boolean): Indicates if the methylation file exists.
-- /QcMetricsFileExists/ (boolean): Indicates if the QC metrics file exists.
-- /ExcludeFromLAF/ (boolean): Indicates if the sample is excluded from LAF (Local Analysis Framework).
-- /RunPgx/ (boolean): Indicates if pharmacogenomics analysis should be run.
-- /Files/ (array): An array of file objects associated with the sample, each containing:
-- /ID/ (string): Identifier for the file.
-- /FileTypeName/ (string): Name of the file type.
-- /FileType/ (integer): Numeric type identifier for the file.
-- /FileName/ (string): Name of the file.
-- /CreateDate/ (string): Date when the file was created.
-- /TotalVariants/ (null or integer): Total number of variants in the file.
-- /Info/ (null): Additional information if applicable.
-- /MoreInfo/ (null): Further details if applicable.
+- *Code* (string): An empty string indicating no error codes.
+- *Data* (array): An array of objects, each representing a sample with the following fields:
+- *PatientId* (string): Identifier for the patient (if applicable).
+- *Patient* (string): Name of the patient (if applicable).
+- *SerialNumber* (string): Serial number associated with the sample.
+- *SequenceMachineId* (null or string): Identifier for the sequencing machine.
+- *EnrichmentKitId* (string): Identifier for the enrichment kit used.
+- *TakenDate* (string): Date when the sample was taken.
+- *SeqDate* (string): Date of sequencing.
+- *ReceivedDate* (string): Date when the sample was received.
+- *StatusName* (null or string): Current status of the sample.
+- *Type* (integer): Numeric type identifier for the sample.
+- *Target* (integer): Target identifier related to the sample.
+- *Source* (integer): Source identifier for the sample.
+- *BamFileExists* (boolean): Indicates if the BAM file exists.
+- *MethylationFileExists* (boolean): Indicates if the methylation file exists.
+- *QcMetricsFileExists* (boolean): Indicates if the QC metrics file exists.
+- *ExcludeFromLAF* (boolean): Indicates if the sample is excluded from LAF (Local Analysis Framework).
+- *RunPgx* (boolean): Indicates if pharmacogenomics analysis should be run.
+- *Files* (array): An array of file objects associated with the sample, each containing:
+- *ID* (string): Identifier for the file.
+- *FileTypeName* (string): Name of the file type.
+- *FileType* (integer): Numeric type identifier for the file.
+- *FileName* (string): Name of the file.
+- *CreateDate* (string): Date when the file was created.
+- *TotalVariants* (null or integer): Total number of variants in the file.
+- *Info* (null): Additional information if applicable.
+- *MoreInfo* (null): Further details if applicable.
 - *NeedEval** (boolean): Indicates if evaluation is needed for the samples.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/BatchVcfSamples
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/BatchVcfSamples
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -871,21 +901,21 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|BatchName|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "BatchName": "string"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (List Batch VCF Samples)
+**** Request – 200-Success (List Batch VCF Samples)
 #+BEGIN_EXAMPLE
 {
   "BatchName": "12345.txt-20250728-060012"
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (List Batch VCF Samples)
+**** Response – 200-Success (List Batch VCF Samples)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -994,12 +1024,12 @@ JSON Structure
 
 *** Case
 
-** Endpoint Description
+*** Endpoint Description
 
 This endpoint allows the user to view a created case by submitting a POST request to ~{{baseURL}}/Case~. The request requires a JSON payload containing the ~CaseSn~ parameter, which is a unique identifier for the caseId.
 
 ** Request Parameters
-- /CaseSn/ (string): A unique identifier for the case.
+- *CaseSn* (string): A unique identifier for the case.
     
 
 ** Example Request Body
@@ -1014,19 +1044,19 @@ This endpoint allows the user to view a created case by submitting a POST reques
 ** Expected Response
 
 Upon a successful request, the API will return a response with a status code of ~200~ and a content type of ~application/json~. The response body contains detailed information about the created case, including:
-- /Code/: A string that may hold error codes or status indicators.
-- /Data/: An object containing various attributes related to the case, such as:
-- /PatientId/: Identifier for the patient associated with the case.
-- /SerialNumber/: Serial number of the case.
-- /Name/: Name of the case.
-- /Description/: A description of the case.
-- /VersionSetId/: Identifier for the version set.
-- /Status/: Status code of the case.
-- /IsAdvancedPhenotypes/: Boolean indicating if advanced phenotypes are available.
-- /Recommendations/: Any recommendations related to the case.
-- /ReadyForAnalysis/: Boolean indicating if the case is ready for analysis.
-- /HasAnalysis/: Boolean indicating if an analysis has been performed.
-- /IsTrio/: Boolean indicating if the case involves trio analysis.
+- *Code*: A string that may hold error codes or status indicators.
+- *Data*: An object containing various attributes related to the case, such as:
+- *PatientId*: Identifier for the patient associated with the case.
+- *SerialNumber*: Serial number of the case.
+- *Name*: Name of the case.
+- *Description*: A description of the case.
+- *VersionSetId*: Identifier for the version set.
+- *Status*: Status code of the case.
+- *IsAdvancedPhenotypes*: Boolean indicating if advanced phenotypes are available.
+- *Recommendations*: Any recommendations related to the case.
+- *ReadyForAnalysis*: Boolean indicating if the case is ready for analysis.
+- *HasAnalysis*: Boolean indicating if an analysis has been performed.
+- *IsTrio*: Boolean indicating if the case involves trio analysis.
         
 
 *** Notes
@@ -1037,19 +1067,24 @@ Upon a successful request, the API will return a response with a status code of 
 
 This endpoint is crucial for managing cases within the system and allows users to initiate case processing effectively.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/Case
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/Case
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -1057,21 +1092,21 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|CaseSn|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "CaseSn": "string"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Case Information)
+**** Request – 200-Success (Case Information)
 #+BEGIN_EXAMPLE
 {
   "CaseSn": "12345"
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Case Information)
+**** Response – 200-Success (Case Information)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -1152,25 +1187,28 @@ JSON Structure
 
 *** Case
 
-*** URL:
+**** URL
 
 
-*** Action:
+
+**** Action
+
 GET
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
 *** Cases
 
-** Case Request
+*** Case Request
 
 This endpoint allows users to view cases in account by submitting specific parameters. The request is made using the HTTP POST method.
 
 ** Request Parameters
-- /Query/ (string, optional): A search query to filter cases. If not specified, it defaults to ~null~.
-- /Page/ (integer, optional): The page number for pagination. It defaults to ~0~.
-- /PageSize/ (integer, optional): The number of cases to return per page. It defaults to ~0~, which may indicate no limit.
+- *Query* (string, optional): A search query to filter cases. If not specified, it defaults to ~null~.
+- *Page* (integer, optional): The page number for pagination. It defaults to ~0~.
+- *PageSize* (integer, optional): The number of cases to return per page. It defaults to ~0~, which may indicate no limit.
     
 
 ** Request Body Example
@@ -1187,30 +1225,35 @@ This endpoint allows users to view cases in account by submitting specific param
 ** Response
 
 Upon a successful request, the server will respond with a status code of ~200~ and a JSON object containing the following fields:
-- /Code/ (string): A code indicating the status of the request, typically an empty string for successful operations.
-- /Data/ (array): An array containing the data returned by the request. In this case, it contains an empty string.
-- /Info/ (string or null): Additional information about the request, which may be ~null~.
-- /MoreInfo/ (string or null): Further details, if available; otherwise, it is ~null~.
-- /NeedEval/ (boolean): A flag indicating whether further evaluation is needed, which is ~true~ in this response.
+- *Code* (string): A code indicating the status of the request, typically an empty string for successful operations.
+- *Data* (array): An array containing the data returned by the request. In this case, it contains an empty string.
+- *Info* (string or null): Additional information about the request, which may be ~null~.
+- *MoreInfo* (string or null): Further details, if available; otherwise, it is ~null~.
+- *NeedEval* (boolean): A flag indicating whether further evaluation is needed, which is ~true~ in this response.
     
 
 *** Notes
 - Ensure that the parameters are correctly formatted to avoid errors.
 - The ~Page~ and ~PageSize` parameters are essential for managing large datasets effectively.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/Cases
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/Cases
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -1220,7 +1263,7 @@ JSON Structure
 |Body|Page|||
 |Body|PageSize|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "Query": null,
@@ -1229,7 +1272,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (List Cases)
+**** Response – 200-Success (List Cases)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -1245,23 +1288,28 @@ JSON Structure
 
 *** CaseAssignment
 
-*** Endpoint Description
+**** Endpoint Description
 
 This endpoint allows users to assign a case to an individual in the account. UserId can be obtained by contacting support@geneyx.com
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/CaseAssignment
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/CaseAssignment
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -1271,7 +1319,7 @@ JSON Structure
 |Body|AssignedToUserId|||
 |Body|AssignedToFullName|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "SerialNumber": "string",
@@ -1280,7 +1328,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Assigned Case to Group)
+**** Request – 200-Success (Assigned Case to Group)
 #+BEGIN_EXAMPLE
 {
   "SerialNumber": "12345",
@@ -1289,7 +1337,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Assigned Case to Group)
+**** Response – 200-Success (Assigned Case to Group)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -1307,13 +1355,13 @@ JSON Structure
 
 *** CaseHistory
 
-** Add Case History
+*** Add Case History
 
 This endpoint allows you to review case history information associated with a specific case number. The request is made using the HTTP POST method to the endpoint ~{{baseURL}}/CaseHistory~.
 
 ** Request
 
-*** Method
+** Method
 
 ~POST~
 
@@ -1324,10 +1372,10 @@ This endpoint allows you to review case history information associated with a sp
 ** Request Body
 
 The request body must be in JSON format and should include the following parameter:
-- /CaseSn/ (string): The unique identifier for the case. This parameter is mandatory and should be provided in the request payload.
+- *CaseSn* (string): The unique identifier for the case. This parameter is mandatory and should be provided in the request payload.
     
 
-/Example Request Body:/
+*Example Request Body:*
 
 ``~ json
 {
@@ -1339,39 +1387,44 @@ The request body must be in JSON format and should include the following paramet
 ** Response
 
 Upon a successful request, the server will respond with a status code of ~200` and the response will be in JSON format. The structure of the response is as follows:
-- /Code/ (string): A code representing the status of the operation.
-- /Data/ (array): An array containing details about the case history. Each item in the array includes:
-- /Type/ (integer): An identifier for the type of data.
-- /TypeName/ (string): The name associated with the type.
-- /Data/ (object): An object containing additional data, which may include:
-- /Comment/ (string or null): Any comments related to the case.
-- /ID/ (string): The unique identifier for the entry.
-- /CreatedByUser/ (string): The user who created the entry.
-- /CreateDate/ (string): The date when the entry was created.
-- /ModifiedByUser/ (string): The user who last modified the entry.
-- /ModifyDate/ (string): The date when the entry was last modified.
-- /Info/ (null or object): Additional information related to the request.
-- /MoreInfo/ (null or object): Any extra information that may be useful.
-- /NeedEval/ (boolean): Indicates whether further evaluation is required.
+- *Code* (string): A code representing the status of the operation.
+- *Data* (array): An array containing details about the case history. Each item in the array includes:
+- *Type* (integer): An identifier for the type of data.
+- *TypeName* (string): The name associated with the type.
+- *Data* (object): An object containing additional data, which may include:
+- *Comment* (string or null): Any comments related to the case.
+- *ID* (string): The unique identifier for the entry.
+- *CreatedByUser* (string): The user who created the entry.
+- *CreateDate* (string): The date when the entry was created.
+- *ModifiedByUser* (string): The user who last modified the entry.
+- *ModifyDate* (string): The date when the entry was last modified.
+- *Info* (null or object): Additional information related to the request.
+- *MoreInfo* (null or object): Any extra information that may be useful.
+- *NeedEval* (boolean): Indicates whether further evaluation is required.
     
 
 *** Summary
 
 This API is essential for adding case history data and retrieving confirmation of the operation's success, along with any relevant details about the case history entries.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/CaseHistory
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/CaseHistory
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -1379,21 +1432,21 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|CaseSn|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "CaseSn": "string"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Case History JSON)
+**** Request – 200-Success (Case History JSON)
 #+BEGIN_EXAMPLE
 {
   "CaseSn": "12345"
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Case History JSON)
+**** Response – 200-Success (Case History JSON)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -1593,14 +1646,14 @@ JSON Structure
 
 *** CaseNotes
 
-** Add Case Notes
+*** Add Case Notes
 
 This endpoint allows you to review case notes associated with a specific case. By sending a POST request to ~{{baseURL}}/CaseNotes~, you can submit relevant information for a case.
 
 ** Request Parameters
 
 The request body must be in JSON format and include the following parameter:
-- /CaseSn/ (string): The case serial number that identifies the case for which the note is being added.
+- *CaseSn* (string): The case serial number that identifies the case for which the note is being added.
     
 
 ** Example Request
@@ -1615,35 +1668,40 @@ The request body must be in JSON format and include the following parameter:
 ** Response
 
 Upon a successful request, the server will respond with a status code of ~200~ and a JSON object containing the following fields:
-- /Code/ (string): A code indicating the status of the operation.
-- /Data/ (array): An array of objects representing the notes added, where each object includes:
-- /ID/ (string): The identifier for the note.
-- /Note/ (string): The content of the note.
-- /User/ (string): The user who added the note.
-- /Timestamp/ (string): The time when the note was created.
-- /CaseId/ (string): The identifier for the case associated with the note.
-- /Info/ (null): Additional information, if any.
-- /MoreInfo/ (null): Further details, if applicable.
-- /NeedEval/ (boolean): A flag indicating whether further evaluation is needed.
+- *Code* (string): A code indicating the status of the operation.
+- *Data* (array): An array of objects representing the notes added, where each object includes:
+- *ID* (string): The identifier for the note.
+- *Note* (string): The content of the note.
+- *User* (string): The user who added the note.
+- *Timestamp* (string): The time when the note was created.
+- *CaseId* (string): The identifier for the case associated with the note.
+- *Info* (null): Additional information, if any.
+- *MoreInfo* (null): Further details, if applicable.
+- *NeedEval* (boolean): A flag indicating whether further evaluation is needed.
     
 
 *** Notes
 - Ensure that the ~CaseSn` provided in the request body corresponds to an existing case in the system.
 - The response will include the details of the notes added, which can be used for verification or further processing.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/CaseNotes
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/CaseNotes
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -1651,21 +1709,21 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|CaseSn|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "CaseSn": "string"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Case Notes Json)
+**** Request – 200-Success (Case Notes Json)
 #+BEGIN_EXAMPLE
 {
   "CaseSn": "12345"
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Case Notes Json)
+**** Response – 200-Success (Case Notes Json)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -1684,23 +1742,23 @@ JSON Structure
 
 *** CaseReports
 
-** Endpoint: Create Case Report
+*** Endpoint: Create Case Report
 
 This endpoint allows users to view case reports by submitting relevant case information.
 
 ** Request
-- /Method/: POST
-- /URL/: ~{{baseURL}}/CaseReports~
-- /Content-Type/: application/json
+- *Method*: POST
+- *URL*: ~{{baseURL}}/CaseReports~
+- *Content-Type*: application/json
     
 
-*** Request Body
+** Request Body
 
 The request body must be in JSON format and include the following parameter:
-- /CaseSn/ (string): The unique identifier for the case, which is used to associate the report with a specific case.
+- *CaseSn* (string): The unique identifier for the case, which is used to associate the report with a specific case.
     
 
-/Example Request Body/:
+*Example Request Body*:
 
 ``~ json
 {
@@ -1712,53 +1770,58 @@ The request body must be in JSON format and include the following parameter:
 ** Response
 
 Upon successful creation of the case report, the API will return a response with the following structure:
-- /Status Code/: 200
-- /Content-Type/: application/json
+- *Status Code*: 200
+- *Content-Type*: application/json
     
 
-*** Response Body
+** Response Body
 
 The response will contain the following fields:
-- /Code/ (string): A code indicating the status of the operation (empty if successful).
-- /Data/ (array): An array of objects containing details about the created case report, including:
-- /ID/ (string): The unique identifier for the report.
-- /ReportFileUrl/ (string): URL to access the report file.
-- /ReportFileUrl1/ (null): An additional report file URL (if applicable).
-- /DataFileUrl/ (string): URL to access the data file associated with the case.
-- /ModelFileUrl/ (string): URL to access the model file associated with the case.
-- /Notes/ (null): Any notes associated with the case report.
-- /CreatedByUser/ (string): The user who created the case report.
-- /CreateDate/ (string): The date when the case report was created.
-- /PatientSn/ (string): The unique identifier for the patient.
-- /PatientName/ (null): The name of the patient (if applicable).
-- /CaseSn/ (string): The case number associated with the report.
-- /CaseName/ (string): The name of the case.
-- /CaseStatus/ (string): The current status of the case.
-- /CaseSubStatus/ (string): The sub-status of the case.
-- /CaseAssignedToUser/ (null): The user to whom the case is assigned (if applicable).
-- /CaseModifyDate/ (string): The date when the case was last modified.
-- /SampleSn/ (string): The unique identifier for the sample.
-- /SampleVcfUrl/ (null): URL to access the sample VCF file (if applicable).
-- /Info/ (null): Additional information (if any).
-- /MoreInfo/ (null): More detailed information (if any).
+- *Code* (string): A code indicating the status of the operation (empty if successful).
+- *Data* (array): An array of objects containing details about the created case report, including:
+- *ID* (string): The unique identifier for the report.
+- *ReportFileUrl* (string): URL to access the report file.
+- *ReportFileUrl1* (null): An additional report file URL (if applicable).
+- *DataFileUrl* (string): URL to access the data file associated with the case.
+- *ModelFileUrl* (string): URL to access the model file associated with the case.
+- *Notes* (null): Any notes associated with the case report.
+- *CreatedByUser* (string): The user who created the case report.
+- *CreateDate* (string): The date when the case report was created.
+- *PatientSn* (string): The unique identifier for the patient.
+- *PatientName* (null): The name of the patient (if applicable).
+- *CaseSn* (string): The case number associated with the report.
+- *CaseName* (string): The name of the case.
+- *CaseStatus* (string): The current status of the case.
+- *CaseSubStatus* (string): The sub-status of the case.
+- *CaseAssignedToUser* (null): The user to whom the case is assigned (if applicable).
+- *CaseModifyDate* (string): The date when the case was last modified.
+- *SampleSn* (string): The unique identifier for the sample.
+- *SampleVcfUrl* (null): URL to access the sample VCF file (if applicable).
+- *Info* (null): Additional information (if any).
+- *MoreInfo* (null): More detailed information (if any).
 - *NeedEval** (boolean): Indicates if further evaluation is needed (true or false).
     
 
 This structure provides a comprehensive overview of the created case report and its associated details.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/CaseReports
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/CaseReports
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -1766,21 +1829,21 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|CaseSn|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "CaseSn": "string"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (All Case Reports)
+**** Request – 200-Success (All Case Reports)
 #+BEGIN_EXAMPLE
 {
   "CaseSn": "case12345"
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (All Case Reports)
+**** Response – 200-Success (All Case Reports)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -1809,14 +1872,14 @@ JSON Structure
 
 *** ClosedCasesReportList
 
-** Endpoint: ClosedCasesReportList
+*** Endpoint: ClosedCasesReportList
 
 This endpoint is used to retrieve a list of closed case reports based on a specified start time. It allows clients to query for reports that were closed after the provided timestamp.
 
 ** Request
-- /Method/: POST
-- /URL/: ~{{baseURL}}/ClosedCasesReportList~
-- /Request Body/: The request must include a JSON object with the following structure:
+- *Method*: POST
+- *URL*: ~{{baseURL}}/ClosedCasesReportList~
+- *Request Body*: The request must include a JSON object with the following structure:
     
 
 ``~ json
@@ -1825,14 +1888,14 @@ This endpoint is used to retrieve a list of closed case reports based on a speci
 }
 
  #+BEGIN_EXAMPLE
-- /Parameters/:
-- /StartTime/ (string): The timestamp from which to retrieve closed case reports. It should be in ISO 8601 format (e.g., "2024-07-06T18:36:47.970Z").
+- *Parameters*:
+- *StartTime* (string): The timestamp from which to retrieve closed case reports. It should be in ISO 8601 format (e.g., "2024-07-06T18:36:47.970Z").
         
 
 ** Response
-- /Status Code/: 200 OK
-- /Content-Type/: application/json
-- /Response Structure/: The response will return a JSON object with the following structure:
+- *Status Code*: 200 OK
+- *Content-Type*: application/json
+- *Response Structure*: The response will return a JSON object with the following structure:
     
 
 #+END_EXAMPLE json
@@ -1866,29 +1929,34 @@ This endpoint is used to retrieve a list of closed case reports based on a speci
 }
 
  ~``
-- /Fields/:
-- /Code/: A string indicating the status of the request.
-- /Data/: An array of objects representing the closed case reports. Each object contains various fields related to the report.
-- /Info/: Additional information about the request (if any).
-- /MoreInfo/: Further details that may be relevant (if any).
+- *Fields*:
+- *Code*: A string indicating the status of the request.
+- *Data*: An array of objects representing the closed case reports. Each object contains various fields related to the report.
+- *Info*: Additional information about the request (if any).
+- *MoreInfo*: Further details that may be relevant (if any).
 - *NeedEval**: A boolean indicating whether further evaluation is needed.
         
 
 This endpoint is essential for users who need to access and analyze closed case reports within a specified timeframe.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/ClosedCasesReportList
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/ClosedCasesReportList
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -1896,14 +1964,14 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|StartTime|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "StartTime": "2024-07-06T18:36:47.970Z"
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Closed Cases Reports)
+**** Response – 200-Success (Closed Cases Reports)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -1929,47 +1997,52 @@ JSON Structure
 
 *** CreateBatch
 
-** CreateBatch Endpoint
+*** CreateBatch Endpoint
 
 This endpoint is used to create a new batch of fastq files for processing in the system. It processes the provided data and returns a confirmation of the operation's success. For succesful operation, the Data Source must be configured and template should be configured correctly. [https://analysis.geneyx.com/DataEntryBatch/BatchTemplate](https://analysis.geneyx.com/DataEntryBatch/BatchTemplate)
 
 ** Request Format
-- /Method/: POST
-- /URL/: ~{{baseURL}}/CreateBatch~
-- /Content-Type/: application/json
+- *Method*: POST
+- *URL*: ~{{baseURL}}/CreateBatch~
+- *Content-Type*: application/json
     
 
-/Request Body/: The request body must be in JSON format and should include the necessary parameters required to create a batch. Each parameter should be clearly defined based on the specific requirements of your application.
+*Request Body*: The request body must be in JSON format and should include the necessary parameters required to create a batch. Each parameter should be clearly defined based on the specific requirements of your application.
 
 ** Response Structure
 
 Upon a successful request, the server will respond with a JSON object containing the following fields:
-- /Code/: A string indicating the status code of the operation.
-- /Data/: This field may contain additional data related to the batch creation, but in this case, it is ~null~.
-- /Info/: A string providing any relevant information about the operation.
-- /MoreInfo/: This field may provide further details, but it is ~null~ in this response.
+- *Code*: A string indicating the status code of the operation.
+- *Data*: This field may contain additional data related to the batch creation, but in this case, it is ~null~.
+- *Info*: A string providing any relevant information about the operation.
+- *MoreInfo*: This field may provide further details, but it is ~null~ in this response.
 - *NeedEval**: A boolean indicating whether further evaluation is required after the batch creation.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/CreateBatch
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/CreateBatch
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
 |Auth|ApiUserKey|The API user key|Yes|
 |Auth|CustomerAccountKey|Customer account key|No|
 
-*** Response – 200-Success (Create Batch Process)
+**** Response – 200-Success (Create Batch Process)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -1990,71 +2063,76 @@ JSON Structure
 
 *** CreateCase
 
-** Create Case API
+*** Create Case API
 
 This endpoint allows users to create a new case in the system. The request must include detailed information about the case, including patient details, genetic information, and associated samples. Subject must be present prior to upload.
 
 ** Request Format
 
 The request should be sent as a JSON object in the body of the POST request. Below are the required fields and their descriptions:
-- /SerialNumber/ (string): A unique identifier for the case.
-- /Name/ (string): The name associated with the case.
-- /Description/ (string): A brief description of the case.
-- /PhenAlleleFreq/ (number): The frequency of the phenotype allele.
-- /Phenotypes/ (string): A list of phenotypes associated with the case, formatted as a string.
-- /Owner/ (string): The name of the individual responsible for the case.
-- /OwnerDepartment/ (string): The department of the owner.
-- /GeneList/ (string): A list of genes relevant to the case.
-- /ProtocolId/ (string): The identifier for the protocol being used.
-- /SubjectId/ (string): The identifier for the subject of the case.
-- /ProbandSampleId/ (string): The identifier for the proband sample.
-- /AssociatedSamples/ (array|null): An array of associated sample identifiers, or null if none.
-- /AssignedToUserId/ (string|null): The user ID of the person assigned to the case, or null if unassigned.
-- /AssignedToFullName/ (string|null): The full name of the assigned user, or null if unassigned.
-- /AssignedToUser/ (string|null): The username of the assigned user, or null if unassigned.
+- *SerialNumber* (string): A unique identifier for the case.
+- *Name* (string): The name associated with the case.
+- *Description* (string): A brief description of the case.
+- *PhenAlleleFreq* (number): The frequency of the phenotype allele.
+- *Phenotypes* (string): A list of phenotypes associated with the case, formatted as a string.
+- *Owner* (string): The name of the individual responsible for the case.
+- *OwnerDepartment* (string): The department of the owner.
+- *GeneList* (string): A list of genes relevant to the case.
+- *ProtocolId* (string): The identifier for the protocol being used.
+- *SubjectId* (string): The identifier for the subject of the case.
+- *ProbandSampleId* (string): The identifier for the proband sample.
+- *AssociatedSamples* (array|null): An array of associated sample identifiers, or null if none.
+- *AssignedToUserId* (string|null): The user ID of the person assigned to the case, or null if unassigned.
+- *AssignedToFullName* (string|null): The full name of the assigned user, or null if unassigned.
+- *AssignedToUser* (string|null): The username of the assigned user, or null if unassigned.
     
 
 ** Response Structure
 
 Upon successful creation of a case, the API will respond with a JSON object containing the following fields:
-- /Code/ (string): A code indicating the status of the request.
-- /Data/ (object): Contains detailed information about the created case, including:
-- /PatientId/ (string): The identifier for the patient.
-- /SerialNumber/ (string): The serial number of the case.
-- /Name/ (string): The name associated with the case.
-- /Description/ (string): The description of the case.
-- /VersionSetId/ (string): The ID for the version set.
-- /Status/ (number): The status code of the case.
-- /MainSample/ (object): An object containing details about the main sample associated with the case.
-- /PhenAlleleFreq/ (number): The frequency of the phenotype allele.
-- /Owner/ (string): The owner of the case.
-- /IsAdvancedPhenotypes/ (boolean): Indicates if advanced phenotypes are used.
-- /SamplesReady/ (boolean): Indicates if the samples are ready for analysis.
-- /AssociatedSamples/ (array): An array of any associated samples.
+- *Code* (string): A code indicating the status of the request.
+- *Data* (object): Contains detailed information about the created case, including:
+- *PatientId* (string): The identifier for the patient.
+- *SerialNumber* (string): The serial number of the case.
+- *Name* (string): The name associated with the case.
+- *Description* (string): The description of the case.
+- *VersionSetId* (string): The ID for the version set.
+- *Status* (number): The status code of the case.
+- *MainSample* (object): An object containing details about the main sample associated with the case.
+- *PhenAlleleFreq* (number): The frequency of the phenotype allele.
+- *Owner* (string): The owner of the case.
+- *IsAdvancedPhenotypes* (boolean): Indicates if advanced phenotypes are used.
+- *SamplesReady* (boolean): Indicates if the samples are ready for analysis.
+- *AssociatedSamples* (array): An array of any associated samples.
         
 
 The response will also include additional metadata related to the case and its processing status.
 
 ** Status Codes
-- /200 OK/: The case was successfully created.
+- *200 OK**: The case was successfully created.
 - Other status codes may indicate errors or issues with the request.
     
 
 Ensure that all required fields are included in the request body to avoid errors during case creation.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/CreateCase
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/CreateCase
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -2076,7 +2154,7 @@ JSON Structure
 |Body|AssignedToFullName|||
 |Body|AssignedToUser|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "SerialNumber": "string",
@@ -2105,7 +2183,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Case Created)
+**** Request – 200-Success (Case Created)
 #+BEGIN_EXAMPLE
 {
   "SerialNumber": "1234567",
@@ -2125,7 +2203,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Case Created)
+**** Response – 200-Success (Case Created)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -2296,24 +2374,24 @@ JSON Structure
 
 *** CreateGenePanel
 
-** Create Gene Panel
+*** Create Gene Panel
 
 This endpoint allows you to create a new gene panel by providing specific details about the panel.
 
 ** Request
 
-/Method:/ POST  
-/URL:/ ~{{baseURL}}/CreateGenePanel~
+*Method:* POST  
+*URL:* ~{{baseURL}}/CreateGenePanel~
 
-*** Request Body
+** Request Body
 
 The request body must be in JSON format and include the following parameters:
-- /Name/ (string): The name of the gene panel.
-- /Description/ (string): A brief description of the gene panel.
-- /Category/ (string): The category under which the gene panel falls.
-- /Symbols/ (string): A string representing the symbols associated with the gene panel.
-- /GeneticModelNames/ (array of strings): An array containing the names of genetic models related to the gene panel.
-- /Disabled/ (boolean): A flag indicating whether the gene panel is disabled (true) or active (false).
+- *Name* (string): The name of the gene panel.
+- *Description* (string): A brief description of the gene panel.
+- *Category* (string): The category under which the gene panel falls.
+- *Symbols* (string): A string representing the symbols associated with the gene panel.
+- *GeneticModelNames* (array of strings): An array containing the names of genetic models related to the gene panel.
+- *Disabled* (boolean): A flag indicating whether the gene panel is disabled (true) or active (false).
     
 
 ** Response
@@ -2325,19 +2403,24 @@ Upon successful creation of the gene panel, the server will respond with a confi
 - The ~Disabled~ parameter is optional but can be used to deactivate the gene panel upon creation.
 - This endpoint is critical for managing gene panels in the application and should be used with appropriate permissions.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/CreateGenePanel
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/CreateGenePanel
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -2350,7 +2433,7 @@ JSON Structure
 |Body|GeneticModelNames|||
 |Body|Disabled|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "Name": "string",
@@ -2364,7 +2447,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Created Gene Panel)
+**** Request – 200-Success (Created Gene Panel)
 #+BEGIN_EXAMPLE
 {
   "Name": "GeneyxBRCApanel",
@@ -2378,7 +2461,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Created Gene Panel)
+**** Response – 200-Success (Created Gene Panel)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -2388,14 +2471,14 @@ JSON Structure
 
 *** CreateSample
 
-** Create Sample Endpoint
+*** Create Sample Endpoint
 
 This endpoint allows users to create a new sample entry in the system. It accepts various parameters related to the sample and the subject associated with it, which are essential for tracking and managing samples effectively. For automated sample upload, we recommend using scripts provided here: [https://github.com/geneyx/geneyx.analysis.api/tree/main/scripts.](https://github.com/geneyx/geneyx.analysis.api/tree/main/scripts.)
 
 ** Request Format
-- /HTTP Method/: POST
-- /Endpoint/: ~{{baseURL}}/CreateSample~
-- /Request Body/: The request body should be in JSON format and must include the following fields:
+- *HTTP Method*: POST
+- *Endpoint*: ~{{baseURL}}/CreateSample~
+- *Request Body*: The request body should be in JSON format and must include the following fields:
     
 
 ``~ json
@@ -2462,19 +2545,24 @@ Upon successful execution, the API will respond with a status code of ~200~ and 
 
 This response structure provides essential information about the result of the sample creation request, including any necessary follow-up actions.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/CreateSample
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/CreateSample
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -2518,7 +2606,7 @@ JSON Structure
 |Body|AssignedToFullName|||
 |Body|SkipAnnotation|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "SampleSerialNumber": "string",
@@ -2568,68 +2656,73 @@ JSON Structure
 
 *** Create/UpdatePatient
 
-** Create Patient Endpoint
+*** Create Patient Endpoint
 
 This endpoint allows you to create a new patient (subject) record in the system. It accepts a JSON payload containing various details about the patient.
 
 ** Request Body Parameters
-- /SerialNumber/ (string): A unique identifier for the patient.
-- /Name/ (string): The name of the patient.
-- /DateOfBirth/ (string, ISO 8601 format): The date of birth of the patient.
-- /Gender/ (string): The gender of the patient (e.g., 'M' for Male, 'F' for Female).
-- /Consang/ (nullable): Indicates consanguinity status.
-- /PopulationType/ (nullable): The population type of the patient.
-- /PaternalAncestry/ (nullable): Information about paternal ancestry.
-- /MaternalAncestry/ (nullable): Information about maternal ancestry.
-- /FamilyHistory/ (nullable): Details of the patient's family medical history.
-- /UseConsentPersonal/ (boolean): Indicates if personal consent is given.
-- /UseConsentClinical/ (boolean): Indicates if clinical consent is given.
-- /HasBioSample/ (boolean): Indicates if a biological sample is available.
-- /GenerallyHealthy/ (boolean): Indicates the general health status of the patient.
-- /PaternalGrandfather/ (nullable): Information about the paternal grandfather.
-- /PaternalGrandmother/ (nullable): Information about the paternal grandmother.
-- /MaternalGrandfather/ (nullable): Information about the maternal grandfather.
-- /MaternalGrandmother/ (nullable): Information about the maternal grandmother.
-- /ClinicalRecords/ (array of objects): An array containing clinical records associated with the patient. Each record includes:
-- /SubjectId/ (string): Identifier for the subject.
-- /RecordDate/ (string, ISO 8601 format): The date of the clinical record.
-- /Description/ (string): A description of the clinical record.
-- /PhenotypeCodes/ (array of strings): Codes representing the phenotypes.
+- *SerialNumber* (string): A unique identifier for the patient.
+- *Name* (string): The name of the patient.
+- *DateOfBirth* (string, ISO 8601 format): The date of birth of the patient.
+- *Gender* (string): The gender of the patient (e.g., 'M' for Male, 'F' for Female).
+- *Consang* (nullable): Indicates consanguinity status.
+- *PopulationType* (nullable): The population type of the patient.
+- *PaternalAncestry* (nullable): Information about paternal ancestry.
+- *MaternalAncestry* (nullable): Information about maternal ancestry.
+- *FamilyHistory* (nullable): Details of the patient's family medical history.
+- *UseConsentPersonal* (boolean): Indicates if personal consent is given.
+- *UseConsentClinical* (boolean): Indicates if clinical consent is given.
+- *HasBioSample* (boolean): Indicates if a biological sample is available.
+- *GenerallyHealthy* (boolean): Indicates the general health status of the patient.
+- *PaternalGrandfather* (nullable): Information about the paternal grandfather.
+- *PaternalGrandmother* (nullable): Information about the paternal grandmother.
+- *MaternalGrandfather* (nullable): Information about the maternal grandfather.
+- *MaternalGrandmother* (nullable): Information about the maternal grandmother.
+- *ClinicalRecords* (array of objects): An array containing clinical records associated with the patient. Each record includes:
+- *SubjectId* (string): Identifier for the subject.
+- *RecordDate* (string, ISO 8601 format): The date of the clinical record.
+- *Description* (string): A description of the clinical record.
+- *PhenotypeCodes* (array of strings): Codes representing the phenotypes.
         
 
 ** Expected Response
 
 On a successful request, the API returns a ~200 OK~ status with a JSON response that includes:
-- /Code/ (string): A code indicating the status of the operation.
-- /Data/ (object): Contains the details of the created patient record, including:
-- /SerialNumber/, /Name/, /DateOfBirth/, /Gender/: Echoed back from the request.
-- /Consang/ (integer): The consanguinity status.
-- /UseConsentPersonal/, /UseConsentClinical/, /HasBioSample/, /GenerallyHealthy/ (boolean): Echoed back from the request.
-- /ID/ (string): The unique identifier assigned to the patient record.
-- /CreatedByUser/, /CreateDate/, /ModifiedByUser/, /ModifyDate/ (string): Metadata about the record creation and modification.
-- /Info/ (nullable): Additional information about the operation.
-- /MoreInfo/ (nullable): Any extra information that might be relevant.
-- /NeedEval/ (boolean): Indicates if further evaluation is needed.
+- *Code* (string): A code indicating the status of the operation.
+- *Data* (object): Contains the details of the created patient record, including:
+- *SerialNumber*, *Name*, *DateOfBirth*, *Gender*: Echoed back from the request.
+- *Consang* (integer): The consanguinity status.
+- *UseConsentPersonal*, *UseConsentClinical*, *HasBioSample*, *GenerallyHealthy* (boolean): Echoed back from the request.
+- *ID* (string): The unique identifier assigned to the patient record.
+- *CreatedByUser*, *CreateDate*, *ModifiedByUser*, *ModifyDate* (string): Metadata about the record creation and modification.
+- *Info* (nullable): Additional information about the operation.
+- *MoreInfo* (nullable): Any extra information that might be relevant.
+- *NeedEval* (boolean): Indicates if further evaluation is needed.
     
 
-** Notes
+*** Notes
 - Ensure that all required fields are provided in the request body.
 - The ~ClinicalRecords~ array can contain multiple records; each should follow the specified structure.
 - The API will return relevant metadata about the created patient record in the response.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/Patient
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/Patient
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -2654,7 +2747,7 @@ JSON Structure
 |Body|MaternalGrandmother|||
 |Body|ClinicalRecords|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "SerialNumber": "string",
@@ -2687,7 +2780,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Create Patient)
+**** Request – 200-Success (Create Patient)
 #+BEGIN_EXAMPLE
 {
   "SerialNumber": "123456",
@@ -2721,7 +2814,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Update Patient)
+**** Request – 200-Success (Update Patient)
 #+BEGIN_EXAMPLE
 {
   "SerialNumber": "12345",
@@ -2755,7 +2848,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Create Patient)
+**** Response – 200-Success (Create Patient)
 #+BEGIN_EXAMPLE
 {
   "SerialNumber": "123456",
@@ -2789,7 +2882,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Update Patient)
+**** Response – 200-Success (Update Patient)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -2824,25 +2917,25 @@ JSON Structure
 
 *** DataEntryBatches
 
-** Endpoint Description
+*** Endpoint Description
 
 This endpoint is used to submit data entry batches for processing. It allows clients to send a request to create or update data batches in the system.
 
 ** Request
-- /Method/: POST
-- /URL/: ~{{baseURL}}/DataEntryBatches~
-- /Content-Type/: application/json
+- *Method*: POST
+- *URL*: ~{{baseURL}}/DataEntryBatches~
+- *Content-Type*: application/json
     
 
-*** Request Body
+** Request Body
 
 The request body must be in JSON format and contains the following parameters:
-- /Query/ (nullable, string): This parameter can be used to specify a search query. If not needed, it can be set to ~null~.
-- /Page/ (integer): Indicates the page number for pagination. Default is ~0~.
-- /PageSize/ (integer): Specifies the number of records to return per page. Default is ~0~, which may indicate no limit.
+- *Query* (nullable, string): This parameter can be used to specify a search query. If not needed, it can be set to ~null~.
+- *Page* (integer): Indicates the page number for pagination. Default is ~0~.
+- *PageSize* (integer): Specifies the number of records to return per page. Default is ~0~, which may indicate no limit.
     
 
-/Example Request Body:/
+*Example Request Body:*
 
 ``~ json
 {
@@ -2856,35 +2949,40 @@ The request body must be in JSON format and contains the following parameters:
 ** Response
 
 Upon a successful request, the server responds with a 200 status code and a JSON object containing the following structure:
-- /Code/ (string): A code representing the status of the request, typically empty if successful.
-- /Data/ (array): An array containing objects with the following fields:
-- /FileName/ (string): The name of the file associated with the data entry.
-- /ErrorResult/ (nullable): Any error results encountered during processing, if applicable.
-- /Status/ (integer): A numeric status code indicating the processing status.
-- /StatusName/ (string): A human-readable name for the status.
-- /Name/ (string): The name associated with the data entry.
-- /ID/ (string): A unique identifier for the data entry.
-- /CreatedByUser/ (string): The user who created the entry.
-- /CreateDate/ (string): The date when the entry was created.
-- /ModifiedByUser/ (string): The user who last modified the entry.
-- /ModifyDate/ (string): The date when the entry was last modified.
-- /Info/ (nullable): Additional information about the request, if available.
-- /MoreInfo/ (nullable): Further details that may be relevant.
-- /NeedEval/ (boolean): Indicates if further evaluation is required for the request.
+- *Code* (string): A code representing the status of the request, typically empty if successful.
+- *Data* (array): An array containing objects with the following fields:
+- *FileName* (string): The name of the file associated with the data entry.
+- *ErrorResult* (nullable): Any error results encountered during processing, if applicable.
+- *Status* (integer): A numeric status code indicating the processing status.
+- *StatusName* (string): A human-readable name for the status.
+- *Name* (string): The name associated with the data entry.
+- *ID* (string): A unique identifier for the data entry.
+- *CreatedByUser* (string): The user who created the entry.
+- *CreateDate* (string): The date when the entry was created.
+- *ModifiedByUser* (string): The user who last modified the entry.
+- *ModifyDate* (string): The date when the entry was last modified.
+- *Info* (nullable): Additional information about the request, if available.
+- *MoreInfo* (nullable): Further details that may be relevant.
+- *NeedEval** (boolean): Indicates if further evaluation is required for the request.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/DataEntryBatches
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/DataEntryBatches
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -2894,7 +2992,7 @@ JSON Structure
 |Body|Page|||
 |Body|PageSize|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "Query": null,
@@ -2903,7 +3001,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (List of Batch Entries)
+**** Response – 200-Success (List of Batch Entries)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -2926,19 +3024,19 @@ JSON Structure
 
 *** DeleteSample
 
-/Endpoint Description/
+*Endpoint Description*
 
-This endpoint allows users to /delete a sample/ from the Geneyx platform by specifying its ~SampleSn~ (sample serial number). Deletion is irreversible and will remove the sample and associated data from the account.
+This endpoint allows users to *delete a sample* from the Geneyx platform by specifying its ~SampleSn~ (sample serial number). Deletion is irreversible and will remove the sample and associated data from the account.
 
 ---
 
-** /Request Parameters/
+*** *Request Parameters*
 
 The request body should be formatted as a JSON object with the following parameter:
-- /SampleSn/ (string, required): The serial number of the sample to be deleted.
+- *SampleSn* (string, required): The serial number of the sample to be deleted.
     
 
-/Example Request:/
+*Example Request:*
 
 #+BEGIN_EXAMPLE
 {
@@ -2949,17 +3047,17 @@ The request body should be formatted as a JSON object with the following paramet
 
 ---
 
-** /Expected Response/
+** *Expected Response*
 
 Upon a successful request, the server will return a JSON object with the following fields:
-- /Code/ (string): A status message, typically ~"success"~ if the deletion completed without errors.
-- /Data/ (boolean): ~true~ if the sample was successfully deleted; ~false~ otherwise.
-- /Info/ (nullable): Additional context if relevant; often ~null~.
-- /MoreInfo/ (nullable): Supplementary information; typically ~null~.
-- /NeedEval/ (boolean): Indicates whether further evaluation is required; usually ~false~.
+- *Code* (string): A status message, typically ~"success"~ if the deletion completed without errors.
+- *Data* (boolean): ~true~ if the sample was successfully deleted; ~false~ otherwise.
+- *Info* (nullable): Additional context if relevant; often ~null~.
+- *MoreInfo* (nullable): Supplementary information; typically ~null~.
+- *NeedEval* (boolean): Indicates whether further evaluation is required; usually ~false~.
     
 
-/Example Response:/
+*Example Response:*
 
 #+END_EXAMPLE
 {
@@ -2974,25 +3072,30 @@ Upon a successful request, the server will return a JSON object with the followi
 
 ---
 
-** /Notes/
+** *Notes*
 - Deleting a sample will also remove associated files (VCF, BAM, QC metrics, etc.).
 - Ensure that the ~SampleSn` is correct and that deletion is intended — *this action cannot be undone**.
 - If the sample is part of a case, the case may also need to be updated or deleted separately.
 - You must have the appropriate permissions to perform a delete operation.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/Sample
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/Sample
 
-*** Action:
+**** Action
+
 DELETE
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -3000,7 +3103,7 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|SampleSn|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "SampleSn": "string"
@@ -3009,12 +3112,12 @@ JSON Structure
 
 *** DeletePatient
 
-** Delete Patient Record
+*** Delete Patient Record
 
 This endpoint allows you to delete a specific patient record from the system.
 
 ** Request Parameters
-- /URL Parameter/:
+- *URL Parameter*:
 - ~patientSn~ (string): The unique identifier for the patient whose record you wish to delete. This parameter is required.
         
 
@@ -3027,19 +3130,24 @@ Upon successful deletion, the response will confirm the operation. The structure
 
 Make sure to handle the response appropriately to inform the user of the result of their request.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/patient/{patientSn}
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/patient/{patientSn}
 
-*** Action:
+**** Action
+
 DELETE
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -3048,14 +3156,14 @@ JSON Structure
 
 *** DeleteCase
 
-** Delete Case Endpoint
+*** Delete Case Endpoint
 
 This endpoint allows users to delete a specific case identified by its unique serial number (~caseSn~).
 
 ** Request
-- /Method/: ~DELETE~
-- /Endpoint/: ~{{baseURL}}/case/{caseSn}~
-- /Path Parameter/:
+- *Method*: ~DELETE~
+- *Endpoint*: ~{{baseURL}}/case/{caseSn}~
+- *Path Parameter*:
 - ~caseSn~ (string): The unique serial number of the case that you want to delete.
         
 
@@ -3063,23 +3171,28 @@ This endpoint allows users to delete a specific case identified by its unique se
 
 Upon a successful deletion, the API will return a response indicating the status of the operation. The expected response format is typically a confirmation message or status code indicating that the case has been successfully deleted.
 
-** Notes
+*** Notes
 - Ensure that the ~caseSn~ provided in the request is valid and corresponds to an existing case in the system.
 - Deleting a case is irreversible; once deleted, the case cannot be recovered.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/case/{caseSn}
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/case/{caseSn}
 
-*** Action:
+**** Action
+
 DELETE
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -3088,41 +3201,46 @@ JSON Structure
 
 *** DeleteSeqSample
 
-** DELETE Request to Remove a Sequence Sample
+*** DELETE Request to Remove a Sequence Sample
 
 This endpoint allows you to delete a specific sequence sample identified by its unique serial number (~seqSampleSn~).
 
 ** Request Parameters
-- /seqSampleSn/ (path parameter): The unique identifier for the sequence sample that you wish to delete. This parameter is required.
+- *seqSampleSn* (path parameter): The unique identifier for the sequence sample that you wish to delete. This parameter is required.
     
 
 ** Expected Response
 
 Upon a successful deletion, the API responds with a JSON object containing the following fields:
-- /Code/: A string that may contain error codes or messages (empty in this case).
-- /Data/: A boolean indicating the success of the operation. A value of ~true~ confirms that the sequence sample was successfully deleted.
-- /Info/: Additional information about the request (null in this case).
-- /MoreInfo/: Further details if available (null in this case).
-- /NeedEval/: A boolean indicating whether further evaluation is needed after the deletion (true in this case).
+- *Code*: A string that may contain error codes or messages (empty in this case).
+- *Data*: A boolean indicating the success of the operation. A value of ~true~ confirms that the sequence sample was successfully deleted.
+- *Info*: Additional information about the request (null in this case).
+- *MoreInfo*: Further details if available (null in this case).
+- *NeedEval*: A boolean indicating whether further evaluation is needed after the deletion (true in this case).
     
 
 *** Notes
 - A successful response status of ~200~ indicates that the deletion was processed correctly.
 - Ensure that the ~seqSampleSn~ provided is valid and corresponds to an existing sequence sample to avoid errors.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/seqSample/{seqSampleSn}
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/seqSample/{seqSampleSn}
 
-*** Action:
+**** Action
+
 DELETE
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -3131,21 +3249,21 @@ JSON Structure
 
 *** EnrichmentKits
 
-** /Endpoint Description/
+*** *Endpoint Description*
 
 This endpoint retrieves a list of available enrichment kits configured for the user's account. These kits are used to define targeted genomic regions during sequencing and analysis. The returned names can be used when uploading or annotating samples.
 
 ---
 
-** /Request Parameters/
+** *Request Parameters*
 
 The request body should be formatted as a JSON object with the following parameters:
-- /Query/ (string or null, optional): A string to filter enrichment kit names. If ~null~, all available kits are returned.
-- /Page/ (integer, optional): Page number for pagination. A value of ~0~ returns the first page.
-- /PageSize/ (integer, optional): Number of items per page. A value of ~0~ disables pagination and returns the full list.
+- *Query* (string or null, optional): A string to filter enrichment kit names. If ~null~, all available kits are returned.
+- *Page* (integer, optional): Page number for pagination. A value of ~0~ returns the first page.
+- *PageSize* (integer, optional): Number of items per page. A value of ~0~ disables pagination and returns the full list.
     
 
-/Example Request:/
+*Example Request:*
 
 #+BEGIN_EXAMPLE
 {
@@ -3158,17 +3276,17 @@ The request body should be formatted as a JSON object with the following paramet
 
 ---
 
-** /Expected Response/
+** *Expected Response*
 
 Upon a successful request, the server will return a JSON object with the following fields:
-- /Code/ (string): ~"success"~ if the request completed successfully.
-- /Data/ (array of strings): A list of enrichment kit names available to the user or organization.
-- /Info/ (nullable): Additional metadata if applicable; typically ~null~.
-- /MoreInfo/ (nullable): Additional context; typically ~null~.
-- /NeedEval/ (boolean): Indicates whether further evaluation is needed; usually ~false~.
+- *Code* (string): ~"success"~ if the request completed successfully.
+- *Data* (array of strings): A list of enrichment kit names available to the user or organization.
+- *Info* (nullable): Additional metadata if applicable; typically ~null~.
+- *MoreInfo* (nullable): Additional context; typically ~null~.
+- *NeedEval* (boolean): Indicates whether further evaluation is needed; usually ~false~.
     
 
-/Example Response:/
+*Example Response:*
 
 #+END_EXAMPLE
 {
@@ -3189,24 +3307,29 @@ Upon a successful request, the server will return a JSON object with the followi
 
 ---
 
-** /Notes/
+** *Notes**
 - The kit names returned should be used exactly as provided when assigning an enrichment kit to a sample.
 - If no kits are returned, ensure that your account is properly configured with at least one active enrichment kit.
 - Pagination is optional. To retrieve all kits in a single response, set ~PageSize~ to ~0`.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/EnrichmentKits
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/EnrichmentKits
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -3216,7 +3339,7 @@ JSON Structure
 |Body|Page|||
 |Body|PageSize|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "Query": null,
@@ -3227,12 +3350,12 @@ JSON Structure
 
 *** EnrichmentKit
 
-** GET Sequence Machine
+*** GET Sequence Machine
 
 This endpoint allows you to view information associated with a specified enrichment kit.
 
 ** Request Parameters
-- /URL Parameter/:
+- *URL Parameter*:
 - enrichmentKitSn (string): The unique identifier for the enrichment kit.
         
 
@@ -3241,26 +3364,31 @@ This endpoint allows you to view information associated with a specified enrichm
 Upon success, the response will confirm the operation. The structure of the response may include:
 - A success message indicating that the sequence machine is present.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/enrichmentKit/{enrichmentKitSn}
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/enrichmentKit/{enrichmentKitSn}
 
-*** Action:
+**** Action
+
 GET
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
 |Auth|ApiUserKey|The API user key|Yes|
 |Auth|CustomerAccountKey|Customer account key|No|
 
-*** Response – 200-Success (Enrichment Kit Details)
+**** Response – 200-Success (Enrichment Kit Details)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -3292,22 +3420,22 @@ JSON Structure
 
 *** GenePanels
 
-** Gene Panels API Endpoint
+*** Gene Panels API Endpoint
 
 This endpoint allows you to retrieve gene panel information based on the provided query parameters.
 
 ** Request
-- /Method:/ POST
-- /Endpoint:/ ~{{baseURL}}/GenePanels~
-- /Request Body:/
+- *Method:* POST
+- *Endpoint:* ~{{baseURL}}/GenePanels~
+- *Request Body:*
 - ~Query~ (string, optional): A search query for filtering the gene panels. Currently, it can be set to ~null~.
 - ~Page~ (integer): The page number for pagination. This should be set to ~0~ for the first page.
 - ~PageSize~ (integer): The number of items to return per page. This should be set to ~0~ to indicate no specific size.
         
 
 ** Response
-- /Status Code:/ 200 OK
-- /Content-Type:/ application/json
+- *Status Code:* 200 OK
+- *Content-Type:* application/json
 - *Response Body:**
 - ~Code~ (string): A code indicating the status of the request.
 - ~Data~ (array of strings): An array containing the gene panel data. In this case, it may return an empty string if no data is found.
@@ -3318,19 +3446,24 @@ This endpoint allows you to retrieve gene panel information based on the provide
 
 This endpoint is useful for querying gene panels with pagination support.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/GenePanels
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/GenePanels
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -3340,7 +3473,7 @@ JSON Structure
 |Body|Page|||
 |Body|PageSize|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "Query": null,
@@ -3349,7 +3482,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (List Gene Panels)
+**** Response – 200-Success (List Gene Panels)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -3388,22 +3521,22 @@ JSON Structure
 
 *** GetCoverageForGenes
 
-** GetCoverageForGenes
+*** GetCoverageForGenes
 
 This endpoint is used to retrieve coverage information for specific genes based on a provided sample identifier.
 
 ** Request
-- /Method/: POST
-- /URL/: ~{{baseURL}}/GetCoverageForGenes~
-- /Request Body/ (JSON):
+- *Method*: POST
+- *URL*: ~{{baseURL}}/GetCoverageForGenes~
+- *Request Body* (JSON):
 - ~sampleSn~ (string): The sample identifier for which the coverage information is requested. This should be a unique identifier representing the specific genomic sample.
 - ~genes~ (string): A comma-separated list of gene symbols for which the coverage data is requested. In this case, "BRCA1" is specified.
         
 
 ** Response
-- /Status Code/: 200 (OK)
-- /Content-Type/: application/json
-- /Response Body/ (JSON):
+- *Status Code*: 200 (OK)
+- *Content-Type*: application/json
+- *Response Body* (JSON):
 - ~Code~ (string): A code indicating the status of the request. An empty string typically indicates success.
 - ~Data~ (null): This field contains the coverage data, which may be null if no data is available.
 - ~Info~ (string): Additional information about the request status. An empty string typically indicates no additional information.
@@ -3411,23 +3544,28 @@ This endpoint is used to retrieve coverage information for specific genes based 
 - ~NeedEval~ (boolean): A flag indicating whether further evaluation is needed for the request. A value of true suggests that additional processing may be required.
         
 
-** Notes
+*** Notes
 - Ensure that the ~sampleSn~ and ~genes~ parameters are correctly formatted to avoid errors in the request.
 - The response will primarily indicate whether further evaluation is required and may not always return coverage data.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/GetCoverageForGenes
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/GetCoverageForGenes
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -3436,7 +3574,7 @@ JSON Structure
 |Body|sampleSn|||
 |Body|genes|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "sampleSn": "string",
@@ -3444,7 +3582,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Gene List Coverage JSON)
+**** Request – 200-Success (Gene List Coverage JSON)
 #+BEGIN_EXAMPLE
 {
   "sampleSn": "12345",
@@ -3452,7 +3590,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Gene List Coverage JSON)
+**** Response – 200-Success (Gene List Coverage JSON)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -3463,23 +3601,23 @@ JSON Structure
 
 *** GetCoverageForGenePanel
 
-** Get Coverage For Gene Panel
+*** Get Coverage For Gene Panel
 
 This endpoint allows users to retrieve coverage information for a specified gene panel based on a sample identifier.
 
 ** Request
 
-/Method:/ POST  
-/URL:/ ~{{baseURL}}/GetCoverageForGenePanel~
+*Method:* POST  
+*URL:* ~{{baseURL}}/GetCoverageForGenePanel~
 
-*** Request Body
+** Request Body
 
 The request body must be sent in JSON format and includes the following parameters:
-- /sampleSn/ (string): The unique identifier for the sample. This should be formatted as a string that represents the specific sample being queried.
-- /genePanelSn/ (string): The identifier for the gene panel. This specifies which gene panel's coverage information is being requested.
+- *sampleSn* (string): The unique identifier for the sample. This should be formatted as a string that represents the specific sample being queried.
+- *genePanelSn* (string): The identifier for the gene panel. This specifies which gene panel's coverage information is being requested.
     
 
-/Example Request Body:/
+*Example Request Body:*
 
 ``~ json
 {
@@ -3491,36 +3629,41 @@ The request body must be sent in JSON format and includes the following paramete
 
 ** Response
 
-/Status Code:/ 200  
-/Content-Type:/ application/json
+*Status Code:* 200  
+*Content-Type:* application/json
 
-*** Response Body
+** Response Body
 
 The response will contain the following fields:
-- /Code/ (string): A code indicating the status of the request. An empty string typically indicates success.
-- /Data/ (null): This field will return null, indicating that no additional data is provided in the response.
-- /Info/ (string): Additional information regarding the request status. An empty string typically indicates no further information is available.
-- /MoreInfo/ (null): This field will return null, indicating that no further details are available.
-- /NeedEval/ (boolean): A flag indicating whether further evaluation is needed based on the request.
+- *Code* (string): A code indicating the status of the request. An empty string typically indicates success.
+- *Data* (null): This field will return null, indicating that no additional data is provided in the response.
+- *Info* (string): Additional information regarding the request status. An empty string typically indicates no further information is available.
+- *MoreInfo* (null): This field will return null, indicating that no further details are available.
+- *NeedEval* (boolean): A flag indicating whether further evaluation is needed based on the request.
     
 
-** Notes
+*** Notes
 - Ensure that the sample and gene panel identifiers are correct to receive accurate coverage information.
 - The response indicates whether further evaluation is required based on the request parameters.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/GetCoverageForGenePanel
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/GetCoverageForGenePanel
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -3529,7 +3672,7 @@ JSON Structure
 |Body|sampleSn|||
 |Body|genePanelSn|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "sampleSn": "string",
@@ -3537,7 +3680,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Panel Coverage JSON)
+**** Request – 200-Success (Panel Coverage JSON)
 #+BEGIN_EXAMPLE
 {
   "sampleSn": "12345",
@@ -3545,7 +3688,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Panel Coverage JSON)
+**** Response – 200-Success (Panel Coverage JSON)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -3556,23 +3699,23 @@ JSON Structure
 
 *** GetExistSamples
 
-** GetExistSamples Endpoint
+*** GetExistSamples Endpoint
 
 This endpoint allows users to check the existence of samples based on their serial numbers. It accepts a list of sample serial numbers and returns information regarding their existence.
 
 ** Request
-- /Method/: POST
-- /URL/: ~{{baseURL}}/GetExistSamples~
-- /Content-Type/: application/json
+- *Method*: POST
+- *URL*: ~{{baseURL}}/GetExistSamples~
+- *Content-Type*: application/json
     
 
-*** Request Body
+** Request Body
 
 The request body must be in JSON format and should include the following parameter:
 - ~sampleSerialNumbers~ (Array of Strings): A list of sample serial numbers to check for existence. Each serial number should be a valid string.
     
 
-/Example Request Body:/
+*Example Request Body:*
 
 ``~ json
 {
@@ -3581,11 +3724,11 @@ The request body must be in JSON format and should include the following paramet
 
  #+BEGIN_EXAMPLE
 ** Response
-- /Status Code/: 200
-- /Content-Type/: application/json
+- *Status Code*: 200
+- *Content-Type*: application/json
     
 
-*** Response Body
+** Response Body
 
 The response will be in JSON format and contains the following fields:
 - ~Code~ (String): A code indicating the status of the request.
@@ -3610,19 +3753,24 @@ The response will be in JSON format and contains the following fields:
 
 This endpoint is useful for validating the presence of specific samples in the system, allowing users to manage their data effectively.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/GetExistSamples
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/GetExistSamples
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -3630,7 +3778,7 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|sampleSerialNumbers|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "sampleSerialNumbers": [
@@ -3640,7 +3788,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Samples Exist)
+**** Request – 200-Success (Samples Exist)
 #+BEGIN_EXAMPLE
 {
   "sampleSerialNumbers": [
@@ -3650,7 +3798,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Fail (No Sample Exists)
+**** Request – 200-Fail (No Sample Exists)
 #+BEGIN_EXAMPLE
 {
   "sampleSerialNumbers": [
@@ -3659,7 +3807,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Samples Exist)
+**** Response – 200-Success (Samples Exist)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -3671,7 +3819,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Fail (No Sample Exists)
+**** Response – 200-Fail (No Sample Exists)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -3682,14 +3830,14 @@ JSON Structure
 
 *** GetSampleMetricsFile
 
-** Get Sample Metrics File URL
+*** Get Sample Metrics File URL
 
 This endpoint allows users to retrieve a sample metrics file based on the provided sample serial number.
 
 ** Request
-- /Method/: POST
-- /Endpoint/: ~https://analysis.geneyx.com/api/GetSampleMetricsFileUrl~
-- /Request Body/: The request should include a JSON object with the following parameter:
+- *Method*: POST
+- *Endpoint*: ~https://analysis.geneyx.com/api/GetSampleMetricsFileUrl~
+- *Request Body*: The request should include a JSON object with the following parameter:
 - ~SampleSn~ (string): The serial number of the sample for which the metrics file URL is being requested.
         
 
@@ -3702,19 +3850,24 @@ This endpoint allows users to retrieve a sample metrics file based on the provid
 
  ~``
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/GetSampleMetricsFile
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/GetSampleMetricsFile
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -3722,39 +3875,39 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|SampleSn|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "SampleSn": "string"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (QC-Metrics.zip)
+**** Request – 200-Success (QC-Metrics.zip)
 #+BEGIN_EXAMPLE
 {
   "SampleSn": "12345"
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (QC-Metrics.zip)
+**** Response – 200-Success (QC-Metrics.zip)
 #+BEGIN_EXAMPLE
 (binary stream – gzipped VCF content)
 #+END_EXAMPLE
 
 *** GetSampleMetricsFileUrl
 
-** Get Sample Metrics File URL
+*** Get Sample Metrics File URL
 
 This endpoint allows users to retrieve the URL for a sample metrics file based on the provided sample serial number.
 
 ** Request
-- /Method/: POST
-- /Endpoint/: ~{{baseURL}}/GetSampleMetricsFileUrl~
-- /Request Body/: The request should include a JSON object with the following parameter:
+- *Method*: POST
+- *Endpoint*: ~{{baseURL}}/GetSampleMetricsFileUrl~
+- *Request Body*: The request should include a JSON object with the following parameter:
 - ~SampleSn~ (string): The serial number of the sample for which the metrics file URL is being requested.
         
 
-/Example Request Body/:
+*Example Request Body*:
 
 ``~ json
 {
@@ -3764,9 +3917,9 @@ This endpoint allows users to retrieve the URL for a sample metrics file based o
  ~`~
 
 ** Response
-- /Status Code/: 200
-- /Content-Type/: application/json
-- /Response Body/: The response will return a JSON object with the following fields:
+- *Status Code*: 200
+- *Content-Type*: application/json
+- *Response Body*: The response will return a JSON object with the following fields:
 - ~Code~ (string): A code indicating the status of the request.
 - ~Data~ (string): The URL for the sample metrics file, if available.
 - ~Info~ (null): Additional information, if any.
@@ -3778,19 +3931,24 @@ This endpoint allows users to retrieve the URL for a sample metrics file based o
 - Ensure that the ~SampleSn~ parameter is correctly formatted to avoid errors in retrieving the metrics file URL.
 - The ~NeedEval` field in the response indicates whether further evaluation or action is required based on the request.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/GetSampleMetricsFileUrl
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/GetSampleMetricsFileUrl
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -3798,21 +3956,21 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|SampleSn|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "SampleSn": "string"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (QC-Metrics URL)
+**** Request – 200-Success (QC-Metrics URL)
 #+BEGIN_EXAMPLE
 {
   "SampleSn": "12345"
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (QC-Metrics URL)
+**** Response – 200-Success (QC-Metrics URL)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -3823,15 +3981,15 @@ JSON Structure
 
 *** GetVcfSampleArtifact
 
-** GetVcfSampleArtifact
+*** GetVcfSampleArtifact
 
 This endpoint is used to retrieve VCF sample artifacts based on the specified pipeline type and sample serial number.
 
 ** Request Parameters
 
 The request body must be in JSON format and include the following parameters:
-- /PipelineType/ (string): Specifies the type of pipeline to be used. Acceptable values include "SNV" (Single Nucleotide Variation) or "SV" (Structural Variation).
-- /SampleSn/ (string): Represents the sample serial number that uniquely identifies the sample for which the VCF artifact is requested.
+- *PipelineType* (string): Specifies the type of pipeline to be used. Acceptable values include "SNV" (Single Nucleotide Variation) or "SV" (Structural Variation).
+- *SampleSn* (string): Represents the sample serial number that uniquely identifies the sample for which the VCF artifact is requested.
     
 
 ** Example Request Body
@@ -3844,23 +4002,28 @@ The request body must be in JSON format and include the following parameters:
 
  ~`~
 
-** Notes
+*** Notes
 - Ensure that the ~PipelineType~ is correctly specified as either "SNV" or "SV" to avoid errors.
 - The ~SampleSn` should be a valid identifier for the sample; otherwise, the request may return an error or an empty response.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/GetVcfSampleArtifact
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/GetVcfSampleArtifact
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -3869,7 +4032,7 @@ JSON Structure
 |Body|PipelineType|||
 |Body|SampleSn|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "PipelineType": "SNV or SV",
@@ -3877,7 +4040,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (SNV.artifact.gz)
+**** Request – 200-Success (SNV.artifact.gz)
 #+BEGIN_EXAMPLE
 {
   "FileType": "SNV",
@@ -3885,7 +4048,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (SV.artifact.gz)
+**** Request – 200-Success (SV.artifact.gz)
 #+BEGIN_EXAMPLE
 {
   "FileType": "SV",
@@ -3893,19 +4056,19 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (SNV.artifact.gz)
+**** Response – 200-Success (SNV.artifact.gz)
 #+BEGIN_EXAMPLE
 (binary stream – gzipped VCF content)
 #+END_EXAMPLE
 
-*** Response – 200-Success (SV.artifact.gz)
+**** Response – 200-Success (SV.artifact.gz)
 #+BEGIN_EXAMPLE
 (binary stream – gzipped VCF content)
 #+END_EXAMPLE
 
 *** GetVcfSampleCoverage
 
-** GetVcfSampleCoverage
+*** GetVcfSampleCoverage
 
 This endpoint allows you to retrieve the coverage information for a specific sample based on its serial number.
 
@@ -3920,7 +4083,7 @@ This endpoint allows you to retrieve the coverage information for a specific sam
 ** Request Parameters
 
 The request body must be in JSON format and should include the following parameter:
-- /SampleSn/ (string): The serial number of the sample for which the coverage information is being requested.
+- *SampleSn* (string): The serial number of the sample for which the coverage information is being requested.
     
 
 *** Expected Response Format
@@ -3929,19 +4092,24 @@ The response will typically include details regarding the coverage of the specif
 
 Ensure that the ~SampleSn~ is correctly formatted to retrieve accurate coverage information.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/GetVcfSampleCoverage
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/GetVcfSampleCoverage
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -3949,21 +4117,21 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|SampleSn|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "SampleSn": "string"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Coverage JSON)
+**** Request – 200-Success (Coverage JSON)
 #+BEGIN_EXAMPLE
 {
   "SampleSn": "12345"
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Coverage JSON)
+**** Response – 200-Success (Coverage JSON)
 #+BEGIN_EXAMPLE
 {
     "A3GALT2": {
@@ -4073,7 +4241,7 @@ JSON Structure
 
 *** GetVcfSampleQcData
 
-** GetVcfSampleCoverage
+*** GetVcfSampleCoverage
 
 This endpoint allows you to retrieve the sample QC coverage information for a specific sample based on its serial number.
 
@@ -4088,7 +4256,7 @@ This endpoint allows you to retrieve the sample QC coverage information for a sp
 ** Request Parameters
 
 The request body must be in JSON format and should include the following parameter:
-- /SampleSn/ (string): The serial number of the sample for which the coverage information is being requested.
+- *SampleSn* (string): The serial number of the sample for which the coverage information is being requested.
     
 
 *** Expected Response Format
@@ -4097,19 +4265,24 @@ The response will typically include details regarding the coverage of the specif
 
 Ensure that the ~SampleSn~ is correctly formatted to retrieve accurate coverage information.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/GetVcfSampleQcData
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/GetVcfSampleQcData
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -4117,21 +4290,21 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|SampleSn|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "SampleSn": "string"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (QcData JSON))
+**** Request – 200-Success (QcData JSON))
 #+BEGIN_EXAMPLE
 {
   "SampleSn": "12345"
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (QcData JSON))
+**** Response – 200-Success (QcData JSON))
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -4163,12 +4336,12 @@ JSON Structure
 
 *** GetVcfSampleFile
 
-** GetVcfSampleFile API
+*** GetVcfSampleFile API
 
 This endpoint allows users to retrieve a VCF sample file based on the specified parameters. It is designed to handle requests for different types of variant files including SNV, SV, or CNV.
 
 ** Request Method
-- /POST/
+- *POST*
     
 
 ** Endpoint
@@ -4178,22 +4351,27 @@ This endpoint allows users to retrieve a VCF sample file based on the specified 
 ** Request Body
 
 The request body must be in JSON format and include the following parameters:
-- /FileType/ (string): Specifies the type of file requested. Acceptable values include "SNV", "SV", or "CNV".
+- *FileType* (string): Specifies the type of file requested. Acceptable values include "SNV", "SV", or "CNV".
 - *SampleSn** (string): Represents the sample identifier for which the VCF file is being requested.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/GetVcfSampleFile
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/GetVcfSampleFile
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -4202,7 +4380,7 @@ JSON Structure
 |Body|FileType|||
 |Body|SampleSn|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "FileType": "SNV, SV,or CNV",
@@ -4210,7 +4388,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (SNV.vcf.gz)
+**** Request – 200-Success (SNV.vcf.gz)
 #+BEGIN_EXAMPLE
 {
   "FileType": "SNV",
@@ -4218,7 +4396,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (SV.vcf.gz)
+**** Request – 200-Success (SV.vcf.gz)
 #+BEGIN_EXAMPLE
 {
   "FileType": "SV",
@@ -4226,7 +4404,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (CNV.vcf.gz)
+**** Request – 200-Success (CNV.vcf.gz)
 #+BEGIN_EXAMPLE
 {
   "FileType": "CNV",
@@ -4234,36 +4412,36 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (SNV.vcf.gz)
+**** Response – 200-Success (SNV.vcf.gz)
 #+BEGIN_EXAMPLE
 (binary stream – gzipped VCF content)
 #+END_EXAMPLE
 
-*** Response – 200-Success (SV.vcf.gz)
+**** Response – 200-Success (SV.vcf.gz)
 #+BEGIN_EXAMPLE
 (binary stream – gzipped VCF content)
 #+END_EXAMPLE
 
-*** Response – 200-Success (CNV.vcf.gz)
+**** Response – 200-Success (CNV.vcf.gz)
 #+BEGIN_EXAMPLE
 (binary stream – gzipped VCF content)
 #+END_EXAMPLE
 
 *** GetSampleFileUrl
 
-** GetSampleFileUrl
+*** GetSampleFileUrl
 
 This endpoint is used to retrieve a URL for a sample file based on the specified parameters. It allows users to request a sample file by providing the type of file they are interested in and a sample identifier.
 
 ** Request
-- /Method/: POST
-- /URL/: ~{{baseURL}}/GetSampleFileUrl~
-- /Request Body/: The request body must be in JSON format and should include the following parameters:
+- *Method*: POST
+- *URL*: ~{{baseURL}}/GetSampleFileUrl~
+- *Request Body*: The request body must be in JSON format and should include the following parameters:
 - ~FileType~ (string): Indicates the type of file being requested. This parameter can be set to various predefined types, BAM, BAI, or QcMetrics.
 - ~SampleSn~ (string): A sample serial number that uniquely identifies the requested sample. In this instance, it is provided as a placeholder string.
         
 
-/Example Request Body/:
+*Example Request Body*:
 
 ``~ json
 {
@@ -4281,19 +4459,24 @@ The response from this endpoint will typically include a URL pointing to the req
 
 This endpoint is essential for applications that require dynamic access to sample files based on user-defined criteria.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/GetSampleFileUrl
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/GetSampleFileUrl
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -4302,7 +4485,7 @@ JSON Structure
 |Body|FileType|||
 |Body|SampleSn|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "FileType": "Undefined",
@@ -4310,7 +4493,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – GetSampleFileUrl
+**** Request – GetSampleFileUrl
 #+BEGIN_EXAMPLE
 {
   "SampleId": "12345",
@@ -4318,7 +4501,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (BAM.BAI URL)
+**** Request – 200-Success (BAM.BAI URL)
 #+BEGIN_EXAMPLE
 {
   "SampleId": "12345",
@@ -4326,7 +4509,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (QC.JSON URL)
+**** Request – 200-Success (QC.JSON URL)
 #+BEGIN_EXAMPLE
 {
   "FileType": "QcMetrics",
@@ -4334,7 +4517,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – GetSampleFileUrl
+**** Response – GetSampleFileUrl
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -4343,7 +4526,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (BAM.BAI URL)
+**** Response – 200-Success (BAM.BAI URL)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -4352,7 +4535,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (QC.JSON URL)
+**** Response – 200-Success (QC.JSON URL)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -4363,25 +4546,25 @@ JSON Structure
 
 *** GetSampleTsv
 
-** GetSampleTsv
+*** GetSampleTsv
 
 This endpoint is used to retrieve a sample TSV (Tab-Separated Values) file based on the specified parameters. It processes a request containing details about the version set, pipeline type, and sample identifier, and returns the corresponding TSV file in a compressed format.
 
 ** Request
-- /Method:/ POST
-- /URL:/ ~{{baseURL}}/GetSampleTsv~
-- /Content-Type:/ application/json
+- *Method:* POST
+- *URL:* ~{{baseURL}}/GetSampleTsv~
+- *Content-Type:* application/json
     
 
-*** Request Body
+** Request Body
 
 The request body must be a JSON object with the following parameters:
-- /VersionSetName/ (string): The name of the version set to be used, e.g., "v6.2".
-- /PipelineType/ (string): The type of pipeline to be executed, e.g., "SNV".
-- /SampleSn/ (string): The sample serial number, which uniquely identifies the sample, e.g., "62436756_S6.dragen.wes.hg38.20 ...".
+- *VersionSetName* (string): The name of the version set to be used, e.g., "v6.2".
+- *PipelineType* (string): The type of pipeline to be executed, e.g., "SNV".
+- *SampleSn* (string): The sample serial number, which uniquely identifies the sample, e.g., "62436756_S6.dragen.wes.hg38.20 ...".
     
 
-/Example Request Body:/
+*Example Request Body:*
 
 ``~ json
 {
@@ -4393,8 +4576,8 @@ The request body must be a JSON object with the following parameters:
  ~``
 
 ** Response
-- /Status Code:/ 200 OK
-- /Content-Type:/ application/gzip
+- *Status Code:* 200 OK
+- *Content-Type:* application/gzip
     
 
 The response will be a gzipped file containing the TSV data corresponding to the requested sample. The actual content of the TSV file will not be displayed in the response body but will be served as a downloadable file.
@@ -4403,19 +4586,24 @@ The response will be a gzipped file containing the TSV data corresponding to the
 - Ensure that the parameters provided in the request body are correct and properly formatted to avoid errors in processing.
 - The response will be in a compressed format, so appropriate handling for decompression will be required on the client side.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/GetSampleTsv
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/GetSampleTsv
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -4425,7 +4613,7 @@ JSON Structure
 |Body|PipelineType|||
 |Body|SampleSn|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "VersionSetName": "v6.2",
@@ -4434,7 +4622,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (SNV TSV File)
+**** Request – 200-Success (SNV TSV File)
 #+BEGIN_EXAMPLE
 {
   "VersionSetName": "v6.2",
@@ -4443,57 +4631,62 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (SNV TSV File)
+**** Response – 200-Success (SNV TSV File)
 #+BEGIN_EXAMPLE
 (binary stream – gzipped VCF content)
 #+END_EXAMPLE
 
-*** Response – 200-Success (SV TSV File)
+**** Response – 200-Success (SV TSV File)
 #+BEGIN_EXAMPLE
 (binary stream – gzipped VCF content)
 #+END_EXAMPLE
 
 *** GetSampleTsvUrl
 
-** GetSampleTsvUrl
+*** GetSampleTsvUrl
 
 This endpoint allows users to request a sample TSV (Tab-Separated Values) URL, that contains annotation data, based on the specified parameters. It is primarily used in genomic data processing pipelines.
 
 ** Request Parameters
 
 The request is sent as a JSON object in the body with the following parameters:
-- /VersionSetName/ (string): Specifies the version set for the request. In this case, the value is "v6.2".
-- /PipelineType/ (string): Indicates the type of pipeline being used. For this request, the value is "SNV" (Single Nucleotide Variant).
-- /SampleSn/ (string): Represents the sample identifier. An example value is "62436756_S6.dragen.wes.hg38.20 ...".
+- *VersionSetName* (string): Specifies the version set for the request. In this case, the value is "v6.2".
+- *PipelineType* (string): Indicates the type of pipeline being used. For this request, the value is "SNV" (Single Nucleotide Variant).
+- *SampleSn* (string): Represents the sample identifier. An example value is "62436756_S6.dragen.wes.hg38.20 ...".
     
 
 ** Expected Response
 
 Upon successful execution, the API returns a JSON response with the following structure:
-- /Code/ (string): A code indicating the status of the request. An empty string implies success without specific error codes.
-- /Data/ (string): The main data returned by the API. In this case, it is an empty string.
-- /Info/ (null): Additional information, which is null in this response.
-- /MoreInfo/ (null): Further details, which is also null in this response.
-- /NeedEval/ (boolean): A flag indicating whether further evaluation is required. In this case, it is set to true.
+- *Code* (string): A code indicating the status of the request. An empty string implies success without specific error codes.
+- *Data* (string): The main data returned by the API. In this case, it is an empty string.
+- *Info* (null): Additional information, which is null in this response.
+- *MoreInfo* (null): Further details, which is also null in this response.
+- *NeedEval* (boolean): A flag indicating whether further evaluation is required. In this case, it is set to true.
     
 
-** Notes
+*** Notes
 - The response status is 200, indicating that the request was processed successfully.
 - Ensure that the parameters are correctly formatted and valid to avoid errors in the response.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/GetSampleTsvUrl
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/GetSampleTsvUrl
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -4503,7 +4696,7 @@ JSON Structure
 |Body|PipelineType|||
 |Body|SampleSn|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "VersionSetName": "v6.2",
@@ -4512,7 +4705,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (SNV TSV URL)
+**** Request – 200-Success (SNV TSV URL)
 #+BEGIN_EXAMPLE
 {
   "VersionSetName": "v6.2",
@@ -4521,7 +4714,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (SV TSV URL)
+**** Request – 200-Success (SV TSV URL)
 #+BEGIN_EXAMPLE
 {
   "VersionSetName": "v6.2",
@@ -4530,7 +4723,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (SNV TSV URL)
+**** Response – 200-Success (SNV TSV URL)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -4539,7 +4732,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (SV TSV URL)
+**** Response – 200-Success (SV TSV URL)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -4550,35 +4743,40 @@ JSON Structure
 
 *** SeqSample
 
-*** /Description/
+*** *Description*
 
 Retrieves detailed information about a sequencing sample by its unique identifier (~id~). The response includes patient linkage, enrichment kit, sequencing target, relation, data source, associated FASTQ files, and metadata such as creation and modification details.
 
-** /Path Parameters/
-- /id/ (string, required) – The sequencing sample identifier (e.g., ~12345~).
+** *Path Parameters*
+- *id* (string, required) – The sequencing sample identifier (e.g., ~12345~).
     
 
-** /Key Fields/
-- /PatientId / Patient/ → Linkage to the patient record.
-- /SerialNumber/ → Unique identifier for the sequencing sample.
-- /EnrichmentKit / Target/ → Enrichment kit and sequencing target used.
-- /Relation / RelationName/ → Relationship of the sample (e.g., self, mother, father).
-- /Files/ → Array of associated files, including FASTQ details (file name, size, status).
+** *Key Fields*
+- *PatientId / Patient* → Linkage to the patient record.
+- *SerialNumber* → Unique identifier for the sequencing sample.
+- *EnrichmentKit / Target* → Enrichment kit and sequencing target used.
+- *Relation / RelationName* → Relationship of the sample (e.g., self, mother, father).
+- *Files* → Array of associated files, including FASTQ details (file name, size, status).
 - *Metadata** → Creation and modification user + timestamps.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/seqSample/{seqSample}
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/seqSample/{seqSample}
 
-*** Action:
+**** Action
+
 GET
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -4588,7 +4786,7 @@ JSON Structure
 |Body|Page|||
 |Body|PageSize|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "Query": null,
@@ -4597,7 +4795,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Retreive Sequencing Sample Information)
+**** Response – 200-Success (Retreive Sequencing Sample Information)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -4659,19 +4857,19 @@ JSON Structure
 
 *** Patient
 
-** /Endpoint Description/
+*** *Endpoint Description*
 
 This endpoint retrieves detailed metadata for an existing patient using the patient’s ~SerialNumber~. It returns demographic information, ancestry, consent status, and relational links to family members.
 
 ---
 
-** /Request Parameters/
+** *Request Parameters*
 
 The request body should be formatted as a JSON object with the following parameter:
-- /SerialNumber/ (string, required): The unique identifier of the patient to retrieve.
+- *SerialNumber* (string, required): The unique identifier of the patient to retrieve.
     
 
-/Example Request:/
+*Example Request:*
 
 #+BEGIN_EXAMPLE
 {
@@ -4682,24 +4880,24 @@ The request body should be formatted as a JSON object with the following paramet
 
 ---
 
-** /Expected Response/
+** *Expected Response*
 
 Upon a successful request, the server returns a JSON object with the following fields:
-- /Code/ (string): ~"success"~ if the request was successful.
-- /Data/ (object): Contains patient metadata, including:
-- /SerialNumber/: Patient’s ID
-- /Gender/, /DateOfBirth/, /YearOfBirth/: Demographic info (nullable if not provided)
-- /Consang/, /ConsangName/: Consanguinity status
-- /PaternalAncestry/, /MaternalAncestry/, /FamilyHistory/: Ancestral background (nullable)
-- /UseConsentPersonal/, /UseConsentClinical/: Consent types (nullable)
-- /GenerallyHealthy/: Health flag (nullable)
-- /Family Members/: Optional links to grandparents
-- /CreatedByUser/, /ModifiedByUser/
-- /CreateDate/, /ModifyDate/
-- /ID/: Internal Geneyx patient identifier
+- *Code* (string): ~"success"~ if the request was successful.
+- *Data* (object): Contains patient metadata, including:
+- *SerialNumber*: Patient’s ID
+- *Gender*, *DateOfBirth*, *YearOfBirth*: Demographic info (nullable if not provided)
+- *Consang*, *ConsangName*: Consanguinity status
+- *PaternalAncestry*, *MaternalAncestry*, *FamilyHistory*: Ancestral background (nullable)
+- *UseConsentPersonal*, *UseConsentClinical*: Consent types (nullable)
+- *GenerallyHealthy*: Health flag (nullable)
+- *Family Members*: Optional links to grandparents
+- *CreatedByUser*, *ModifiedByUser*
+- *CreateDate*, *ModifyDate*
+- *ID*: Internal Geneyx patient identifier
         
 
-/Example Response (truncated):/
+*Example Response (truncated):*
 
 #+END_EXAMPLE
 {
@@ -4721,24 +4919,29 @@ Upon a successful request, the server returns a JSON object with the following f
 
 ---
 
-** /Notes/
+** *Notes*
 - Fields such as ~Name~, ~Gender~, ~DateOfBirth~, and ancestry data may be ~null~ if not collected during sample registration.
 - The ~SerialNumber` must match exactly — it is case-sensitive and unique per patient.
-- This endpoint is useful for /auditing/, /data review/, or /linking metadata/ to samples and cases programmatically.
+- This endpoint is useful for *auditing*, *data review*, or *linking metadata** to samples and cases programmatically.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/Patient
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/Patient
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -4746,14 +4949,14 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|SerialNumber|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "SerialNumber": "string"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Create Sample)
+**** Request – 200-Success (Create Sample)
 #+BEGIN_EXAMPLE
 {
   "SerialNumber": "1234567",
@@ -4787,7 +4990,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Create Sample)
+**** Response – 200-Success (Create Sample)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -4822,12 +5025,12 @@ JSON Structure
 
 *** Patient
 
-** Delete Patient Record
+*** Delete Patient Record
 
 This endpoint allows you to obtain a specific patient record from the system.
 
 ** Request Parameters
-- /URL Parameter/:
+- *URL Parameter*:
 - ~patientSn~ (string): The unique identifier for the patient whose record you wish to display. This parameter is required.
         
 
@@ -4836,26 +5039,31 @@ This endpoint allows you to obtain a specific patient record from the system.
 Upon success, the response will confirm the operation. The structure of the response may include:
 - A success message indicating that the patient record has been displayed.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/patient/{patientSn}
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/patient/{patientSn}
 
-*** Action:
+**** Action
+
 GET
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
 |Auth|ApiUserKey|The API user key|Yes|
 |Auth|CustomerAccountKey|Customer account key|No|
 
-*** Response – 200-Success (Get Patient/Subject Information)
+**** Response – 200-Success (Get Patient/Subject Information)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -4876,16 +5084,16 @@ JSON Structure
 
 *** Patients
 
-** Endpoint: Create or Retrieve Patients
+*** Endpoint: Create or Retrieve Patients
 
 This endpoint allows you to retrieve a list of patients, or subjects, entered into the ssystem. It accepts a JSON payload and returns a structured response indicating the status of the operation.
 
 ** Request
 
-/Method:/ POST  
-/URL:/ ~{{baseURL}}/Patients~
+*Method:* POST  
+*URL:* ~{{baseURL}}/Patients~
 
-/Request Body:/
+*Request Body:*
 
 ``~ json
 {
@@ -4897,10 +5105,10 @@ This endpoint allows you to retrieve a list of patients, or subjects, entered in
  #+BEGIN_EXAMPLE
 ** Response
 
-/Status Code:/ 200  
-/Content-Type:/ application/json
+*Status Code:* 200  
+*Content-Type:* application/json
 
-/Response Body:/
+*Response Body:*
 
 #+END_EXAMPLE json
 {
@@ -4913,24 +5121,29 @@ This endpoint allows you to retrieve a list of patients, or subjects, entered in
 
  ~`~
 
-** Notes
+*** Notes
 - Ensure to provide appropriate values for ~Page~ and ~PageSize~ to manage the data returned effectively.
 - If ~Query~ is used, it should be formatted correctly to filter the patient records as needed.
 - The ~NeedEval` flag in the response can be used to determine if further action is required after the request.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/Patients
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/Patients
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -4940,7 +5153,7 @@ JSON Structure
 |Body|Page|||
 |Body|PageSize|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "Query": null,
@@ -4949,7 +5162,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Patients or Subject Json List)
+**** Response – 200-Success (Patients or Subject Json List)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -4964,23 +5177,23 @@ JSON Structure
 
 *** PatientReports
 
-** Endpoint Description: Create Patient Report
+*** Endpoint Description: Create Patient Report
 
 This endpoint allows the user to view patient reports by submitting the patient's serial number (PatientSn). The request is made using the HTTP POST method to the specified URL.
 
 ** Request Format
-- /URL/: ~{{baseURL}}/PatientReports~
-- /Method/: POST
-- /Content-Type/: application/json
+- *URL*: ~{{baseURL}}/PatientReports~
+- *Method*: POST
+- *Content-Type*: application/json
     
 
 ** Request Body
 
 The request body must be in JSON format and should include the following parameter:
-- /PatientSn/ (string): The serial number of the patient for whom the report is being created.
+- *PatientSn* (string): The serial number of the patient for whom the report is being created.
     
 
-/Example Request Body:/
+*Example Request Body:*
 
 ``~ json
 {
@@ -4991,32 +5204,32 @@ The request body must be in JSON format and should include the following paramet
 ** Response Structure
 
 Upon a successful request, the server will respond with a status code of ~200~ and a JSON object containing the following fields:
-- /Code/ (string): A code indicating the status of the request (empty if successful).
-- /Data/ (array): An array of report objects containing:
-- /ID/ (string): The identifier of the report.
-- /ReportFileUrl/ (string): URL of the generated report file.
-- /ReportFileUrl1/ (string|null): An additional URL for the report file, if applicable.
-- /DataFileUrl/ (string): URL for the data file associated with the report.
-- /ModelFileUrl/ (string): URL for the model file related to the report.
-- /Notes/ (string|null): Any additional notes related to the report.
-- /CreatedByUser/ (string): The user who created the report.
-- /CreateDate/ (string): The date the report was created.
-- /PatientSn/ (string): The serial number of the patient.
-- /PatientName/ (string|null): The name of the patient, if available.
-- /CaseSn/ (string): The serial number of the case.
-- /CaseName/ (string): The name of the case.
-- /CaseStatus/ (string): The current status of the case.
-- /CaseSubStatus/ (string): The sub-status of the case.
-- /CaseAssignedToUser/ (string|null): The user to whom the case is assigned.
-- /CaseModifyDate/ (string): The date the case was last modified.
-- /SampleSn/ (string): The sample serial number.
-- /SampleVcfUrl/ (string|null): URL for the sample VCF file, if applicable.
-- /Info/ (object|null): Additional information, if any.
-- /MoreInfo/ (object|null): Further details, if necessary.
-- /NeedEval/ (boolean): Indicates whether further evaluation is needed.
+- *Code* (string): A code indicating the status of the request (empty if successful).
+- *Data* (array): An array of report objects containing:
+- *ID* (string): The identifier of the report.
+- *ReportFileUrl* (string): URL of the generated report file.
+- *ReportFileUrl1* (string|null): An additional URL for the report file, if applicable.
+- *DataFileUrl* (string): URL for the data file associated with the report.
+- *ModelFileUrl* (string): URL for the model file related to the report.
+- *Notes* (string|null): Any additional notes related to the report.
+- *CreatedByUser* (string): The user who created the report.
+- *CreateDate* (string): The date the report was created.
+- *PatientSn* (string): The serial number of the patient.
+- *PatientName* (string|null): The name of the patient, if available.
+- *CaseSn* (string): The serial number of the case.
+- *CaseName* (string): The name of the case.
+- *CaseStatus* (string): The current status of the case.
+- *CaseSubStatus* (string): The sub-status of the case.
+- *CaseAssignedToUser* (string|null): The user to whom the case is assigned.
+- *CaseModifyDate* (string): The date the case was last modified.
+- *SampleSn* (string): The sample serial number.
+- *SampleVcfUrl* (string|null): URL for the sample VCF file, if applicable.
+- *Info* (object|null): Additional information, if any.
+- *MoreInfo* (object|null): Further details, if necessary.
+- *NeedEval* (boolean): Indicates whether further evaluation is needed.
     
 
-/Example Response:/
+*Example Response:**
 
 #+END_EXAMPLE json
 {
@@ -5050,19 +5263,24 @@ Upon a successful request, the server will respond with a status code of ~200~ a
 
  ~``
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/PatientReports
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/PatientReports
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -5070,21 +5288,21 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|PatientSn|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "PatientSn": "string"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (All Patient Subject Reports)
+**** Request – 200-Success (All Patient Subject Reports)
 #+BEGIN_EXAMPLE
 {
   "PatientSn": "12345"
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (All Patient Subject Reports)
+**** Response – 200-Success (All Patient Subject Reports)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -5130,14 +5348,14 @@ JSON Structure
 
 *** PermittedCaseUsers
 
-** Endpoint Description
+*** Endpoint Description
 
 This endpoint retrieves information about permitted case users based on a specific case ID.
 
 ** Request
-- /Method/: GET
-- /URL/: ~{{baseURL}}/PermittedCaseUsers/{caseId}~
-- /Path Parameter/:
+- *Method*: GET
+- *URL*: ~{{baseURL}}/PermittedCaseUsers/{caseId}~
+- *Path Parameter*:
 - ~caseId~ (required): The unique identifier for the case. In this example, the case ID is ~12345~.
         
 
@@ -5153,32 +5371,35 @@ When the request is successful (status code 200), the response should contain de
 - Ensure that the case ID provided in the request is valid and exists in the database to avoid errors.
 - If you encounter a 500 status code, it may indicate a problem with the server or the request processing logic.
 
-*** URL:
+**** URL
 
 
-*** Action:
+
+**** Action
+
 GET
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
 *** Protocols
 
-** /Endpoint Description/
+*** *Endpoint Description*
 
 This endpoint retrieves a list of available protocols configured in the Geneyx platform. Protocols typically define analysis workflows, pipelines, or interpretation settings associated with uploaded samples or cases.
 
 ---
 
-** /Request Parameters/
+** *Request Parameters*
 
 The request body should be formatted as a JSON object with the following parameters:
-- /Query/ (string or null, optional): A string to filter protocol names or identifiers. If ~null~, all available protocols are returned.
-- /Page/ (integer, optional): Page number for pagination. A value of ~0~ returns the first page.
-- /PageSize/ (integer, optional): Number of items per page. A value of ~0~ disables pagination and returns the full list.
+- *Query* (string or null, optional): A string to filter protocol names or identifiers. If ~null~, all available protocols are returned.
+- *Page* (integer, optional): Page number for pagination. A value of ~0~ returns the first page.
+- *PageSize* (integer, optional): Number of items per page. A value of ~0~ disables pagination and returns the full list.
     
 
-/Example Request:/
+*Example Request:*
 
 ``~
 jsonCopy code{
@@ -5191,28 +5412,33 @@ jsonCopy code{
 
 ---
 
-** /Expected Response/
+** *Expected Response*
 
 Upon a successful request, the server will return a JSON object with the following fields:
-- /Code/ (string): ~"success"~ if the request completed successfully.
-- /Data/ (array of objects): Each object represents a protocol with attributes like ~SerialNumber~, ~Name~, and metadata.
-- /Info/ (nullable): Additional metadata if relevant; typically ~null~.
-- /MoreInfo/ (nullable): Extended context; typically ~null~.
+- *Code* (string): ~"success"~ if the request completed successfully.
+- *Data* (array of objects): Each object represents a protocol with attributes like ~SerialNumber~, ~Name~, and metadata.
+- *Info* (nullable): Additional metadata if relevant; typically ~null~.
+- *MoreInfo* (nullable): Extended context; typically ~null~.
 - *NeedEval** (boolean): Indicates whether further evaluation is required; usually ~false`.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/Protocols
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/Protocols
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -5222,7 +5448,7 @@ JSON Structure
 |Body|Page|||
 |Body|PageSize|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "Query": null,
@@ -5231,7 +5457,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (List Enrichment Kits)
+**** Response – 200-Success (List Enrichment Kits)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -5253,7 +5479,7 @@ JSON Structure
 
 *** Protocol
 
-* API Endpoint: Retrieve Protocol Information
+*** API Endpoint: Retrieve Protocol Information
 
 This endpoint allows the client to retrieve detailed information about a specific protocol identified by the given identifier (in this case, ~AUTO1~). The request is made using the HTTP GET method.
 
@@ -5269,9 +5495,9 @@ GET {{baseURL}}/protocol/AUTO1
 ** Request Body
 
 The request body should be formatted as JSON, and it includes the following parameters:
-- /Query/ (nullable): This parameter can be used to specify a search query. In this case, it is set to ~null~.
-- /Page/: An integer indicating the page number for pagination. In this request, it is set to ~0~.
-- /PageSize/: An integer indicating the number of results per page. Here, it is also set to ~0~.
+- *Query* (nullable): This parameter can be used to specify a search query. In this case, it is set to ~null~.
+- *Page*: An integer indicating the page number for pagination. In this request, it is set to ~0~.
+- *PageSize*: An integer indicating the number of results per page. Here, it is also set to ~0~.
     
 
 Example of the request body:
@@ -5294,57 +5520,60 @@ Ensure to include the following headers in your request:
 ** Response Structure
 
 Upon a successful request, the API will return a response with a status code of ~200`. The response will be in JSON format and will contain the following fields:
-- /Code/: A string that represents the status code of the response.
-- /Data/: An object containing detailed information about the protocol, including:
-- /Name/: The name of the protocol.
-- /SerialNumber/: The serial number associated with the protocol.
-- /Description/: A brief description of the protocol.
-- /GeneticModelNames/: An array of names of genetic models associated with the protocol.
-- /GeneticModels/: An array of integers representing genetic models.
-- /DefaultGeneticModel/: An integer indicating the default genetic model.
-- /DefaultGeneticModelName/: The name of the default genetic model.
-- /AnalysisMode/: An integer representing the analysis mode.
-- /AnalysisModeName/: The name of the analysis mode.
-- /TurnaroundTime/: An integer representing the turnaround time.
-- /PhenAlleleFreq/: A numeric value for phenotype allele frequency.
-- /Ordinal/: An integer representing the ordinal value.
-- /MainSampleSource/: An integer indicating the main sample source.
-- /MainSampleSourceName/: The name of the main sample source.
-- /Phenotypes/: A string containing phenotypes.
-- /IsAdvancedPhenotypes/: A boolean indicating if advanced phenotypes are used.
-- /ReportTemplateId/: The ID of the report template.
-- /ReportTemplateName/: The name of the report template.
-- /CalcLocalFreq/: A boolean indicating if local frequency calculation is enabled.
-- /Type/: An integer representing the type.
-- /TypeName/: The name of the type.
-- /AutoAnalyze/: A boolean indicating if auto-analysis is enabled.
-- /AutoReport/: A boolean indicating if auto-reporting is enabled.
-- /AutoAnnotateBasedOnPrev/: A boolean indicating if auto-annotation based on previous data is enabled.
-- /DefaultEnrichmentKitId/: The ID of the default enrichment kit.
-- /DefaultEnrichmentKit/: The name of the default enrichment kit.
-- /DefaultEnrichmentKitDescription/: A description of the default enrichment kit.
-- /AlwaysShowPatVars/: A boolean indicating if patient variants should always be shown.
-- /AlwaysShowInHousePatVars/: A boolean indicating if in-house patient variants should always be shown.
-- /ReportConfigurationId/: The ID of the report configuration.
-- /ReportConfigurationName/: The name of the report configuration.
-- /SingleGenModelVariantSelection/: A boolean indicating if single genetic model variant selection is enabled.
-- /ID/: The unique identifier for the protocol.
-- /CreatedByUser/: The user who created the protocol.
-- /CreateDate/: The date the protocol was created.
-- /ModifiedByUser/: The user who last modified the protocol.
-- /ModifyDate/: The date the protocol was last modified.
-- /NeedEval/: A boolean indicating if evaluation is needed.
+- *Code*: A string that represents the status code of the response.
+- *Data*: An object containing detailed information about the protocol, including:
+- *Name*: The name of the protocol.
+- *SerialNumber*: The serial number associated with the protocol.
+- *Description*: A brief description of the protocol.
+- *GeneticModelNames*: An array of names of genetic models associated with the protocol.
+- *GeneticModels*: An array of integers representing genetic models.
+- *DefaultGeneticModel*: An integer indicating the default genetic model.
+- *DefaultGeneticModelName*: The name of the default genetic model.
+- *AnalysisMode*: An integer representing the analysis mode.
+- *AnalysisModeName*: The name of the analysis mode.
+- *TurnaroundTime*: An integer representing the turnaround time.
+- *PhenAlleleFreq*: A numeric value for phenotype allele frequency.
+- *Ordinal*: An integer representing the ordinal value.
+- *MainSampleSource*: An integer indicating the main sample source.
+- *MainSampleSourceName*: The name of the main sample source.
+- *Phenotypes*: A string containing phenotypes.
+- *IsAdvancedPhenotypes*: A boolean indicating if advanced phenotypes are used.
+- *ReportTemplateId*: The ID of the report template.
+- *ReportTemplateName*: The name of the report template.
+- *CalcLocalFreq*: A boolean indicating if local frequency calculation is enabled.
+- *Type*: An integer representing the type.
+- *TypeName*: The name of the type.
+- *AutoAnalyze*: A boolean indicating if auto-analysis is enabled.
+- *AutoReport*: A boolean indicating if auto-reporting is enabled.
+- *AutoAnnotateBasedOnPrev*: A boolean indicating if auto-annotation based on previous data is enabled.
+- *DefaultEnrichmentKitId*: The ID of the default enrichment kit.
+- *DefaultEnrichmentKit*: The name of the default enrichment kit.
+- *DefaultEnrichmentKitDescription*: A description of the default enrichment kit.
+- *AlwaysShowPatVars*: A boolean indicating if patient variants should always be shown.
+- *AlwaysShowInHousePatVars*: A boolean indicating if in-house patient variants should always be shown.
+- *ReportConfigurationId*: The ID of the report configuration.
+- *ReportConfigurationName*: The name of the report configuration.
+- *SingleGenModelVariantSelection*: A boolean indicating if single genetic model variant selection is enabled.
+- *ID*: The unique identifier for the protocol.
+- *CreatedByUser*: The user who created the protocol.
+- *CreateDate*: The date the protocol was created.
+- *ModifiedByUser*: The user who last modified the protocol.
+- *ModifyDate*: The date the protocol was last modified.
+- *NeedEval**: A boolean indicating if evaluation is needed.
 
-*** URL:
+**** URL
 
 
-*** Action:
+
+**** Action
+
 GET
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Response – 200-Success (List Protocol Details)
+**** Response – 200-Success (List Protocol Details)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -5397,7 +5626,7 @@ JSON Structure
 
 *** ReportList
 
-** API Endpoint: Generate Report List
+*** API Endpoint: Generate Report List
 
 ** Method
 
@@ -5410,7 +5639,7 @@ JSON Structure
 ** Request Parameters
 
 The request body must be in JSON format and include the following parameter:
-- /StartTime/ (string): The start time for the report generation in ISO 8601 format.
+- *StartTime* (string): The start time for the report generation in ISO 8601 format.
     
 
 ** Example Request Body
@@ -5421,7 +5650,7 @@ The request body must be in JSON format and include the following parameter:
 }
 
  #+BEGIN_EXAMPLE
-** Example Response
+*** Example Response
 
 #+END_EXAMPLE json
 {
@@ -5455,19 +5684,24 @@ The request body must be in JSON format and include the following parameter:
 
  ~``
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/ReportList
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/ReportList
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -5475,14 +5709,14 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|StartTime|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "StartTime": "2025-07-06T18:36:47.966Z"
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Report List by Date)
+**** Response – 200-Success (Report List by Date)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -5526,13 +5760,13 @@ JSON Structure
 
 *** ReportURL
 
-** Endpoint: Create Report URL
+*** Endpoint: Create Report URL
 
 This endpoint allows users to generate a report URL by submitting a request with a specified file name. The service processes the request and responds with a URL that can be used to access the generated report.
 
 ** Request
-- /Method/: POST
-- /URL/: ~{{baseURL}}/ReportURL~
+- *Method*: POST
+- *URL*: ~{{baseURL}}/ReportURL~
 - ParameterTypeDescriptionfileNamestringThe name of the file for which the report URL is being generated.
     
 
@@ -5545,8 +5779,8 @@ This endpoint allows users to generate a report URL by submitting a request with
 
  #+BEGIN_EXAMPLE
 ** Response
-- /Status Code/: 200
-- /Content-Type/: application/json
+- *Status Code*: 200
+- *Content-Type*: application/json
     
 
 The response will contain the following structure:
@@ -5564,32 +5798,37 @@ The response will contain the following structure:
 
  ~`~
 
-*** Response Fields
-- /Code/: A string indicating the status code of the operation (empty string if no error).
-- /Data/: An object containing the result of the request.
-- /fileUrl/: A string that provides the URL to access the generated report.
-- /Info/: Additional information related to the request (null if not applicable).
-- /MoreInfo/: Further details if available (null if not applicable).
-- /NeedEval/: A boolean indicating whether further evaluation is needed.
+** Response Fields
+- *Code*: A string indicating the status code of the operation (empty string if no error).
+- *Data*: An object containing the result of the request.
+- *fileUrl*: A string that provides the URL to access the generated report.
+- *Info*: Additional information related to the request (null if not applicable).
+- *MoreInfo*: Further details if available (null if not applicable).
+- *NeedEval*: A boolean indicating whether further evaluation is needed.
     
 
-** Summary
+*** Summary
 
 This endpoint is essential for users who need to generate and retrieve URLs for their reports based on specific file names. Ensure that the ~fileName` parameter is correctly formatted to receive a valid response.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/ReportURL
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/ReportURL
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -5597,35 +5836,35 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|fileName|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "fileName": "string"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (PDF URL)
+**** Request – 200-Success (PDF URL)
 #+BEGIN_EXAMPLE
 {
   "fileName": "12345.pdf"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (TSV URL)
+**** Request – 200-Success (TSV URL)
 #+BEGIN_EXAMPLE
 {
   "fileName": "12345.data.tsv.zip"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (JSON URL)
+**** Request – 200-Success (JSON URL)
 #+BEGIN_EXAMPLE
 {
   "fileName": "12345.json.gz"
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (PDF URL)
+**** Response – 200-Success (PDF URL)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -5636,7 +5875,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (TSV URL)
+**** Response – 200-Success (TSV URL)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -5647,7 +5886,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (JSON URL)
+**** Response – 200-Success (JSON URL)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -5660,19 +5899,19 @@ JSON Structure
 
 *** Sample
 
-/Endpoint Description/
+*Endpoint Description*
 
 This endpoint retrieves detailed metadata for a specific sample, identified by its ~SampleSn~ (sample serial number). The response includes clinical context, file availability, sequencing platform metadata, QC links, assignment status, and associated uploaded files.
 
 ---
 
-** /Request Parameters/
+*** *Request Parameters*
 
 The request body should be formatted as a JSON object with the following parameter:
-- /SampleSn/ (string, required): The serial number of the sample for which metadata is being requested.
+- *SampleSn* (string, required): The serial number of the sample for which metadata is being requested.
     
 
-/Example Request:/
+*Example Request:*
 
 #+BEGIN_EXAMPLE
 {
@@ -5683,26 +5922,26 @@ The request body should be formatted as a JSON object with the following paramet
 
 ---
 
-** /Expected Response/
+** *Expected Response*
 
 Upon a successful request, the server will respond with a status code of ~200~ and a JSON object containing the following fields:
-- /Code/ (string): ~"success"~ if the request succeeded.
-- /Data/ (object): Contains detailed sample metadata including:
-- /PatientId/ / /Patient/: Patient identifiers
-- /SerialNumber/: The sample’s unique name
-- /EnrichmentKitId/, /EnrichmentKit/, /EnrichmentKitDescription/: Details about the kit used
-- /Target/, /TargetName/: Sequencing target (e.g., Exome)
-- /GenomeBuild/ / /GenomeBuildName/: Reference genome used (e.g., hg38)
-- /File URLs and statuses/ (e.g., ~BamUrl~, ~QcMetricsUrl~, ~BamFileExists~, etc.)
-- /Files/: An array of associated uploaded files, each with:
+- *Code* (string): ~"success"~ if the request succeeded.
+- *Data* (object): Contains detailed sample metadata including:
+- *PatientId* / *Patient*: Patient identifiers
+- *SerialNumber*: The sample’s unique name
+- *EnrichmentKitId*, *EnrichmentKit*, *EnrichmentKitDescription*: Details about the kit used
+- *Target*, *TargetName*: Sequencing target (e.g., Exome)
+- *GenomeBuild* / *GenomeBuildName*: Reference genome used (e.g., hg38)
+- *File URLs and statuses* (e.g., ~BamUrl~, ~QcMetricsUrl~, ~BamFileExists~, etc.)
+- *Files*: An array of associated uploaded files, each with:
 - ~FileTypeName~, ~FileName~, ~CreateDate~, and ~TotalVariants~ (if applicable)
-- /Assignment/: Metadata about who is assigned to the sample
-- /CreateDate/, /CreatedByUser/, /ModifyDate/, /ModifiedByUser/
-- /Info/ / /MoreInfo/ (nullable): May contain additional or diagnostic information
-- /NeedEval/ (boolean): Indicates if further evaluation is needed (typically ~false~)
+- *Assignment*: Metadata about who is assigned to the sample
+- *CreateDate*, *CreatedByUser*, *ModifyDate*, *ModifiedByUser*
+- *Info* / *MoreInfo* (nullable): May contain additional or diagnostic information
+- *NeedEval* (boolean): Indicates if further evaluation is needed (typically ~false~)
     
 
-/Example Response (partial):/
+*Example Response (partial):*
 
 #+END_EXAMPLE
 {
@@ -5747,19 +5986,24 @@ Upon a successful request, the server will respond with a status code of ~200~ a
 - Null fields indicate that data is either not yet available or was not provided during sample upload.
 - File URLs (e.g., ~BamUrl~, ~QcMetricsUrl`) may be used to programmatically download files, if permissions allow.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/Sample
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/Sample
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -5767,21 +6011,21 @@ JSON Structure
 |Auth|CustomerAccountKey|Customer account key|No|
 |Body|SampleSn|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "SampleSn": "string"
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (List Sample Details)
+**** Request – 200-Success (List Sample Details)
 #+BEGIN_EXAMPLE
 {
   "SampleSn": "12345.vcf.gz"
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (List Sample Details)
+**** Response – 200-Success (List Sample Details)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -5858,12 +6102,12 @@ JSON Structure
 
 *** Sample
 
-** GET Patient Record
+*** GET Patient Record
 
 This endpoint allows you to obtain a specific patient record from the system.
 
 ** Request Parameters
-- /URL Parameter/:
+- *URL Parameter*:
 - ~patientSn~ (string): The unique identifier for the patient whose record you wish to display. This parameter is required.
         
 
@@ -5872,26 +6116,31 @@ This endpoint allows you to obtain a specific patient record from the system.
 Upon success, the response will confirm the operation. The structure of the response may include:
 - A success message indicating that the patient record has been displayed.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/sample/{sampleSn}
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/sample/{sampleSn}
 
-*** Action:
+**** Action
+
 GET
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
 |Auth|ApiUserKey|The API user key|Yes|
 |Auth|CustomerAccountKey|Customer account key|No|
 
-*** Response – 200-Success (Get Sample Information)
+**** Response – 200-Success (Get Sample Information)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -5987,12 +6236,12 @@ JSON Structure
 
 *** SequenceMachine
 
-** GET Sequence Machine
+*** GET Sequence Machine
 
 This endpoint allows you to view if the sequence machine is present for a given account and associated information for the sequencing machine.
 
 ** Request Parameters
-- /URL Parameter/:
+- *URL Parameter*:
 - sequenceMachineSn (string): The unique identifier for the sequence machine.
         
 
@@ -6001,26 +6250,31 @@ This endpoint allows you to view if the sequence machine is present for a given 
 Upon success, the response will confirm the operation. The structure of the response may include:
 - A success message indicating that the sequence machine is present.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/sequenceMachine/{sequenceMachineSn}
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/sequenceMachine/{sequenceMachineSn}
 
-*** Action:
+**** Action
+
 GET
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
 |Auth|ApiUserKey|The API user key|Yes|
 |Auth|CustomerAccountKey|Customer account key|No|
 
-*** Response – 200-Success (Sequence Machine Details)
+**** Response – 200-Success (Sequence Machine Details)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -6041,12 +6295,12 @@ JSON Structure
 
 *** PermittedSampleUsers
 
-** GET Sequence Machine
+*** GET Sequence Machine
 
 This endpoint allows you to obtain if the sequence machine for a given sample is present.
 
 ** Request Parameters
-- /URL Parameter/:
+- *URL Parameter*:
 - ~sampleSn~ (string): The unique identifier for the sample. This parameter is required.
         
 
@@ -6055,26 +6309,31 @@ This endpoint allows you to obtain if the sequence machine for a given sample is
 Upon success, the response will confirm the operation. The structure of the response may include:
 - A success message indicating that the patient record has been displayed.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/PermittedSampleUsers/{sampleSn}
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/PermittedSampleUsers/{sampleSn}
 
-*** Action:
+**** Action
+
 GET
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
 |Auth|ApiUserKey|The API user key|Yes|
 |Auth|CustomerAccountKey|Customer account key|No|
 
-*** Response – 200-Success (Get Permitted Sample Users)
+**** Response – 200-Success (Get Permitted Sample Users)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -6170,46 +6429,51 @@ JSON Structure
 
 *** Samples
 
-** Endpoint Description
+*** Endpoint Description
 
 This endpoint allows users to retrieve samples based on the provided query parameters. It is a POST request that processes the input to return relevant sample information.
 
 ** Request Parameters
 
 The request body should be formatted as a JSON object with the following parameters:
-- /Query/ (nullable): A string parameter that can be used to filter the samples. If set to ~null~, no filtering will be applied.
-- /Page/ (integer): An integer indicating the page number for pagination. A value of ~0~ typically represents the first page.
-- /PageSize/ (integer): An integer that specifies the number of items to return per page. A value of ~0~ indicates that no specific limit is set on the number of items returned.
+- *Query* (nullable): A string parameter that can be used to filter the samples. If set to ~null~, no filtering will be applied.
+- *Page* (integer): An integer indicating the page number for pagination. A value of ~0~ typically represents the first page.
+- *PageSize* (integer): An integer that specifies the number of items to return per page. A value of ~0~ indicates that no specific limit is set on the number of items returned.
     
 
 ** Expected Response
 
 Upon a successful request, the server will respond with a status code of ~200~ and a JSON object containing the following fields:
-- /Code/: A string that may contain error codes or status messages. In this case, it is empty.
-- /Data/: An array of strings containing the sample data. In this instance, it returns an array with an empty string, indicating no samples were found or returned.
-- /Info/: A nullable field that may provide additional information; it is ~null~ in this response.
-- /MoreInfo/: A nullable field for extra details; it is ~null~ in this response.
-- /NeedEval/: A boolean indicating whether further evaluation is needed; it is set to ~true~.
+- *Code*: A string that may contain error codes or status messages. In this case, it is empty.
+- *Data*: An array of strings containing the sample data. In this instance, it returns an array with an empty string, indicating no samples were found or returned.
+- *Info*: A nullable field that may provide additional information; it is ~null~ in this response.
+- *MoreInfo*: A nullable field for extra details; it is ~null~ in this response.
+- *NeedEval*: A boolean indicating whether further evaluation is needed; it is set to ~true~.
     
 
-** Notes
+*** Notes
 - Ensure that the parameters are correctly formatted to receive the desired output.
 - The pagination parameters (~Page~ and ~PageSize~) are essential for managing large datasets effectively.
 - If no data is returned, check the ~Query~ parameter for accuracy or adjust pagination settings.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/Samples
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/Samples
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -6219,7 +6483,7 @@ JSON Structure
 |Body|Page|||
 |Body|PageSize|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "Query": null,
@@ -6228,7 +6492,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – Samples
+**** Response – Samples
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -6242,22 +6506,22 @@ JSON Structure
 
 *** SampleAssignment
 
-** Endpoint Description
+*** Endpoint Description
 
 This endpoint allows users to create a new assignment by submitting relevant details through a POST request. The request includes information about the assignment's serial number, the group assignment details, and the user to whom the assignment is assigned.
 
 ** Request Body Format
 
 The request body must be in JSON format and should include the following parameters:
-- /SerialNumber/ (string): A unique identifier for the assignment.
-- /GroupAssignment/ (array of objects): An array containing group assignment details, where each object includes:
-- /Code/ (string): The code associated with the group.
-- /Name/ (string): The name of the group.
-- /AssignedToUserId/ (string): The unique identifier of the user to whom the assignment is assigned.
-- /AssignedToFullName/ (string): The full name of the user assigned.
+- *SerialNumber* (string): A unique identifier for the assignment.
+- *GroupAssignment* (array of objects): An array containing group assignment details, where each object includes:
+- *Code* (string): The code associated with the group.
+- *Name* (string): The name of the group.
+- *AssignedToUserId* (string): The unique identifier of the user to whom the assignment is assigned.
+- *AssignedToFullName* (string): The full name of the user assigned.
     
 
-/Example Request Body:/
+*Example Request Body:**
 
 ``~ json
 {
@@ -6274,19 +6538,24 @@ The request body must be in JSON format and should include the following paramet
 
  ~``
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/SampleAssignment
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/SampleAssignment
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -6295,7 +6564,7 @@ JSON Structure
 |Body|SerialNumber|||
 |Body|GroupAssignment|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "SerialNumber": "string",
@@ -6308,7 +6577,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Assigned Sample to Group)
+**** Request – 200-Success (Assigned Sample to Group)
 #+BEGIN_EXAMPLE
 {
   "SerialNumber": "12345",
@@ -6321,7 +6590,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Assigned Sample to Group)
+**** Response – 200-Success (Assigned Sample to Group)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -6344,21 +6613,21 @@ JSON Structure
 
 *** SequenceMachines
 
-** /Endpoint Description/
+*** *Endpoint Description*
 
 This endpoint retrieves a list of supported sequencing machines available in the Geneyx platform. It can be used to populate dropdowns, validate machine names, or associate samples with sequencing hardware.
 
 ---
 
-** /Request Parameters/
+** *Request Parameters*
 
 The request body should be formatted as a JSON object with the following parameters:
-- /Query/ (string or null, optional): A string to filter sequencing machine names. If ~null~, all machines are returned.
-- /Page/ (integer, optional): Page number for pagination. A value of ~0~ returns the first page.
-- /PageSize/ (integer, optional): Number of items per page. A value of ~0~ disables pagination and returns the full list.
+- *Query* (string or null, optional): A string to filter sequencing machine names. If ~null~, all machines are returned.
+- *Page* (integer, optional): Page number for pagination. A value of ~0~ returns the first page.
+- *PageSize* (integer, optional): Number of items per page. A value of ~0~ disables pagination and returns the full list.
     
 
-/Example Request:/
+*Example Request:*
 
 #+BEGIN_EXAMPLE
 {
@@ -6371,17 +6640,17 @@ The request body should be formatted as a JSON object with the following paramet
 
 ---
 
-** /Expected Response/
+** *Expected Response*
 
 Upon a successful request, the server will return a JSON object containing the following fields:
-- /Code/ (string): ~"success"~ if the request completed successfully.
-- /Data/ (array of strings): A list of supported sequencing machine names.
-- /Info/ (nullable): May contain additional metadata; typically ~null~.
-- /MoreInfo/ (nullable): Extended context; typically ~null~.
-- /NeedEval/ (boolean): Indicates whether follow-up evaluation is needed; usually ~false~.
+- *Code* (string): ~"success"~ if the request completed successfully.
+- *Data* (array of strings): A list of supported sequencing machine names.
+- *Info* (nullable): May contain additional metadata; typically ~null~.
+- *MoreInfo* (nullable): Extended context; typically ~null~.
+- *NeedEval* (boolean): Indicates whether follow-up evaluation is needed; usually ~false~.
     
 
-/Example Response:/
+*Example Response:*
 
 #+END_EXAMPLE
 {
@@ -6417,24 +6686,29 @@ Upon a successful request, the server will return a JSON object containing the f
 
 ---
 
-** /Notes/
+** *Notes**
 - Use this endpoint to validate sequencing machine names before assigning them to a sample or protocol.
 - Pagination is supported but optional. Setting ~PageSize: 0` returns the entire list.
 - Some machine names may include identifiers used internally; ensure you reference them exactly as returned.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/SequenceMachines
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/SequenceMachines
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -6444,7 +6718,7 @@ JSON Structure
 |Body|Page|||
 |Body|PageSize|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "Query": null,
@@ -6453,7 +6727,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (List Sequencing Machines)
+**** Response – 200-Success (List Sequencing Machines)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -6490,21 +6764,21 @@ JSON Structure
 
 *** SeqSamples
 
-** /Endpoint Description/
+*** *Endpoint Description*
 
 This endpoint retrieves a list of sequencing samples present in the Geneyx platform.
 
 ---
 
-** /Request Parameters/
+** *Request Parameters*
 
 The request body should be formatted as a JSON object with the following parameters:
-- /Query/ (string or null, optional): A string to filter sequencing machine names. If ~null~, all machines are returned.
-- /Page/ (integer, optional): Page number for pagination. A value of ~0~ returns the first page.
-- /PageSize/ (integer, optional): Number of items per page. A value of ~0~ disables pagination and returns the full list.
+- *Query* (string or null, optional): A string to filter sequencing machine names. If ~null~, all machines are returned.
+- *Page* (integer, optional): Page number for pagination. A value of ~0~ returns the first page.
+- *PageSize* (integer, optional): Number of items per page. A value of ~0~ disables pagination and returns the full list.
     
 
-/Example Request:/
+*Example Request:*
 
 ``~
 {
@@ -6517,28 +6791,33 @@ The request body should be formatted as a JSON object with the following paramet
 
 ---
 
-** /Expected Response/
+** *Expected Response*
 
 Upon a successful request, the server will return a JSON object containing the following fields:
-- /Code/ (string): ~"success"~ if the request completed successfully.
-- /Data/ (array of strings): A list of supported sequencing sample names.
-- /Info/ (nullable): May contain additional metadata; typically ~null~.
-- /MoreInfo/ (nullable): Extended context; typically ~null~.
+- *Code* (string): ~"success"~ if the request completed successfully.
+- *Data* (array of strings): A list of supported sequencing sample names.
+- *Info* (nullable): May contain additional metadata; typically ~null~.
+- *MoreInfo* (nullable): Extended context; typically ~null~.
 - *NeedEval** (boolean): Indicates whether follow-up evaluation is needed; usually ~false`.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/SeqSamples
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/SeqSamples
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -6548,7 +6827,7 @@ JSON Structure
 |Body|Page|||
 |Body|PageSize|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "Query": null,
@@ -6557,7 +6836,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (List Sequencing Samples)
+**** Response – 200-Success (List Sequencing Samples)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -6585,70 +6864,75 @@ JSON Structure
 
 *** UpdateSample
 
-** Update Sample Endpoint
+*** Update Sample Endpoint
 
 This endpoint allows users to update sample information in the system. It accepts a POST request with a JSON payload containing various parameters related to the sample.
 
 ** Request
-- /Method/: POST
-- /Endpoint/: ~{{baseURL}}/UpdateSample~
-- /Content-Type/: application/json
+- *Method*: POST
+- *Endpoint*: ~{{baseURL}}/UpdateSample~
+- *Content-Type*: application/json
     
 
 ** Request Body Parameters
 
 The request body should be a JSON object with the following parameters:
-- /SerialNumber/ (string): The serial number of the sample.
-- /TakenDate/ (string): The date the sample was taken, in ISO 8601 format.
-- /SequenceDate/ (string): The date the sequencing was performed, in ISO 8601 format.
-- /ReceivedDate/ (string): The date the sample was received, in ISO 8601 format.
-- /Type/ (string): The type of the sample.
-- /Target/ (string): The target information for the sample.
-- /Source/ (string): The source of the sample.
-- /SequenceMachineId/ (string): The ID of the sequencing machine used.
-- /EnrichmentKitId/ (string): The ID of the enrichment kit used.
-- /Notes/ (string): Additional notes regarding the sample.
-- /Relation/ (string): The relation type of the sample.
-- /GenomeBuild/ (string): The genome build version.
-- /BamUrl/ (null): The URL for the BAM file (currently null).
-- /MethylationUrl/ (null): The URL for the methylation file (currently null).
-- /LocalBamUrl/ (string): The local URL for the BAM file.
-- /LocalMethylationUrl/ (string): The local URL for the methylation file.
+- *SerialNumber* (string): The serial number of the sample.
+- *TakenDate* (string): The date the sample was taken, in ISO 8601 format.
+- *SequenceDate* (string): The date the sequencing was performed, in ISO 8601 format.
+- *ReceivedDate* (string): The date the sample was received, in ISO 8601 format.
+- *Type* (string): The type of the sample.
+- *Target* (string): The target information for the sample.
+- *Source* (string): The source of the sample.
+- *SequenceMachineId* (string): The ID of the sequencing machine used.
+- *EnrichmentKitId* (string): The ID of the enrichment kit used.
+- *Notes* (string): Additional notes regarding the sample.
+- *Relation* (string): The relation type of the sample.
+- *GenomeBuild* (string): The genome build version.
+- *BamUrl* (null): The URL for the BAM file (currently null).
+- *MethylationUrl* (null): The URL for the methylation file (currently null).
+- *LocalBamUrl* (string): The local URL for the BAM file.
+- *LocalMethylationUrl* (string): The local URL for the methylation file.
     
 
 ** Response
 
-Upon a successful request, the server will respond with a status code of /200/ and a JSON object containing the following fields:
-- /Code/ (string): A code indicating the status of the operation.
-- /Data/ (object): Contains detailed information about the updated sample, including:
-- /PatientId/ (string): The ID of the patient associated with the sample.
-- /Patient/ (string): The name of the patient.
-- /SerialNumber/ (string): The serial number of the sample.
-- /BamFileExists/ (boolean): Indicates if the BAM file exists.
-- /MethylationFileExists/ (boolean): Indicates if the methylation file exists.
-- /LocalBamUrl/ (string): The local URL for the BAM file.
-- /LocalMethylationUrl/ (string): The local URL for the methylation file.
-- /ErrorDescription/ (null): Any error description if applicable.
-- /Files/ (array): An array of file objects related to the sample.
-- /ExcludeFromLAF/ (boolean): Indicates if the sample is excluded from LAF.
+Upon a successful request, the server will respond with a status code of *200* and a JSON object containing the following fields:
+- *Code* (string): A code indicating the status of the operation.
+- *Data* (object): Contains detailed information about the updated sample, including:
+- *PatientId* (string): The ID of the patient associated with the sample.
+- *Patient* (string): The name of the patient.
+- *SerialNumber* (string): The serial number of the sample.
+- *BamFileExists* (boolean): Indicates if the BAM file exists.
+- *MethylationFileExists* (boolean): Indicates if the methylation file exists.
+- *LocalBamUrl* (string): The local URL for the BAM file.
+- *LocalMethylationUrl* (string): The local URL for the methylation file.
+- *ErrorDescription* (null): Any error description if applicable.
+- *Files* (array): An array of file objects related to the sample.
+- *ExcludeFromLAF* (boolean): Indicates if the sample is excluded from LAF.
 - *NeedEval** (boolean): Indicates if evaluation is needed for the sample.
         
 
 This endpoint is essential for managing and updating sample data effectively within the system.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/UpdateSample
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/UpdateSample
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -6671,7 +6955,7 @@ JSON Structure
 |Body|LocalBamUrl|||
 |Body|LocalMethylationUrl|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "SerialNumber": "string",
@@ -6693,7 +6977,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Update VCF Sample)
+**** Request – 200-Success (Update VCF Sample)
 #+BEGIN_EXAMPLE
 {
   "SerialNumber": "PB1.vcf.gz",
@@ -6715,7 +6999,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Update VCF Sample)
+**** Response – 200-Success (Update VCF Sample)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -6775,12 +7059,12 @@ JSON Structure
 
 *** UpdateSampleQc
 
-** Update Sample Quality Control
+*** Update Sample Quality Control
 
 This endpoint allows you to update the quality control data for a specific sample identified by its serial number. This information is pulled into the JSON report.
 
 ** Request Method
-- /POST/
+- *POST*
     
 
 ** Endpoint
@@ -6790,8 +7074,8 @@ This endpoint allows you to update the quality control data for a specific sampl
 ** Request Body
 
 The request must include a JSON payload with the following parameters:
-- /SampleSerialNumber/ (string): The unique identifier for the sample. This should be the serial number of the sample you want to update.
-- /SampleQcData/ (string): A JSON string containing quality control data for the sample. This includes various metrics and values associated with the quality assessment.
+- *SampleSerialNumber* (string): The unique identifier for the sample. This should be the serial number of the sample you want to update.
+- *SampleQcData* (string): A JSON string containing quality control data for the sample. This includes various metrics and values associated with the quality assessment.
     
 
 Example of a request body:
@@ -6806,26 +7090,31 @@ Example of a request body:
 
 ** Response
 
-Upon a successful request, the server will respond with a status code of /200/ and a JSON object containing the following fields:
-- /Code/ (string): A code indicating the result of the operation (empty string if no error).
-- /Data/ (string): Additional data returned from the operation (empty string if not applicable).
-- /Info/ (null): Additional information (null if not applicable).
-- /MoreInfo/ (null): Extended information (null if not applicable).
+Upon a successful request, the server will respond with a status code of *200* and a JSON object containing the following fields:
+- *Code* (string): A code indicating the result of the operation (empty string if no error).
+- *Data* (string): Additional data returned from the operation (empty string if not applicable).
+- *Info* (null): Additional information (null if not applicable).
+- *MoreInfo* (null): Extended information (null if not applicable).
 - *NeedEval** (boolean): A flag indicating whether further evaluation is required (true or false).
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/UpdateSampleQc
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/UpdateSampleQc
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -6834,7 +7123,7 @@ JSON Structure
 |Body|SampleSerialNumber|||
 |Body|SampleQcData|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "SampleSerialNumber": "string",
@@ -6842,7 +7131,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – 200-Success (Updated SampleQc)
+**** Request – 200-Success (Updated SampleQc)
 #+BEGIN_EXAMPLE
 {
   "SampleSerialNumber": "12345.vcf.gz",
@@ -6850,7 +7139,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – 200-Success (Updated SampleQc)
+**** Response – 200-Success (Updated SampleQc)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -6861,16 +7150,16 @@ JSON Structure
 
 *** UpdateSampleSequencingQc
 
-** Update Sample Sequencing QC
+*** Update Sample Sequencing QC
 
 This endpoint is used to update the quality control metrics for a specific sample sequencing analysis. It processes the provided metrics and returns a status indicating whether the update was successful.
 
 ** Request
 
-/Method:/ POST  
-/Endpoint:/ ~{{baseURL}}/UpdateSampleSequencingQc~
+*Method:* POST  
+*Endpoint:* ~{{baseURL}}/UpdateSampleSequencingQc~
 
-/Request Body (JSON):/  
+*Request Body (JSON):*  
 The request body must be a JSON object containing the following parameters:
 - ~sampleSn~ (string): The sample identifier (e.g., filename of the sequencing data).
 - ~PassedReadsNum~ (integer): The number of reads that passed quality control.
@@ -6905,8 +7194,8 @@ The request body must be a JSON object containing the following parameters:
 
 ** Response
 
-/Status Code:/ 200  
-/Content-Type:/ application/json
+*Status Code:* 200  
+*Content-Type:* application/json
 
 *Response Structure:**  
 The response will be a JSON object containing the following fields:
@@ -6919,19 +7208,24 @@ The response will be a JSON object containing the following fields:
 
 This endpoint is crucial for maintaining the integrity and accuracy of sequencing data by ensuring that quality metrics are accurately recorded and updated.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/UpdateSampleSequencingQc
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/UpdateSampleSequencingQc
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -6967,7 +7261,7 @@ JSON Structure
 |Body|ChrYSnpsPercentage|||
 |Body|XySnpsRatio|||
 
-*** Request – Base
+**** Request – Base
 #+BEGIN_EXAMPLE
 {
   "sampleSn": "string",
@@ -7002,7 +7296,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Request – UpdateSampleSequencingQc
+**** Request – UpdateSampleSequencingQc
 #+BEGIN_EXAMPLE
 {
   "sampleSn": "12345.vcf.gz",
@@ -7037,7 +7331,7 @@ JSON Structure
 }
 #+END_EXAMPLE
 
-*** Response – UpdateSampleSequencingQc
+**** Response – UpdateSampleSequencingQc
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -7048,12 +7342,12 @@ JSON Structure
 
 *** UploadAdvanceAnalysisToSample
 
-** Upload Advance Analysis to Sample
+*** Upload Advance Analysis to Sample
 
 This endpoint allows users to upload advanced analysis data to a specific sample.
 
 ** Request Method
-- /POST/
+- *POST*
     
 
 ** Endpoint
@@ -7063,18 +7357,18 @@ This endpoint allows users to upload advanced analysis data to a specific sample
 ** Request Body
 
 The request body must be in JSON format and should include the following parameters:
-- /sampleSn/ (string): The identifier for the sample, typically including the file name (e.g., "GT test.vcf.gz").
-- /sampleAdvAnalysis/ (string): A JSON string containing advanced analysis data for the sample. This should include various keys representing different genetic data analyses (e.g., "CYP2D6").
+- *sampleSn* (string): The identifier for the sample, typically including the file name (e.g., "GT test.vcf.gz").
+- *sampleAdvAnalysis* (string): A JSON string containing advanced analysis data for the sample. This should include various keys representing different genetic data analyses (e.g., "CYP2D6").
     
 
 ** Expected Response
 
 Upon a successful request, the API returns a JSON response with the following structure:
-- /Code/ (string): An empty string indicating no error codes.
-- /Data/ (null): This field is null in the current response.
-- /Info/ (string): An empty string providing no additional information.
-- /MoreInfo/ (null): This field is null in the current response.
-- /NeedEval/ (boolean): A boolean value indicating whether further evaluation is needed (true in this case).
+- *Code* (string): An empty string indicating no error codes.
+- *Data* (null): This field is null in the current response.
+- *Info* (string): An empty string providing no additional information.
+- *MoreInfo* (null): This field is null in the current response.
+- *NeedEval* (boolean): A boolean value indicating whether further evaluation is needed (true in this case).
     
 
 ** Status Code
@@ -7083,19 +7377,24 @@ Upon a successful request, the API returns a JSON response with the following st
 
 Ensure that the request body adheres to the specified structure to avoid errors and receive the expected response.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/UploadAdvanceAnalysisToSample
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/UploadAdvanceAnalysisToSample
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
@@ -7104,16 +7403,16 @@ JSON Structure
 
 *** UploadFilesToSample
 
-** Upload Files to Sample
+*** Upload Files to Sample
 
 This endpoint allows users to upload files associated with a specific sample. It is designed to handle the submission of various file types and parameters necessary for processing the sample data. For example, for a sample the SV was not present orignially. This API would enable upload to exisiting SNV file.
 
 ** Request
 
-/Method:/ POST  
-/Endpoint:/ ~{{baseURL}}/UploadFilesToSample~
+*Method:* POST  
+*Endpoint:* ~{{baseURL}}/UploadFilesToSample~
 
-/Request Body (JSON):/
+*Request Body (JSON):*
 - ~SampleSn~ (string): A unique identifier for the sample.
 - ~SnvFile~ (string): The file path or identifier for the SNV file associated with the sample.
 - ~SvFile~ (string): The file path or identifier for the SV file associated with the sample.
@@ -7122,8 +7421,8 @@ This endpoint allows users to upload files associated with a specific sample. It
 
 ** Response
 
-/Status Code:/ 200  
-/Content-Type:/ application/json
+*Status Code:* 200  
+*Content-Type:* application/json
 
 *Response Structure:**
 - ~Code~ (string): A code indicating the status of the request (empty if successful).
@@ -7135,26 +7434,31 @@ This endpoint allows users to upload files associated with a specific sample. It
 
 This endpoint is essential for managing sample data uploads and ensuring that the necessary files are processed correctly.
 
-*** URL:
+**** URL
+
 https://analysis.geneyx.com/UploadFilesToSample
 
-*** China Domain:
+**** China Domain
+
 https://fa.shanyint.com/UploadFilesToSample
 
-*** Action:
+**** Action
+
 POST
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
-*** Requirements:
+**** Requirements
+
 |Category|Parameter|Description|Required|
 |-
 |Auth|ApiUserId|The API user Id|Yes|
 |Auth|ApiUserKey|The API user key|Yes|
 |Auth|CustomerAccountKey|Customer account key|No|
 
-*** Response – 200-Success (Upload SV File to Sample)
+**** Response – 200-Success (Upload SV File to Sample)
 #+BEGIN_EXAMPLE
 {
   "Code": "success",
@@ -7164,12 +7468,15 @@ JSON Structure
 
 *** UserGroups
 
-*** URL:
+**** URL
 
 
-*** Action:
+
+**** Action
+
 GET
 
-*** Payload:
+**** Payload
+
 JSON Structure
 
