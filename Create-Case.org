@@ -21,7 +21,8 @@ JSON Structure
 |			|ConcatSubjectPhenotypes					|TRUE/FALSE, will add the existing phenotype/clinical record to the case. 																					|	No
 |			|Owner						|The case doctor owner. 																					|	No
 |			|OwnerDepartment			|	The case doctor department.																				|	No
-|			|GeneList					|A gene list to assocaite with the case. 																	|No
+|			|GeneList					|A gene list to associate with the case. 																	|No
+|			|GenePanel					|A gene panel to associate with the case. 																	|No
 |			|ProtocolId					|The protocol ID to create the case from. 																	|Yes
 |Subject	|	SubjectId				|	An existing subject ID. 																				|	Yes
 |Sample		|ProbandSampleId			|	Same as the name given to the VCF file (SampleSerialNumber, sampleId) 									|	No
