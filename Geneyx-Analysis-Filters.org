@@ -257,4 +257,9 @@
 | CNV/SV |  | #SNV_VARS | Overlapping SNVs within the CNV/SV predicted to be deleterious based on ACMG classification (VUS, LP, P) and Max AF less than disease frequency. | Integer |  | #SNV_VARS>1 |  |
 | CNV/SV | OMIM Genes | #SV_OMIM_GENE_ABBR | Inheritance Pattern OMIM | String | AR, AD, XL | #SV_OMIM_GENE_ABBR.includes('AR') || #SV_OMIM_GENE_ABBR.includes('XL') |  |
 | CNV/SV | CNV/SV Pheno | #SV_MAX_PHENO_SCORE | Phenotypic score for CNV/SV | Float| 1 | #SV_MAX_PHENO_SCORE || #SV_MAX_PHENO_SCORE >1 |  |
+| CNV/SV | CHR_START | #SV_CHR_START | CNV/SV Chromosome Start | Float | 1 | #SV_CHR_START==1 |  |
+| CNV/SV | CHR_END | #SV_CHR_END | CNV/SV Chromosome End | Float | 1 | #SV_CHR_END==1 |  |
+| CNV/SV | SV_POS_START | #SV_POS_START | CNV/SV Chromosome Position Start | Float | 1435818 | #SV_POS_START==1435818 |  |
+| CNV/SV | SV_POS_END | #SV_POS_END | CNV/SV Chromosome Position End | Float | 1535818 | #SV_POS_END==1535818 |  |
+
 
