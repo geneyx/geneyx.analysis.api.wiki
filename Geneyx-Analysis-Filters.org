@@ -90,7 +90,7 @@
 | FREQUENCY | GN4G HET | #GN4G_HET | The gnomAD v4 Genomes Heterozygous Allele Count - Global usted | Interger | 1.0 | #GN4G__HET >1 |  |
 | FREQUENCY | GN4G HOM | #GN4G_HOM | The gnomAD v4 Genomes Homozygous Allele Count - Global usted | Interger | 1.0 | #GN4G__HOM > 1 |  |
 | FREQUENCY | GN4G HEMI | #GN4G_HEMI | The gnomAD v4 Genomes Hemizygous Allele Count - Global usted | Interger | 1.0 | #GN4G__HEMI >1 |  |
-| FREQUENCY | GN4 UNION | #GN4_UNION_TOTAL | The gnomAD v4 Exomes and Genomes Union Allele Count - Global | Integer | 1.0 | #GN4_UNION_TOTAL >1 |  |
+| FREQUENCY | GN4 UNION | #GN4_UNION_FLT | The gnomAD v4 Exomes and Genomes Union Allele Count - Global | Integer | 1.0 | #GN4_UNION_FLT >1 |  |
 | FREQUENCY | GN4 HOM   | #GN4_HOM_TOTAL   | The gnomAD v4 Exomes and Genomes Homozygous Allele Count - Global | Integer | 1.0 | #GN4_HOM_TOTAL >1 |  |
 | FREQUENCY | GN4 HET   | #GN4_HET_TOTAL   | The gnomAD v4 Exomes and Genomes Heterozygous Allele Count - Global | Integer | 1.0 | #GN4_HET_TOTAL >1 |  |
 | FREQUENCY | GN4 HEMI  | #GN4_HEMI_TOTAL  | The gnomAD v4 Exomes and Genomes Hemizygous Allele Count - Global | Integer | 1.0 | #GN4_HEMI_TOTAL >1 |  |
