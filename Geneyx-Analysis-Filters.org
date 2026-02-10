@@ -236,7 +236,7 @@
 | FREQUENCY | #COLOR_HEMI | #COLOR_HEMI | This filter displays the number of hemizygous variants found in the COLORSDB dataset, useful for analyzing the hemizygous state of variants. | Interger | 5.0 | #COLOR_HEMI<5 |  |
 | Mitochondria | MitoMap AF (%) | #MM_AF | The allele frequency of the variant in MitoMap | Float | .2 | #MM_AF>.2 |  |
 | CNV/SV | LEN | #SV_LEN | The CNV/SV length | Interger | 123 | #SV_LEN>123 |  |
-| CNV/SV | %RMSK | #SV_RSMK_PERCENT | The percentage of bases overlapping genomic repeats | Float (0-100) | 10 | #SV_RSMK_PERCENT<70 |  |
+| CNV/SV | %RMSK | #SV_RMSK_PERCENT | The percentage of bases overlapping genomic repeats | Float (0-100) | 10 | #SV_RMSK_PERCENT<70 |  |
 | CNV/SV | M.EXONS | #SV_EXONS | Maximum nuber of exons affected within genes by this CNV | Interger | 10 | #SV_EXONS>10 |  |
 | CNV/SV | ENHS | #SV_ENHANCERS | Number of enhancers affected by this CNV | Interger | 10 | #SV_ENHANCERS>1 |  |
 | CNV/SV | GENES | #SV_GENES | Number of genes affected by this CNV | Interger | 10 | #SV_GENES>1 |  |
