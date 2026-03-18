@@ -1,0 +1,261 @@
+| Field | SNV | SV | Type | Description |
+|-------+-----+----+------+-------------|
+| CHR | V | V | String | Chromosome |
+| POS | V | V | Int32 | Genomic position |
+| POS_END | V | V | Int32 | End position on the chromosome |
+| CHRPOS | V | V | String | Chromosome and position as string |
+| GT | V | V | String | Genotype |
+| SNV_LEN | V |  | Int32 | SNV length |
+| REF | V | V | String | Reference allele |
+| ALT | V | V | String | Alternate allele |
+| DEPTH | V | V | Nullable[Int32] | Read depth |
+| DP4_REF_P | V |  | Nullable[Int32] | Forward reference reads |
+| DP4_REF_M | V |  | Nullable[Int32] | Reverse reference reads |
+| DP4_ALT_P | V |  | Nullable[Int32] | Forward alternate reads |
+| DP4_ALT_M | V |  | Nullable[Int32] | Reverse alternate reads |
+| DP2_REF | V | V | Nullable[Int32] | Reference reads (DP2) |
+| DP2_ALT | V | V | Nullable[Int32] | Alternate reads (DP2) |
+| PR |  | V | Nullable[Int32] | Paired reads (PR) |
+| PR_REF |  | V | Nullable[Int32] | Paired reads supporting reference |
+| PR_ALT |  | V | Nullable[Int32] | Paired reads supporting alternate |
+| SR |  | V | Nullable[Int32] | Split reads (SR) |
+| SR_REF |  | V | Nullable[Int32] | Split reads supporting reference |
+| SR_ALT |  | V | Nullable[Int32] | Split reads supporting alternate |
+| DR |  | V | Nullable[Int32] | Reference read depth |
+| DV |  | V | Nullable[Int32] | Variant read depth |
+| COVERAGE |  | V | Nullable[Int32] | Total coverage |
+| AD |  | V | Nullable[Int32] | Allelic depth |
+| AD_1 |  | V | Nullable[Int32] | Allelic depth for allele 1 |
+| AD_2 |  | V | Nullable[Int32] | Allelic depth for allele 2 |
+| REF_PAIR |  | V | Nullable[Int32] | Reference paired reads |
+| RP |  | V | Nullable[Int32] | Read pairs |
+| GQ | V |  | Nullable[Int32] | Genotype quality |
+| FILTER | V |  | String | VCF filter status |
+| ALT_PERCENT | V | V | Nullable[Double] | Alternate allele percentage |
+| QR_SCORE | V |  | Nullable[Double] | Quality ratio score |
+| 1000GP1_AF | V |  | Nullable[Double] | 1000 Genomes Project allele frequency |
+| ESP6500_AA_AF | V |  | Nullable[Double] | ESP6500 African American allele frequency |
+| ESP6500_EA_AF | V |  | Nullable[Double] | ESP6500 European American allele frequency |
+| GERP_NR | V |  | Nullable[Double] | GERP neutral rate |
+| GERP_RS | V |  | Nullable[Double] | GERP rejected substitutions |
+| LRT_PRED | V |  | String | LRT prediction |
+| LRT_SCORE | V |  | Nullable[Double] | LRT score |
+| MUTATIONTASTER_PRED | V |  | String | MutationTaster prediction |
+| MUTATIONTASTER_SCORE | V |  | Nullable[Double] | MutationTaster score |
+| SIFT_SCORE | V |  | Nullable[Double] | SIFT score |
+| UNIPROT_ACC | V |  | String | UniProt accession |
+| RS_NUMBER | V |  | String | dbSNP rs number |
+| DBVER | V |  | String | Database version |
+| DBGMAF | V |  | Nullable[Double] | dbGMAF allele frequency |
+| GENE | V |  | Boolean | Gene presence |
+| IS_IMPRINT_GENE | V |  | String | Imprinted gene status |
+| IMPRINT_GENE_STATUS | V |  | String | Imprinted gene status detail |
+| IMPRINT_GENE_EXPRESSED_ALLELE | V |  | String | Imprinted gene expressed allele |
+| IS_PSEUDO_GENE | V |  | Boolean | Pseudogene status |
+| IS_GENE_HAS_PARALOG | V |  | Boolean | Gene has paralog |
+| OMIM_GENE | V |  | Boolean | OMIM gene presence |
+| OMIM_GENE_ABBR | V |  | String[] | OMIM gene abbreviations |
+| HAS_CLINGEN_CRITERIA | V |  | Boolean | Indicates that this gene has ClinGen Expert Panel specifications for the ACMG/AMP variant interpretation guidelines. |
+| GENE_RECORDS_COUNT | V |  | Int32 | Gene records count |
+| AA | V |  | String | Amino acid change |
+| HGVSP | V |  | String | HGVS protein |
+| HGVSC | V |  | String | HGVS coding |
+| EFFECT | V |  | String | Variant effect |
+| IMPACT | V |  | String | Variant effect impact |
+| CODON | V |  | String | Codon change |
+| REFSEQ | V |  | String | RefSeq transcript ID |
+| IS_MANE | V |  | Boolean | MANE transcript status |
+| EXON | V |  | Nullable[Int32] | Exon number |
+| SEVERITY | V |  | String | Variant severity |
+| COSM | V |  | String | COSMIC ID |
+| CIVIC | V |  | String | CIVIC ID |
+| LITVAR2 | V |  | Nullable[Int32] | LitVar2 count |
+| CV_CLINSIG | V | V | String | ClinVar clinical significance |
+| CV_CLINSIG_VALS | V | V | String[] | ClinVar clinical significance values |
+| CV_MAX_VAL | V | V | Int32 | ClinVar max value |
+| CV_INDIRECT_VALS | V |  | String[] | ClinVar indirect values |
+| CV_RS | V |  | String | ClinVar rs number |
+| MAX_AF | V | V | Nullable[Double] | Maximum allele frequency |
+| MM_AF | V |  | Nullable[Double] | MM allele frequency |
+| CVR_AF | V |  | Nullable[Double] | CVR allele frequency |
+| HOM_TOTAL | V |  | Nullable[Int32] | Total homozygotes |
+| HET_TOTAL | V |  | Nullable[Int32] | Total heterozygotes |
+| HEMI_TOTAL | V |  | Nullable[Int32] | Total hemizygotes |
+| ADA_SCORE | V |  | Nullable[Double] | ADA score |
+| RF_SCORE | V |  | Nullable[Double] | Random forest score |
+| RMSK | V |  | String | RepeatMasker annotation |
+| CAMO |  | V | Nullable[Double] | CAMO score |
+| FFPM |  | V | Nullable[Double] | FFPM score |
+| SPAN_FRAG_COUNT |  | V | Nullable[Int32] | Spanning fragment count |
+| JUNC_READ_COUNT |  | V | Nullable[Int32] | Junction read count |
+| DARK |  | V | Nullable[Double] | DARK score |
+| ROH_SCORE |  | V | Nullable[Double] | ROH score |
+| INT_DOMAIN | V |  | String | Internal domain |
+| INT_WGS_AF | V |  | Nullable[Double] | Internal WGS allele frequency |
+| INT_WES_AF | V |  | Nullable[Double] | Internal WES allele frequency |
+| MM | V |  | Nullable[Int32] | MM count |
+| LV2_CNT | V |  | Nullable[Int32] | LV2 count |
+| LV2_SCORE | V |  | Nullable[Double] | LV2 score |
+| REVEL_SCORE | V |  | Nullable[Double] | REVEL score |
+| SAIS | V |  | Nullable[Double] | SAIS score |
+| PHYLOP | V |  | Nullable[Double] | PhyloP score |
+| CADD_PHRED | V |  | Nullable[Double] | CADD phred score |
+| CADD_RAW | V |  | Nullable[Double] | CADD raw score |
+| SPLICE_DISTAL | V |  | Nullable[Int32] | Splice distal score |
+| UNION_FLT | V |  | String[] | Union filter |
+| PLI | V |  | Nullable[Double] | Probability of loss-of-function intolerance |
+| GN4T_PLI | V |  | Nullable[Double] | GnomAD v4 transcript PLI |
+| NUM_OF_EXONS | V |  | Nullable[Int32] | Number of exons |
+| IS_EXONS_SUFFIX | V |  | Boolean | Exons suffix status |
+| AM_SCORE | V |  | Nullable[Double] | AM score |
+| AM_CLASS | V |  | String | AM class |
+| PL_HOM_REF | V |  | Nullable[Int32] | PL homozygous reference |
+| PL_HET | V |  | Nullable[Int32] | PL heterozygous |
+| PL_HOM_ALT | V |  | Nullable[Int32] | PL homozygous alternate |
+| GNE_FLT | V |  | String | GnomAD exome filter |
+| GNE_AN_ADJ | V |  | Nullable[Int32] | GnomAD exome adjusted allele number |
+| GNE_AC_HET | V |  | Nullable[Int32] | GnomAD exome heterozygous count |
+| GNE_AC_HOM | V |  | Nullable[Int32] | GnomAD exome homozygous count |
+| GNE_AF | V |  | Nullable[Double] | GnomAD exome allele frequency |
+| GNE_HEMI | V |  | Nullable[Int32] | GnomAD exome hemizygous count |
+| GNE_AN_AMR | V |  | Nullable[Int32] | GnomAD exome AMR allele number |
+| GNE_HET_AMR | V |  | Nullable[Int32] | GnomAD exome AMR heterozygous count |
+| GNE_HOM_AMR | V |  | Nullable[Int32] | GnomAD exome AMR homozygous count |
+| GNE_HEMI_AMR | V |  | Nullable[Int32] | GnomAD exome AMR hemizygous count |
+| GNE_AN_AFR | V |  | Nullable[Int32] | GnomAD exome AFR allele number |
+| GNE_HET_AFR | V |  | Nullable[Int32] | GnomAD exome AFR heterozygous count |
+| GNE_HOM_AFR | V |  | Nullable[Int32] | GnomAD exome AFR homozygous count |
+| GNE_HEMI_AFR | V |  | Nullable[Int32] | GnomAD exome AFR hemizygous count |
+| GNE_AN_ASJ | V |  | Nullable[Int32] | GnomAD exome ASJ allele number |
+| GNE_HET_ASJ | V |  | Nullable[Int32] | GnomAD exome ASJ heterozygous count |
+| GNE_HOM_ASJ | V |  | Nullable[Int32] | GnomAD exome ASJ homozygous count |
+| GNE_HEMI_ASJ | V |  | Nullable[Int32] | GnomAD exome ASJ hemizygous count |
+| GNE_AN_EAS | V |  | Nullable[Int32] | GnomAD exome EAS allele number |
+| GNE_HET_EAS | V |  | Nullable[Int32] | GnomAD exome EAS heterozygous count |
+| GNE_HOM_EAS | V |  | Nullable[Int32] | GnomAD exome EAS homozygous count |
+| GNE_HEMI_EAS | V |  | Nullable[Int32] | GnomAD exome EAS hemizygous count |
+| GNE_AN_FIN | V |  | Nullable[Int32] | GnomAD exome FIN allele number |
+| GNE_HET_FIN | V |  | Nullable[Int32] | GnomAD exome FIN heterozygous count |
+| GNE_HOM_FIN | V |  | Nullable[Int32] | GnomAD exome FIN homozygous count |
+| GNE_HEMI_FIN | V |  | Nullable[Int32] | GnomAD exome FIN hemizygous count |
+| GNE_AN_NFE | V |  | Nullable[Int32] | GnomAD exome NFE allele number |
+| GNE_HET_NFE | V |  | Nullable[Int32] | GnomAD exome NFE heterozygous count |
+| GNE_HOM_NFE | V |  | Nullable[Int32] | GnomAD exome NFE homozygous count |
+| GNE_HEMI_NFE | V |  | Nullable[Int32] | GnomAD exome NFE hemizygous count |
+| GNE_AN_OTH | V |  | Nullable[Int32] | GnomAD exome OTH allele number |
+| GNE_HET_OTH | V |  | Nullable[Int32] | GnomAD exome OTH heterozygous count |
+| GNE_HOM_OTH | V |  | Nullable[Int32] | GnomAD exome OTH homozygous count |
+| GNE_HEMI_OTH | V |  | Nullable[Int32] | GnomAD exome OTH hemizygous count |
+| GNE_AN_SAS | V |  | Nullable[Int32] | GnomAD exome SAS allele number |
+| GNE_HET_SAS | V |  | Nullable[Int32] | GnomAD exome SAS heterozygous count |
+| GNE_HOM_SAS | V |  | Nullable[Int32] | GnomAD exome SAS homozygous count |
+| GNE_HEMI_SAS | V |  | Nullable[Int32] | GnomAD exome SAS hemizygous count |
+| GNE_AN_CTRL | V |  | Nullable[Int32] | GnomAD exome control allele number |
+| GNE_HET_CTRL | V |  | Nullable[Int32] | GnomAD exome control heterozygous count |
+| GNE_HOM_CTRL | V |  | Nullable[Int32] | GnomAD exome control homozygous count |
+| GNE_HEMI_CTRL | V |  | Nullable[Int32] | GnomAD exome control hemizygous count |
+| GNG_FLT | V |  | String | GnomAD genome filter |
+| GNG_AN_ADJ | V |  | Nullable[Int32] | GnomAD genome adjusted allele number |
+| GNG_AC_HET | V |  | Nullable[Int32] | GnomAD genome heterozygous count |
+| GNG_AC_HOM | V |  | Nullable[Int32] | GnomAD genome homozygous count |
+| GNG_AF | V |  | Nullable[Double] | GnomAD genome allele frequency |
+| GNG_HEMI | V |  | Nullable[Int32] | GnomAD genome hemizygous count |
+| GNG_AF_AMR | V |  | Nullable[Int32] | GnomAD genome AMR allele frequency |
+| GNG_AN_AMR | V |  | Nullable[Int32] | GnomAD genome AMR allele number |
+| GNG_HET_AMR | V |  | Nullable[Int32] | GnomAD genome AMR heterozygous count |
+| GNG_HOM_AMR | V |  | Nullable[Int32] | GnomAD genome AMR homozygous count |
+| GNG_HEMI_AMR | V |  | Nullable[Int32] | GnomAD genome AMR hemizygous count |
+| GNG_AF_AFR | V |  | Nullable[Int32] | GnomAD genome AFR allele frequency |
+| GNG_AN_AFR | V |  | Nullable[Int32] | GnomAD genome AFR allele number |
+| GNG_HET_AFR | V |  | Nullable[Int32] | GnomAD genome AFR heterozygous count |
+| GNG_HOM_AFR | V |  | Nullable[Int32] | GnomAD genome AFR homozygous count |
+| GNG_HEMI_AFR | V |  | Nullable[Int32] | GnomAD genome AFR hemizygous count |
+| GNG_AF_ASJ | V |  | Nullable[Int32] | GnomAD genome ASJ allele frequency |
+| GNG_AN_ASJ | V |  | Nullable[Int32] | GnomAD genome ASJ allele number |
+| GNG_HET_ASJ | V |  | Nullable[Int32] | GnomAD genome ASJ heterozygous count |
+| GNG_HOM_ASJ | V |  | Nullable[Int32] | GnomAD genome ASJ homozygous count |
+| GNG_HEMI_ASJ | V |  | Nullable[Int32] | GnomAD genome ASJ hemizygous count |
+| GNG_AF_EAS | V |  | Nullable[Int32] | GnomAD genome EAS allele frequency |
+| GNG_AN_EAS | V |  | Nullable[Int32] | GnomAD genome EAS allele number |
+| GNG_HET_EAS | V |  | Nullable[Int32] | GnomAD genome EAS heterozygous count |
+| GNG_HOM_EAS | V |  | Nullable[Int32] | GnomAD genome EAS homozygous count |
+| GNG_HEMI_EAS | V |  | Nullable[Int32] | GnomAD genome EAS hemizygous count |
+| GNG_AF_FIN | V |  | Nullable[Int32] | GnomAD genome FIN allele frequency |
+| GNG_AN_FIN | V |  | Nullable[Int32] | GnomAD genome FIN allele number |
+| GNG_HET_FIN | V |  | Nullable[Int32] | GnomAD genome FIN heterozygous count |
+| GNG_HOM_FIN | V |  | Nullable[Int32] | GnomAD genome FIN homozygous count |
+| GNG_HEMI_FIN | V |  | Nullable[Int32] | GnomAD genome FIN hemizygous count |
+| GNG_AF_NFE | V |  | Nullable[Int32] | GnomAD genome NFE allele frequency |
+| GNG_AN_NFE | V |  | Nullable[Int32] | GnomAD genome NFE allele number |
+| GNG_HET_NFE | V |  | Nullable[Int32] | GnomAD genome NFE heterozygous count |
+| GNG_HOM_NFE | V |  | Nullable[Int32] | GnomAD genome NFE homozygous count |
+| GNG_HEMI_NFE | V |  | Nullable[Int32] | GnomAD genome NFE hemizygous count |
+| GNG_AF_OTH | V |  | Nullable[Int32] | GnomAD genome OTH allele frequency |
+| GNG_AN_OTH | V |  | Nullable[Int32] | GnomAD genome OTH allele number |
+| GNG_HET_OTH | V |  | Nullable[Int32] | GnomAD genome OTH heterozygous count |
+| GNG_HOM_OTH | V |  | Nullable[Int32] | GnomAD genome OTH homozygous count |
+| GNG_HEMI_OTH | V |  | Nullable[Int32] | GnomAD genome OTH hemizygous count |
+| GNG_AF_SAS | V |  | Nullable[Int32] | GnomAD genome SAS allele frequency |
+| GNG_AN_SAS | V |  | Nullable[Int32] | GnomAD genome SAS allele number |
+| GNG_HET_SAS | V |  | Nullable[Int32] | GnomAD genome SAS heterozygous count |
+| GNG_HOM_SAS | V |  | Nullable[Int32] | GnomAD genome SAS homozygous count |
+| GNG_HEMI_SAS | V |  | Nullable[Int32] | GnomAD genome SAS hemizygous count |
+| GNG_AF_CTRL | V |  | Nullable[Int32] | GnomAD genome control allele frequency |
+| GNG_AN_CTRL | V |  | Nullable[Int32] | GnomAD genome control allele number |
+| GNG_HET_CTRL | V |  | Nullable[Int32] | GnomAD genome control heterozygous count |
+| GNG_HOM_CTRL | V |  | Nullable[Int32] | GnomAD genome control homozygous count |
+| GNG_HEMI_CTRL | V |  | Nullable[Int32] | GnomAD genome control hemizygous count |
+| GN4E_FLT | V |  | String | GnomAD v4 exome filter |
+| GN4E_AN | V |  | Nullable[Int32] | GnomAD v4 exome allele number |
+| GN4E_AC | V |  | Nullable[Int32] | GnomAD v4 exome allele count |
+| GN4E_HET | V |  | Nullable[Int32] | GnomAD v4 exome heterozygous count |
+| GN4E_HOM | V |  | Nullable[Int32] | GnomAD v4 exome homozygous count |
+| GN4E_AF | V |  | Nullable[Double] | GnomAD v4 exome allele frequency |
+| GN4E_HEMI | V |  | Nullable[Int32] | GnomAD v4 exome hemizygous count |
+| GN4G_FLT | V |  | String | GnomAD v4 genome filter |
+| GN4G_AN | V |  | Nullable[Int32] | GnomAD v4 genome allele number |
+| GN4G_AC | V |  | Nullable[Int32] | GnomAD v4 genome allele count |
+| GN4G_HET | V |  | Nullable[Int32] | GnomAD v4 genome heterozygous count |
+| GN4G_HOM | V |  | Nullable[Int32] | GnomAD v4 genome homozygous count |
+| GN4G_AF | V |  | Nullable[Double] | GnomAD v4 genome allele frequency |
+| GN4G_HEMI | V |  | Nullable[Int32] | GnomAD v4 genome hemizygous count |
+| GN4_UNION_FLT | V |  | String[] | GnomAD v4 union filter |
+| GN4_HOM_TOTAL | V |  | Nullable[Int32] | GnomAD v4 total homozygotes |
+| GN4_HET_TOTAL | V |  | Nullable[Int32] | GnomAD v4 total heterozygotes |
+| GN4_HEMI_TOTAL | V |  | Nullable[Int32] | GnomAD v4 total hemizygotes |
+| MANE | V |  | String | MANE status |
+| COLOR_AF | V | V | Nullable[Double] | CoLoRS allele frequency |
+| COLOR_HET | V | V | Nullable[Int32] | CoLoRS heterozygous count |
+| COLOR_HOM | V | V | Nullable[Int32] | CoLoRS homozygous count |
+| COLOR_HEMI | V | V | Nullable[Int32] | CoLoRS hemizygous count |
+| PHENO | V |  | Nullable[Double] | Phenotype score |
+| PHENO_PVALUE | V |  | Nullable[Double] | Phenotype p-value |
+| MATCHED_PHENO | V |  | String[] | Matched phenotypes |
+| MATCHED_PHENO_CNT | V |  | Int32 | Matched phenotypes count |
+| PAF | V | V | Double | Population allele frequency |
+| MOTHER_AFF | V | V | String | Mother affected status |
+| FATHER_AFF | V | V | String | Father affected status |
+| IS_TRIO | V | V | Boolean | Trio status |
+| SV_CHR_END |  | V | String | SV End chromosome |
+| SV_SCORE |  | V | Nullable[Double] | Structural variant score |
+| SV_EXONS |  | V | Nullable[Int32] | Number of coding exons in SV |
+| SV_EFFECT |  | V | String | Structural variant effect |
+| SV_ENHANCERS |  | V | Int32 | Number of enhancers in SV |
+| SV_LEN |  | V | Nullable[Int32] | Structural variant length |
+| SV_GENES |  | V | Int32 | Number of genes in SV |
+| SV_GENE_MAP |  | V | Collections.Generic.HashSet`1[String] | Gene map for SV |
+| SV_RMSK_PERCENT |  | V | Nullable[Double] | RepeatMasker percent for SV |
+| SV_DGV_AF |  | V | Nullable[Double] | DGV allele frequency for SV |
+| SV_DGVG_AF |  | V | Nullable[Double] | DGVG allele frequency for SV |
+| SV_GD_AF |  | V | Nullable[Double] | GD allele frequency for SV |
+| SV_LV |  | V | Nullable[Int32] | Local LV for SV |
+| SV_MAX_PHENO_SCORE |  | V | Nullable[Double] | Maximum phenotype score for SV |
+| SV_CYTO_REGIONS |  | V | String[] | Cytogenetic regions for SV |
+| SV_COPY_NUMBER |  | V | Nullable[Int32] | Copy number for SV |
+| SV_REPEAT_CAT |  | V | String | Repeat category for SV |
+| SV_REPEAT_VAL |  | V | String | Repeat value for SV |
+| SV_REPEAT_UNIT |  | V | String | Repeat unit for SV |
+| CLIN_GEN_HAPLO |  | V | Nullable[Int32] | ClinGen haploinsufficiency score |
+| CLIN_GEN_TRIPLO |  | V | Nullable[Int32] | ClinGen triplosensitivity score |
+| ACMG | V | V | String | ACMG clinical significance |
+| ACMGLEVEL | V | V | Int32 | ACMG clinical significance level |
