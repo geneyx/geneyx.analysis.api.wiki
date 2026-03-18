@@ -21,6 +21,7 @@ This document defines the fields available for **SNV/INDEL** and **Structural Va
 | ALT | string |  | Alternate allele sequence. |
 | Depth | int? |  | Total read depth at the locus. |
 | FILTER | string | PASS | Variant-level filter status. |
+| PHENO| string |  | Phenotype value score |
 | DP4_REF_P | int? |  | Ref-supporting reads on forward strand. |
 | DP4_REF_M | int? |  | Ref-supporting reads on reverse strand. |
 | DP4_ALT_P | int? |  | Alt-supporting reads on forward strand. |
