@@ -5,6 +5,7 @@
 |  | POS | #POS | Position | Interger | 69063 | #POS==69063 |  |
 |  |  | #CHRPOS | Chromosome:Position | String | '1:69063' | #CHRPOS== '1:69063' |  |
 | GENE | GENE | #GENE | Gene Name | String |  | data[#Gene]=== true | {"BRCA1":true,"BRCA2":true,"TNNC1":true} |
+|  | GENE | #IS_PAR_GENE | This filter indicates whether the gene is a psuedoautosomal region. | Boolean |  | #IS_PAR_GENE, !#IS_PAR_GENE |  |
 |  | GENE | #IS_IMPRINT_GENE | This filter indicates whether the gene is imprinted, meaning it exhibits parent-of-origin specific expression. | Boolean |  | #IS_IMPRINT_GENE, !#IS_IMPRINT_GENE |  |
 |  | GENE | #IMPRINT_GENE_STATUS | This filter represents the status of the imprinting for a specific gene, describing whether the gene is actively imprinted or not. | String |  | #IMPRINT_GENE_STATUS && #IMPRINT_GENE_STATUS != 'Predicted' && #IMPRINT_GENE_STATUS != 'Imprinted' |  |
 |  | GENE | #IMPRINT_GENE_EXPRESSED_ALLELE | This filter specifies which allele (either maternal or paternal) is expressed in the imprinted gene, highlighting the parent-of-origin effect. | String |  | #IMPRINT_GENE_EXPRESSED_ALLELE && #IMPRINT_GENE_EXPRESSED_ALLELE != 'Paternal' && #IMPRINT_GENE_EXPRESSED_ALLELE != 'Maternal' |  |
