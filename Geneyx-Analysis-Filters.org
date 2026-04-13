@@ -265,5 +265,22 @@
 | CNV/SV | SV_POS_END | #SV_POS_END | CNV/SV Chromosome Position End | Float | 1535818 | #SV_POS_END==1535818 |  |
 | CNV/SV |  | #ACMG.includes | ACMG includes will capture all values that are associated with the value. *DOES NOT WORK ON FAST TRACK | String | 'Pathogenic', 'Likely Pathogenic', 'Variant of Unknown Significance', 'Likely Benign', 'Benign' | #ACMG.includes('Pathogenic') | *Will capture Likely Pathogenic as well |
 | CNV/SV |  | #ACMGLEVEL | The ACMG class level in number, *SHOULD NOT BE USED ON FASTTRACK | integer | "Benign': 1,'Likely benign': 2,'Uncertain significance': 3,'Likely pathogenic': 4,'Pathogenic': 5" | #ACMGLEVEL==1 |  |
+| CNV/SV Evidence | PR | #PR | Total paired-end read support (PR_REF + PR_ALT) | Integer | 19 | #PR > 10 |  |
+| CNV/SV Evidence | PR_REF | #PR_REF | Paired-end reads supporting the reference allele | Integer | 16 | #PR_REF > 10 |  |
+| CNV/SV Evidence | PR_ALT | #PR_ALT | Paired-end reads supporting the variant (alternate allele) | Integer | 3 | #PR_ALT > 2 |  |
+| CNV/SV Evidence | SR | #SR | Total split-read support (SR_REF + SR_ALT) | Integer | 12 | #SR > 5 |  |
+| CNV/SV Evidence | SR_REF | #SR_REF | Split reads supporting the reference allele | Integer | 10 | #SR_REF > 5 |  |
+| CNV/SV Evidence | SR_ALT | #SR_ALT | Split reads supporting the variant breakpoint | Integer | 2 | #SR_ALT > 1 |  |
+| CNV/SV Evidence | DR | #DR | Read depth supporting the reference allele | Integer | 25 | #DR > 20 |  |
+| CNV/SV Evidence | DV | #DV | Read depth supporting the variant allele | Integer | 8 | #DV > 5 |  |
+| CNV/SV Evidence | COVERAGE | #COVERAGE | Total read depth at the locus | Integer | 33 | #COVERAGE > 30 |  |
+| CNV/SV Evidence | AD | #AD | Total allelic depth (AD_REF + AD_ALT) | Integer | 33 | #AD > 30 |  |
+| CNV/SV Evidence | AD_REF | #AD_REF | Allelic depth supporting the reference allele | Integer | 25 | #AD_REF > 20 |  |
+| CNV/SV Evidence | AD_ALT | #AD_ALT | Allelic depth supporting the alternate allele | Integer | 8 | #AD_ALT > 5 |  |
+| CNV/SV Evidence | REFPAIR | #REFPAIR | Read pairs supporting the reference allele (often equivalent to PR_REF depending on caller) | Integer | 16 | #REFPAIR > 10 |  |
+| CNV/SV Evidence | RP | #RP | Total read pair support at the locus (may overlap with PR depending on caller) | Integer | 19 | #RP > 10 |  |
+| CNV/SV Evidence | PR_ALTPCT | #PR_ALTPCT | Percentage of paired reads supporting the variant: (PR_ALT / (PR_REF + PR_ALT)) * 100 | Float | 15.8 | #PR_ALTPCT > 10 |  |
+| CNV/SV Evidence | SR_ALTPCT | #SR_ALTPCT | Percentage of split reads supporting the variant: (SR_ALT / (SR_REF + SR_ALT)) * 100 | Float | 16.7 | #SR_ALTPCT > 10 |  |
+| CNV/SV Evidence | PR_SR_ALTPCT | #PR_SR_ALTPCT | Combined variant support percentage: (PR_ALT + SR_ALT) / (PR_REF + PR_ALT + SR_REF + SR_ALT) * 100 | Float | 15.5 | #PR_SR_ALTPCT > 10 |  |
 
 
