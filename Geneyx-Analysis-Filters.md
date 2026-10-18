@@ -1,4 +1,4 @@
-* AllFilters
+# AllFilters
 | Category | FIELD | KEYWORD | DESCRIPTION | TYPE | Example | QUERY | Query DATA |
 |----------+-------+---------+-------------+------+---------+-------+------------|
 | TAGS | TAGS | #LOCAL_TAGS | Local tags are annotations made on the variant level by the user. https: | String | MyTag | #LOCAL_TAGS && #LOCAL_TAGS.includes('MyTag') |  |
