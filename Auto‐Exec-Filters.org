@@ -18,9 +18,12 @@
 | PR |  | V | Nullable[Int32] | Paired reads (PR) |
 | PR_REF |  | V | Nullable[Int32] | Paired reads supporting reference |
 | PR_ALT |  | V | Nullable[Int32] | Paired reads supporting alternate |
+| PR_ALTPCT |  | V | Nullable[Double] | Percent of paired reads supporting alternate |
 | SR |  | V | Nullable[Int32] | Split reads (SR) |
 | SR_REF |  | V | Nullable[Int32] | Split reads supporting reference |
 | SR_ALT |  | V | Nullable[Int32] | Split reads supporting alternate |
+| SR_ALTPCT |  | V | Nullable[Double] | Percent of split reads supporting alternate |
+| PR_SR_ALTPCT |  | V | Nullable[Double] | Percent of split reads and paired reads supporting alternate |
 | DR |  | V | Nullable[Int32] | Reference read depth |
 | DV |  | V | Nullable[Int32] | Variant read depth |
 | COVERAGE |  | V | Nullable[Int32] | Total coverage |
@@ -97,6 +100,7 @@
 | LV2_CNT | V |  | Nullable[Int32] | LV2 count |
 | LV2_SCORE | V |  | Nullable[Double] | LV2 score |
 | REVEL_SCORE | V |  | Nullable[Double] | REVEL score |
+| BAYESDEL | V |  | Nullable[Double] | BayesDel score. Variants with a higher score are more likely to be pathogenic. New in 6.4 (GAN-7227). SNVs only - the source provides no indel scores; variants without a score do not match a threshold rule. |
 | SAIS | V |  | Nullable[Double] | SAIS score |
 | PHYLOP | V |  | Nullable[Double] | PhyloP score |
 | CADD_PHRED | V |  | Nullable[Double] | CADD phred score |
@@ -212,6 +216,12 @@
 | GN4E_HOM | V |  | Nullable[Int32] | GnomAD v4 exome homozygous count |
 | GN4E_AF | V |  | Nullable[Double] | GnomAD v4 exome allele frequency |
 | GN4E_HEMI | V |  | Nullable[Int32] | GnomAD v4 exome hemizygous count |
+| GN4E_NUK_AN | V |  | Nullable[Int32] | GnomAD v4 exome non-UKB allele number. New in 6.4 (GAN-6005). Exomes only - the v4 genomes callset contains no UK Biobank samples to exclude, so there is no GN4G_NUK_ equivalent. |
+| GN4E_NUK_AC | V |  | Nullable[Int32] | GnomAD v4 exome non-UKB allele count |
+| GN4E_NUK_HET | V |  | Nullable[Int32] | GnomAD v4 exome non-UKB heterozygous count |
+| GN4E_NUK_HOM | V |  | Nullable[Int32] | GnomAD v4 exome non-UKB homozygous count |
+| GN4E_NUK_AF | V |  | Nullable[Double] | GnomAD v4 exome non-UKB allele frequency. Derived as AC/AN, like GN4E_AF. |
+| GN4E_NUK_HEMI | V |  | Nullable[Int32] | GnomAD v4 exome non-UKB hemizygous count. There is no GN4E_NUK_FLT token: the site-level filter is a property of the exomes callset rather than the sub-cohort, so GN4E_FLT covers it. |
 | GN4G_FLT | V |  | String | GnomAD v4 genome filter |
 | GN4G_AN | V |  | Nullable[Int32] | GnomAD v4 genome allele number |
 | GN4G_AC | V |  | Nullable[Int32] | GnomAD v4 genome allele count |
@@ -248,6 +258,14 @@
 | SV_DGV_AF |  | V | Nullable[Double] | DGV allele frequency for SV |
 | SV_DGVG_AF |  | V | Nullable[Double] | DGVG allele frequency for SV |
 | SV_GD_AF |  | V | Nullable[Double] | GD allele frequency for SV |
+| SV_GNE_AF |  | V | Nullable[Double] | gnomAD exomes allele frequency for SV. New in 6.4 (GAN-7497 / GAN-9029). Derived from SV-sized indels in the exomes short-variant callset, not gnomAD's own SV release. |
+| SV_GNG_AF |  | V | Nullable[Double] | gnomAD genomes allele frequency for SV. The data predates 6.4; only the Auto Exec token is new, added alongside SV_GNE_AF so both remaining Max_AF contributors are filterable. |
+| SV_GD4_AF |  | V | Nullable[Double] | GnomAD v4.1 SV allele frequency, full callset. New in 6.4 (GAN-8156). hg38 only. |
+| SV_GD4_AF_NN |  | V | Nullable[Double] | GnomAD v4.1 SV allele frequency, non_neuro subset |
+| SV_GD4_AF_CB |  | V | Nullable[Double] | GnomAD v4.1 SV allele frequency, controls_and_biobanks subset |
+| SV_GD4_ECNV_SF |  | V | Nullable[Double] | GnomAD v4.1 exome CNV sample frequency, full callset. A separate callset from the SV rows above, pre-filtered to site frequency < 1%, so a low value is not evidence of rarity. |
+| SV_GD4_ECNV_SF_NN |  | V | Nullable[Double] | GnomAD v4.1 exome CNV sample frequency, non_neuro subset |
+| SV_GD4_ECNV_SF_NNC |  | V | Nullable[Double] | GnomAD v4.1 exome CNV sample frequency, non_neuro_controls subset. NOT the SV controls_and_biobanks cohort. |
 | SV_LV |  | V | Nullable[Int32] | Local LV for SV |
 | SV_MAX_PHENO_SCORE |  | V | Nullable[Double] | Maximum phenotype score for SV |
 | SV_CYTO_REGIONS |  | V | String[] | Cytogenetic regions for SV |
