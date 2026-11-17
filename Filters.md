@@ -89,6 +89,7 @@
 | FREQUENCY | GN4E HET | #GN4E_HET | The gnomAD v4 Exomes Heterozygous Allele Count - Global Adjusted | Integer | 1.0 | `#GN4E_HET >1` |  |
 | FREQUENCY | GN4E HOM | #GN4E_HOM | The gnomAD v4 Exomes Homozygous Allele Count - Global Adjusted | Integer | 1.0 | `#GN4E_HOM > 1` |  |
 | FREQUENCY | GN4E HEMI | #GN4E_HEMI | The gnomAD v4 Exomes Hemizygous Allele Count - Global Adjusted | Integer | 1.0 | `#GN4E_HEMI >1` |  |
+| FREQUENCY | GN4E NUK AF | #GN4E_NUK_AF | The gnomAD v4 Exomes Allele Frequency - non-UK Biobank subset | float | .9 | `#GN4E_NUK_AF>.9` |  |
 | FREQUENCY | GN4E NUK AC | #GN4E_NUK_AC | The gnomAD v4 Exomes Allele Count - non-UK Biobank subset | Integer | 5 | `#GN4E_NUK_AC<5` |  |
 | FREQUENCY | GN4E NUK AN | #GN4E_NUK_AN | The gnomAD v4 Exomes Allele Number - non-UK Biobank subset | Integer | 1000 | `#GN4E_NUK_AN>1000` |  |
 | FREQUENCY | GN4E NUK HET | #GN4E_NUK_HET | The gnomAD v4 Exomes Heterozygous Allele Count - non-UK Biobank subset | Integer | 1 | `#GN4E_NUK_HET>1` |  |
