@@ -1,6 +1,6 @@
 This page lists every filter variable in Geneyx Analysis and where it is defined.
 
-**Legend:** SNV / SV = applies to that variant type (SnvMap / SvMap not null). Automation = defined in AutoAnalysisFieldMap.cs. UI = defined in filterQueryFields. Type and Description come from AutoAnalysisFieldMap.cs.
+**Legend:** SNV / SV = applies to that variant type (SnvMap / SvMap not null). 
 
 | Field | SNV | SV | Automation | UI | Type | Description |
 | #1000GP1_AF| V |  | V | V | double? | 1000 Genomes Project allele frequency |
@@ -353,8 +353,8 @@ This page lists every filter variable in Geneyx Analysis and where it is defined
 
 ## Counts
 
-- automation entries (AutoAnalysisFieldMap.cs): 301
-- UI keys (consts.js filterQueryFields, active only): 344
+- automation entries: 301
+- UI keys: 344
 - total unique fields: 347
 - in both automation and UI: 298
 - automation only: 3
