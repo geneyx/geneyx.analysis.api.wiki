@@ -7,7 +7,6 @@ This page lists every filter variable in Geneyx Analysis and where it is defined
 **Legend:** SNV / SV = applies to that variant type (SnvMap / SvMap not null). Automation = defined in AutoAnalysisFieldMap.cs. UI = defined in filterQueryFields. Type and Description come from AutoAnalysisFieldMap.cs.
 
 | Field | SNV | SV | Automation | UI | Type | Description |
-| --- | --- | --- | --- | --- | --- | --- |
 | `1000GP1_AF` | V |  | V | V | double? | 1000 Genomes Project allele frequency |
 | `AA` | V |  | V | V | string | Amino acid change |
 | `ACMG` | V | V | V | V | string | ACMG clinical significance |
