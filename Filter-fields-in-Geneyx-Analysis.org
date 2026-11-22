@@ -2,7 +2,7 @@
 
 # Filters Map
 
-This page lists every filter variable in Geneyx Analysis and where it is defined. It is generated from `AutoAnalysisFieldMap.cs` (automation filters) and the `filterQueryFields` constant in `consts.js` (UI filters).
+This page lists every filter variable in Geneyx Analysis and where it is defined.
 
 **Legend:** SNV / SV = applies to that variant type (SnvMap / SvMap not null). Automation = defined in AutoAnalysisFieldMap.cs. UI = defined in filterQueryFields. Type and Description come from AutoAnalysisFieldMap.cs.
 
