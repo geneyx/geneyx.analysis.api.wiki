@@ -3,353 +3,353 @@ This page lists every filter variable in Geneyx Analysis and where it is defined
 **Legend:** SNV / SV = applies to that variant type (SnvMap / SvMap not null). Automation = defined in AutoAnalysisFieldMap.cs. UI = defined in filterQueryFields. Type and Description come from AutoAnalysisFieldMap.cs.
 
 | Field | SNV | SV | Automation | UI | Type | Description |
-| \#1000GP1_AF| V |  | V | V | double? | 1000 Genomes Project allele frequency |
-| \#AA| V |  | V | V | string | Amino acid change |
-| \#ACMG| V | V | V | V | string | ACMG clinical significance |
-| \#ACMG_DOM_LEVEL|  |  |  | V |  |  |
-| \#ACMG_REC_DOM_LEVEL|  |  |  | V |  |  |
-| \#ACMG_REC_LEVEL|  |  |  | V |  |  |
-| \#ACMGLEVEL| V | V | V | V | int | ACMG clinical significance level |
-| \#AD|  | V | V | V | int? | Allelic depth |
-| \#AD_1|  | V | V | V | int? | Allelic depth for allele 1 |
-| \#AD_2|  | V | V | V | int? | Allelic depth for allele 2 |
-| \#ADA_SCORE| V |  | V | V | double? | ADA score |
-| \#ALT| V | V | V | V | string | Alternate allele |
-| \#ALT_PERCENT| V | V | V | V | double? | Alternate allele percentage |
-| \#AM_CLASS| V |  | V | V | string | AM class |
-| \#AM_SCORE| V |  | V | V | double? | AM score |
-| \#AMP_SCORE|  |  |  | V |  |  |
-| \#BAYESDEL| V |  | V | V | double? | BayesDel score |
-| \#BVF|  | V | V | V | int? | Breakend-supporting fragments |
-| \#CADD_PHRED| V |  | V | V | double? | CADD phred score |
-| \#CADD_RAW| V |  | V | V | double? | CADD raw score |
-| \#CAMO|  | V | V | V | double? | CAMO score |
-| \#CHR| V | V | V | V | string | Chromosome |
-| \#CHRPOS| V | V | V | V | string | Chromosome and position as string |
-| \#CIVIC| V |  | V | V | string | CIVIC ID |
-| \#CLIN_GEN_HAPLO|  | V | V | V | int? | ClinGen haploinsufficiency score |
-| \#CLIN_GEN_TRIPLO|  | V | V | V | int? | ClinGen triplosensitivity score |
-| \#CODON| V |  | V | V | string | Codon change |
-| \#COLOR_AF| V | V | V | V | double? | CoLoRS allele frequency |
-| \#COLOR_HEMI| V | V | V | V | int? | CoLoRS hemizygous count |
-| \#COLOR_HET| V | V | V | V | int? | CoLoRS heterozygous count |
-| \#COLOR_HOM| V | V | V | V | int? | CoLoRS homozygous count |
-| \#COSM| V |  | V | V | string | COSMIC ID |
-| \#COVERAGE|  | V | V | V | int? | Total coverage |
-| \#CV_CLINSIG| V | V | V | V | string | ClinVar clinical significance |
-| \#CV_CLINSIG_VALS| V | V | V | V | string\[\] | ClinVar clinical significance values (lowecase) |
-| \#CV_INDIRECT_VALS| V |  | V | V | string\[\] | ClinVar indirect values |
-| \#CV_MAX_VAL| V | V | V | V | int | ClinVar max value |
-| \#CV_RS| V |  | V | V | string | ClinVar rs number |
-| \#CVR_AF| V |  | V | V | double? | CVR allele frequency |
-| \#DARK|  | V | V | V | double? | DARK score |
-| \#DBGMAF| V |  | V | V | double? | dbGMAF allele frequency |
-| \#DBVER| V |  | V | V | string | Database version |
-| \#DEPTH| V | V | V | V | int? | Read depth |
-| \#DP2_ALT| V | V | V | V | int? | Alternate reads (DP2) |
-| \#DP2_REF| V | V | V | V | int? | Reference reads (DP2) |
-| \#DP4_ALT_M| V |  | V | V | int? | Reverse alternate reads |
-| \#DP4_ALT_P| V |  | V | V | int? | Forward alternate reads |
-| \#DP4_REF_M| V |  | V | V | int? | Reverse reference reads |
-| \#DP4_REF_P| V |  | V | V | int? | Forward reference reads |
-| \#DR|  | V | V | V | int? | Reference read depth |
-| \#DV|  | V | V | V | int? | Variant read depth |
-| \#EFFECT| V |  | V | V | string | Variant effect |
-| \#ESP6500_AA_AF| V |  | V | V | double? | ESP6500 African American allele frequency |
-| \#ESP6500_EA_AF| V |  | V | V | double? | ESP6500 European American allele frequency |
-| \#EXON| V |  | V | V | int? | Exon number |
-| \#FAST_TRACK_CLASSIFICATION|  |  |  | V |  |  |
-| \#FAST_TRACK_CLINICAL|  |  |  | V |  |  |
-| \#FAST_TRACK_IMPACT|  |  |  | V |  |  |
-| \#FAST_TRACK_POPULATION|  |  |  | V |  |  |
-| \#FAST_TRACK_QUALITY|  |  |  | V |  |  |
-| \#FATHER_AFF| V | V | V | V | string | Father affected status |
-| \#FATHER_GT| V | V | V | V | string | Father genotype |
-| \#FFPM|  | V | V | V | double? | FFPM score |
-| \#FILTER| V | V | V | V | string | VCF filter status |
-| \#GENE| V |  | V | V | bool | Gene presence |
-| \#GENE_RECORDS_COUNT| V |  | V | V | int | Gene records count |
-| \#GENES_RECORDS_COUNT|  |  |  | V |  |  |
-| \#GERP_NR| V |  | V | V | double? | GERP neutral rate |
-| \#GERP_RS| V |  | V | V | double? | GERP rejected substitutions |
-| \#GN4_HEMI_TOTAL| V |  | V | V | int? | GnomAD v4 total hemizygotes |
-| \#GN4_HET_TOTAL| V |  | V | V | int? | GnomAD v4 total heterozygotes |
-| \#GN4_HOM_TOTAL| V |  | V | V | int? | GnomAD v4 total homozygotes |
-| \#GN4_UNION_FLT| V |  | V | V | string\[\] | GnomAD v4 union filter |
-| \#GN4E_AC| V |  | V | V | int? | GnomAD v4 exome allele count |
-| \#GN4E_AF| V |  | V | V | double? | GnomAD v4 exome allele frequency |
-| \#GN4E_AN| V |  | V | V | int? | GnomAD v4 exome allele number |
-| \#GN4E_FLT| V |  | V | V | string | GnomAD v4 exome filter |
-| \#GN4E_HEMI| V |  | V | V | int? | GnomAD v4 exome hemizygous count |
-| \#GN4E_HET| V |  | V | V | int? | GnomAD v4 exome heterozygous count |
-| \#GN4E_HOM| V |  | V | V | int? | GnomAD v4 exome homozygous count |
-| \#GN4E_NUK_AC| V |  | V | V | int? | GnomAD v4 exome non-UKB allele count |
-| \#GN4E_NUK_AF| V |  | V | V | double? | GnomAD v4 exome non-UKB allele frequency |
-| \#GN4E_NUK_AN| V |  | V | V | int? | GnomAD v4 exome non-UKB allele number |
-| \#GN4E_NUK_HEMI| V |  | V | V | int? | GnomAD v4 exome non-UKB hemizygous count |
-| \#GN4E_NUK_HET| V |  | V | V | int? | GnomAD v4 exome non-UKB heterozygous count |
-| \#GN4E_NUK_HOM| V |  | V | V | int? | GnomAD v4 exome non-UKB homozygous count |
-| \#GN4G_AC| V |  | V | V | int? | GnomAD v4 genome allele count |
-| \#GN4G_AF| V |  | V | V | double? | GnomAD v4 genome allele frequency |
-| \#GN4G_AN| V |  | V | V | int? | GnomAD v4 genome allele number |
-| \#GN4G_FLT| V |  | V | V | string | GnomAD v4 genome filter |
-| \#GN4G_HEMI| V |  | V | V | int? | GnomAD v4 genome hemizygous count |
-| \#GN4G_HET| V |  | V | V | int? | GnomAD v4 genome heterozygous count |
-| \#GN4G_HOM| V |  | V | V | int? | GnomAD v4 genome homozygous count |
-| \#GN4T_PLI| V |  | V | V | double? | GnomAD v4 transcript PLI |
-| \#GNE_AC_HET| V |  | V | V | int? | GnomAD exome heterozygous count |
-| \#GNE_AC_HOM| V |  | V | V | int? | GnomAD exome homozygous count |
-| \#GNE_AF| V |  | V | V | double? | GnomAD exome allele frequency |
-| \#GNE_AF_AFR|  |  |  | V |  |  |
-| \#GNE_AF_AMR|  |  |  | V |  |  |
-| \#GNE_AF_ASJ|  |  |  | V |  |  |
-| \#GNE_AF_CTRL|  |  |  | V |  |  |
-| \#GNE_AF_EAS|  |  |  | V |  |  |
-| \#GNE_AF_FIN|  |  |  | V |  |  |
-| \#GNE_AF_NFE|  |  |  | V |  |  |
-| \#GNE_AF_OTH|  |  |  | V |  |  |
-| \#GNE_AF_SAS|  |  |  | V |  |  |
-| \#GNE_AN_ADJ| V |  | V | V | int? | GnomAD exome adjusted allele number |
-| \#GNE_AN_AFR| V |  | V | V | int? | GnomAD exome AFR allele number |
-| \#GNE_AN_AMR| V |  | V | V | int? | GnomAD exome AMR allele number |
-| \#GNE_AN_ASJ| V |  | V | V | int? | GnomAD exome ASJ allele number |
-| \#GNE_AN_CTRL| V |  | V | V | int? | GnomAD exome control allele number |
-| \#GNE_AN_EAS| V |  | V | V | int? | GnomAD exome EAS allele number |
-| \#GNE_AN_FIN| V |  | V | V | int? | GnomAD exome FIN allele number |
-| \#GNE_AN_NFE| V |  | V | V | int? | GnomAD exome NFE allele number |
-| \#GNE_AN_OTH| V |  | V | V | int? | GnomAD exome OTH allele number |
-| \#GNE_AN_SAS| V |  | V | V | int? | GnomAD exome SAS allele number |
-| \#GNE_FLT| V |  | V | V | string | GnomAD exome filter |
-| \#GNE_HEMI| V |  | V | V | int? | GnomAD exome hemizygous count |
-| \#GNE_HEMI_AFR| V |  | V | V | int? | GnomAD exome AFR hemizygous count |
-| \#GNE_HEMI_AMR| V |  | V | V | int? | GnomAD exome AMR hemizygous count |
-| \#GNE_HEMI_ASJ| V |  | V | V | int? | GnomAD exome ASJ hemizygous count |
-| \#GNE_HEMI_CTRL| V |  | V | V | int? | GnomAD exome control hemizygous count |
-| \#GNE_HEMI_EAS| V |  | V | V | int? | GnomAD exome EAS hemizygous count |
-| \#GNE_HEMI_FIN| V |  | V | V | int? | GnomAD exome FIN hemizygous count |
-| \#GNE_HEMI_NFE| V |  | V | V | int? | GnomAD exome NFE hemizygous count |
-| \#GNE_HEMI_OTH| V |  | V | V | int? | GnomAD exome OTH hemizygous count |
-| \#GNE_HEMI_SAS| V |  | V | V | int? | GnomAD exome SAS hemizygous count |
-| \#GNE_HET_AFR| V |  | V | V | int? | GnomAD exome AFR heterozygous count |
-| \#GNE_HET_AMR| V |  | V | V | int? | GnomAD exome AMR heterozygous count |
-| \#GNE_HET_ASJ| V |  | V | V | int? | GnomAD exome ASJ heterozygous count |
-| \#GNE_HET_CTRL| V |  | V | V | int? | GnomAD exome control heterozygous count |
-| \#GNE_HET_EAS| V |  | V | V | int? | GnomAD exome EAS heterozygous count |
-| \#GNE_HET_FIN| V |  | V | V | int? | GnomAD exome FIN heterozygous count |
-| \#GNE_HET_NFE| V |  | V | V | int? | GnomAD exome NFE heterozygous count |
-| \#GNE_HET_OTH| V |  | V | V | int? | GnomAD exome OTH heterozygous count |
-| \#GNE_HET_SAS| V |  | V | V | int? | GnomAD exome SAS heterozygous count |
-| \#GNE_HOM_AFR| V |  | V | V | int? | GnomAD exome AFR homozygous count |
-| \#GNE_HOM_AMR| V |  | V | V | int? | GnomAD exome AMR homozygous count |
-| \#GNE_HOM_ASJ| V |  | V | V | int? | GnomAD exome ASJ homozygous count |
-| \#GNE_HOM_CTRL| V |  | V | V | int? | GnomAD exome control homozygous count |
-| \#GNE_HOM_EAS| V |  | V | V | int? | GnomAD exome EAS homozygous count |
-| \#GNE_HOM_FIN| V |  | V | V | int? | GnomAD exome FIN homozygous count |
-| \#GNE_HOM_NFE| V |  | V | V | int? | GnomAD exome NFE homozygous count |
-| \#GNE_HOM_OTH| V |  | V | V | int? | GnomAD exome OTH homozygous count |
-| \#GNE_HOM_SAS| V |  | V | V | int? | GnomAD exome SAS homozygous count |
-| \#GNG_AC_HET| V |  | V | V | int? | GnomAD genome heterozygous count |
-| \#GNG_AC_HOM| V |  | V | V | int? | GnomAD genome homozygous count |
-| \#GNG_AF| V |  | V | V | double? | GnomAD genome allele frequency |
-| \#GNG_AF_AFR| V |  | V | V | int? | GnomAD genome AFR allele frequency |
-| \#GNG_AF_AMR| V |  | V | V | int? | GnomAD genome AMR allele frequency |
-| \#GNG_AF_ASJ| V |  | V | V | int? | GnomAD genome ASJ allele frequency |
-| \#GNG_AF_CTRL| V |  | V | V | int? | GnomAD genome control allele frequency |
-| \#GNG_AF_EAS| V |  | V | V | int? | GnomAD genome EAS allele frequency |
-| \#GNG_AF_FIN| V |  | V | V | int? | GnomAD genome FIN allele frequency |
-| \#GNG_AF_NFE| V |  | V | V | int? | GnomAD genome NFE allele frequency |
-| \#GNG_AF_OTH| V |  | V | V | int? | GnomAD genome OTH allele frequency |
-| \#GNG_AF_SAS| V |  | V | V | int? | GnomAD genome SAS allele frequency |
-| \#GNG_AN_ADJ| V |  | V | V | int? | GnomAD genome adjusted allele number |
-| \#GNG_AN_AFR| V |  | V | V | int? | GnomAD genome AFR allele number |
-| \#GNG_AN_AMR| V |  | V | V | int? | GnomAD genome AMR allele number |
-| \#GNG_AN_ASJ| V |  | V | V | int? | GnomAD genome ASJ allele number |
-| \#GNG_AN_CTRL| V |  | V | V | int? | GnomAD genome control allele number |
-| \#GNG_AN_EAS| V |  | V | V | int? | GnomAD genome EAS allele number |
-| \#GNG_AN_FIN| V |  | V | V | int? | GnomAD genome FIN allele number |
-| \#GNG_AN_NFE| V |  | V | V | int? | GnomAD genome NFE allele number |
-| \#GNG_AN_OTH| V |  | V | V | int? | GnomAD genome OTH allele number |
-| \#GNG_AN_SAS| V |  | V | V | int? | GnomAD genome SAS allele number |
-| \#GNG_FLT| V |  | V | V | string | GnomAD genome filter |
-| \#GNG_HEMI| V |  | V | V | int? | GnomAD genome hemizygous count |
-| \#GNG_HEMI_AFR| V |  | V | V | int? | GnomAD genome AFR hemizygous count |
-| \#GNG_HEMI_AMR| V |  | V | V | int? | GnomAD genome AMR hemizygous count |
-| \#GNG_HEMI_ASJ| V |  | V | V | int? | GnomAD genome ASJ hemizygous count |
-| \#GNG_HEMI_CTRL| V |  | V | V | int? | GnomAD genome control hemizygous count |
-| \#GNG_HEMI_EAS| V |  | V | V | int? | GnomAD genome EAS hemizygous count |
-| \#GNG_HEMI_FIN| V |  | V | V | int? | GnomAD genome FIN hemizygous count |
-| \#GNG_HEMI_NFE| V |  | V | V | int? | GnomAD genome NFE hemizygous count |
-| \#GNG_HEMI_OTH| V |  | V | V | int? | GnomAD genome OTH hemizygous count |
-| \#GNG_HEMI_SAS| V |  | V | V | int? | GnomAD genome SAS hemizygous count |
-| \#GNG_HET_AFR| V |  | V | V | int? | GnomAD genome AFR heterozygous count |
-| \#GNG_HET_AMR| V |  | V | V | int? | GnomAD genome AMR heterozygous count |
-| \#GNG_HET_ASJ| V |  | V | V | int? | GnomAD genome ASJ heterozygous count |
-| \#GNG_HET_CTRL| V |  | V | V | int? | GnomAD genome control heterozygous count |
-| \#GNG_HET_EAS| V |  | V | V | int? | GnomAD genome EAS heterozygous count |
-| \#GNG_HET_FIN| V |  | V | V | int? | GnomAD genome FIN heterozygous count |
-| \#GNG_HET_NFE| V |  | V | V | int? | GnomAD genome NFE heterozygous count |
-| \#GNG_HET_OTH| V |  | V | V | int? | GnomAD genome OTH heterozygous count |
-| \#GNG_HET_SAS| V |  | V | V | int? | GnomAD genome SAS heterozygous count |
-| \#GNG_HOM_AFR| V |  | V | V | int? | GnomAD genome AFR homozygous count |
-| \#GNG_HOM_AMR| V |  | V | V | int? | GnomAD genome AMR homozygous count |
-| \#GNG_HOM_ASJ| V |  | V | V | int? | GnomAD genome ASJ homozygous count |
-| \#GNG_HOM_CTRL| V |  | V | V | int? | GnomAD genome control homozygous count |
-| \#GNG_HOM_EAS| V |  | V | V | int? | GnomAD genome EAS homozygous count |
-| \#GNG_HOM_FIN| V |  | V | V | int? | GnomAD genome FIN homozygous count |
-| \#GNG_HOM_NFE| V |  | V | V | int? | GnomAD genome NFE homozygous count |
-| \#GNG_HOM_OTH| V |  | V | V | int? | GnomAD genome OTH homozygous count |
-| \#GNG_HOM_SAS| V |  | V | V | int? | GnomAD genome SAS homozygous count |
-| \#GQ| V |  | V | V | int? | Genotype quality |
-| \#GT| V | V | V | V | string | Genotype |
-| \#GXAI_SCORE|  |  |  | V |  |  |
-| \#HAS_CLINGEN_CRITERIA| V |  | V | V | bool | Indicates that this gene has ClinGen Expert Panel specifications for the ACMG/AMP variant interpretation guidelines. |
-| \#HEMI_TOTAL| V |  | V | V | int? | Total hemizygotes |
-| \#HET_TOTAL| V |  | V | V | int? | Total heterozygotes |
-| \#HGVSC| V |  | V | V | string | HGVS coding |
-| \#HGVSP| V |  | V | V | string | HGVS protein |
-| \#HOM_TOTAL| V |  | V | V | int? | Total homozygotes |
-| \#IMPACT| V |  | V | V | string | Variant effect impact |
-| \#IMPRINT_GENE_EXPRESSED_ALLELE| V |  | V | V | string | Imprinted gene expressed allele |
-| \#IMPRINT_GENE_STATUS| V |  | V | V | string | Imprinted gene status detail |
-| \#INT_DOMAIN| V |  | V | V | string | Internal domain |
-| \#INT_WES_AF| V |  | V | V | double? | Internal WES allele frequency |
-| \#INT_WGS_AF| V |  | V | V | double? | Internal WGS allele frequency |
-| \#IS_EXONS_SUFFIX| V |  | V | V | bool | Exons suffix status |
-| \#IS_EXONS_SUFIX|  |  |  | V |  |  |
-| \#IS_GENE_HAS_PARALOG| V |  | V | V | bool | Gene has paralog |
-| \#IS_GTN|  |  |  | V |  |  |
-| \#IS_IMPRINT_GENE| V |  | V | V | string | Imprinted gene status |
-| \#IS_LTN|  |  |  | V |  |  |
-| \#IS_MANE| V |  | V |  | bool | MANE transcript status |
-| \#IS_PAR_GENE|  |  |  | V |  |  |
-| \#IS_PSEUDO_GENE| V |  | V | V | bool | Has a related pseudogene (homology may drive read misalignment) |
-| \#IS_TRIO| V | V | V | V | bool | Trio status |
-| \#ISCOMPHET| V |  | V | V | bool | Compound HET |
-| \#ISTRIOCOMPHET|  |  |  | V |  |  |
-| \#JUNC_READ_COUNT|  | V | V | V | int? | Junction read count |
-| \#LAF_SNV_SAMPLES|  |  |  | V |  |  |
-| \#LAF_SV_SAMPLES|  |  |  | V |  |  |
-| \#LITVAR2| V |  | V | V | int? | LitVar2 count |
-| \#LOCAL_AF| V |  | V | V | float? | Local allele frequency |
-| \#LOCAL_EXAC_HEM|  |  |  | V |  |  |
-| \#LOCAL_EXAC_HET|  |  |  | V |  |  |
-| \#LOCAL_EXAC_HOM|  |  |  | V |  |  |
-| \#LOCAL_EXAC_TOTAL|  |  |  | V |  |  |
-| \#LOCAL_G|  |  |  | V |  |  |
-| \#LOCAL_HEM| V | V | V | V | int? | Local hemizygous count |
-| \#LOCAL_HET| V | V | V | V | int? | Local heterozygous count |
-| \#LOCAL_HOM| V | V | V | V | int? | Local homozygous count |
-| \#LOCAL_TAGS| V | V | V | V | string\[\] | Local variant tags |
-| \#LOCAL_TOTAL|  |  |  | V |  |  |
-| \#LOCAL_V| V | V | V | V | string\[\] | Local variant classifications (lowercase) |
-| \#LOEUF| V |  | V | V | double? | GnomAD v4 transcript loss-of-function constraint (LOEUF) |
-| \#LRT_PRED| V |  | V | V | string | LRT prediction |
-| \#LRT_SCORE| V |  | V | V | double? | LRT score |
-| \#LV2_CNT| V |  | V | V | int? | LV2 count |
-| \#LV2_SCORE| V |  | V | V | double? | LV2 score |
-| \#MANE| V |  | V | V | string | MANE status |
-| \#MATCHED_PHENO| V |  | V | V | string\[\] | Matched phenotypes |
-| \#MATCHED_PHENO_CNT| V |  | V | V | int | Matched phenotypes count |
-| \#MAX_AF| V | V | V | V | double? | Maximum allele frequency |
-| \#MAX_PHENO|  |  |  | V |  |  |
-| \#MAX_PHENO_PCT|  |  |  | V |  |  |
-| \#MM| V |  | V | V | int? | MM count |
-| \#MM_AF| V |  | V | V | double? | MM allele frequency |
-| \#MOTHER_AFF| V | V | V | V | string | Mother affected status |
-| \#MOTHER_GT| V | V | V | V | string | Mother genotype |
-| \#MUTATIONTASTER_PRED| V |  | V | V | string | MutationTaster prediction |
-| \#MUTATIONTASTER_SCORE| V |  | V | V | double? | MutationTaster score |
-| \#NOTES|  |  |  | V |  |  |
-| \#NUM_OF_EXONS| V |  | V | V | int? | Number of exons |
-| \#OMIM_GENE| V |  | V | V | bool | OMIM gene presence |
-| \#OMIM_GENE_ABBR| V |  | V | V | string\[\] | OMIM gene abbreviations |
-| \#PAF| V | V | V | V | double | Population allele frequency |
-| \#PATHOGENIC|  |  |  | V |  |  |
-| \#PHENO| V |  | V | V | double? | Phenotype score |
-| \#PHENO_PVALUE| V |  | V |  | double? | Phenotype p-value |
-| \#PHENOPCT|  |  |  | V |  |  |
-| \#PHYLOP| V |  | V | V | double? | PhyloP score |
-| \#PL_HET| V |  | V | V | int? | PL heterozygous |
-| \#PL_HOM_ALT| V |  | V | V | int? | PL homozygous alternate |
-| \#PL_HOM_REF| V |  | V | V | int? | PL homozygous reference |
-| \#PLI| V |  | V | V | double? | Probability of loss-of-function intolerance |
-| \#POS| V | V | V | V | int | Genomic position |
-| \#POS_END| V | V | V |  | int | End position on the chromosome |
-| \#PR|  | V | V | V | int? | Paired reads (PR) |
-| \#PR_ALT|  | V | V | V | int? | Paired reads supporting alternate |
-| \#PR_ALTPCT|  | V | V | V | double? | Percent of paired reads supporting alternate |
-| \#PR_REF|  | V | V | V | int? | Paired reads supporting reference |
-| \#PR_SR_ALTPCT|  | V | V | V | double? | Percent of split reads and paired reads supporting alternate |
-| \#QR_SCORE| V |  | V | V | double? | Quality ratio score |
-| \#REF| V | V | V | V | string | Reference allele |
-| \#REF_PAIR|  | V | V | V | int? | Reference paired reads |
-| \#REFSEQ| V |  | V | V | string | RefSeq transcript ID |
-| \#REFSEQEXT|  |  |  | V |  |  |
-| \#RELEVANCE|  |  |  | V |  |  |
-| \#REVEL_SCORE| V |  | V | V | double? | REVEL score |
-| \#RF_SCORE| V |  | V | V | double? | Random forest score |
-| \#RMSK| V |  | V | V | string | RepeatMasker annotation |
-| \#ROH_SCORE|  | V | V | V | double? | ROH score |
-| \#RS_NUMBER| V |  | V | V | string | dbSNP rs number |
-| \#SAIS| V |  | V | V | double? | SAIS score |
-| \#SEVERITY| V |  | V | V | int | Variant severity: 0 - low. 1 - med, 2 - high |
-| \#SIFT_SCORE| V |  | V | V | double? | SIFT score |
-| \#SNV_DEL_VARS|  |  |  | V |  |  |
-| \#SNV_LEN| V |  | V | V | int | SNV length |
-| \#SNV_VARS|  |  |  | V |  |  |
-| \#SPAN_FRAG_COUNT|  | V | V | V | int? | Spanning fragment count |
-| \#SPLICE_DISTAL| V |  | V | V | int? | Splice distal score |
-| \#SR|  | V | V | V | int? | Split reads (SR) |
-| \#SR_ALT|  | V | V | V | int? | Split reads supporting alternate |
-| \#SR_ALTPCT|  | V | V | V | double? | Percent of split reads supporting alternate |
-| \#SR_REF|  | V | V | V | int? | Split reads supporting reference |
-| \#SV_CHR_END|  | V | V | V | string | SV End chromosome |
-| \#SV_CHR_START|  |  |  | V |  |  |
-| \#SV_COPY_NUMBER|  | V | V | V | int? | Copy number for SV |
-| \#SV_CYTO_REGIONS|  | V | V | V | string\[\] | Cytogenetic regions for SV |
-| \#SV_DEL_VARS| V |  | V | V | int | Total number of deleterious SV variants |
-| \#SV_DGV_AF|  | V | V | V | double? | DGV allele frequency for SV |
-| \#SV_DGVG_AF|  | V | V | V | double? | DGVG allele frequency for SV |
-| \#SV_EFFECT|  | V | V | V | string | Structural variant effect |
-| \#SV_ENHANCERS|  | V | V | V | int | Number of enhancers in SV |
-| \#SV_EXONS|  | V | V | V | int? | Total number of coding exons in SV |
-| \#SV_EXONS_ALL|  | V | V | V | int? | Total number of exons in SV |
-| \#SV_GD_AF|  | V | V | V | double? | GD allele frequency for SV |
-| \#SV_GD4_AF|  | V | V | V | double? | GnomAD v4.1 SV allele frequency |
-| \#SV_GD4_AF_CB|  | V | V | V | double? | GnomAD v4.1 SV controls-and-biobanks allele frequency |
-| \#SV_GD4_AF_NN|  | V | V | V | double? | GnomAD v4.1 SV non-neuro allele frequency |
-| \#SV_GD4_ECNV_SF|  | V | V | V | double? | GnomAD v4.1 exome CNV sample frequency |
-| \#SV_GD4_ECNV_SF_NN|  | V | V | V | double? | GnomAD v4.1 exome CNV non-neuro sample frequency |
-| \#SV_GD4_ECNV_SF_NNC|  | V | V | V | double? | GnomAD v4.1 exome CNV non-neuro-controls sample frequency |
-| \#SV_GENE_MAP|  | V | V | V | HashSet\<string\> | Gene map for SV |
-| \#SV_GENE_REGION_EXON|  | V | V | V | bool | Indicates an exon gene region for SV |
-| \#SV_GENE_REGION_INTERGENIC|  | V | V | V | bool | Indicates an intergenic gene region for SV |
-| \#SV_GENE_REGION_INTRON|  | V | V | V | bool | Indicates an intron gene region for SV |
-| \#SV_GENE_REGION_UTR3|  | V | V | V | bool | Indicates a UTR3 gene region for SV |
-| \#SV_GENE_REGION_UTR5|  | V | V | V | bool | Indicates a UTR5 gene region for SV |
-| \#SV_GENES|  | V | V | V | int | Number of genes in SV |
-| \#SV_GNE_AF|  | V | V | V | double? | gnomAD exomes allele frequency for SV |
-| \#SV_GNG_AF|  | V | V | V | double? | gnomAD genomes allele frequency for SV |
-| \#SV_LEN|  | V | V | V | int? | Structural variant length |
-| \#SV_LV|  | V | V | V | int? | Local LV for SV |
-| \#SV_MAX_PHENO_PCT|  |  |  | V |  |  |
-| \#SV_MAX_PHENO_SCORE|  | V | V | V | double? | Maximum phenotype score for SV |
-| \#SV_OMIM_GENE_ABBR|  |  |  | V |  |  |
-| \#SV_POS_END|  | V | V | V | int | SV End position on the chromosome |
-| \#SV_POS_START|  | V | V | V | int | SV Start position on the chromosome |
-| \#SV_REPEAT_CAT|  | V | V | V | string | Repeat category for SV |
-| \#SV_REPEAT_UNIT|  | V | V | V | string | Repeat unit for SV |
-| \#SV_REPEAT_VAL|  | V | V | V | string | Repeat value for SV |
-| \#SV_RMSK_PERCENT|  | V | V | V | double? | RepeatMasker percent for SV |
-| \#SV_SCORE|  | V | V | V | double? | Structural variant score |
-| \#SV_VARS|  |  |  | V |  |  |
-| \#T_CODING_EXON|  | V | V | V | int? | Total number of coding exons in SV |
-| \#T_NON_CODING_EXON|  | V | V | V | int? | Total number of non-coding exons in SV |
-| \#ULTIMA_REF|  | V | V | V | int? | Reference reads mapping across the breakend (REF READS) |
-| \#UNION_FLT| V |  | V | V | string\[\] | Union filter |
-| \#UNIPROT_ACC| V |  | V | V | string | UniProt accession |
-| \#VF|  | V | V | V | int? | Variant-supporting fragments |
-| \#ZSCORE| V |  | V | V | double? | GnomAD v4 transcript missense Z-score |
+| #1000GP1_AF| V |  | V | V | double? | 1000 Genomes Project allele frequency |
+| #AA| V |  | V | V | string | Amino acid change |
+| #ACMG| V | V | V | V | string | ACMG clinical significance |
+| #ACMG_DOM_LEVEL|  |  |  | V |  |  |
+| #ACMG_REC_DOM_LEVEL|  |  |  | V |  |  |
+| #ACMG_REC_LEVEL|  |  |  | V |  |  |
+| #ACMGLEVEL| V | V | V | V | int | ACMG clinical significance level |
+| #AD|  | V | V | V | int? | Allelic depth |
+| #AD_1|  | V | V | V | int? | Allelic depth for allele 1 |
+| #AD_2|  | V | V | V | int? | Allelic depth for allele 2 |
+| #ADA_SCORE| V |  | V | V | double? | ADA score |
+| #ALT| V | V | V | V | string | Alternate allele |
+| #ALT_PERCENT| V | V | V | V | double? | Alternate allele percentage |
+| #AM_CLASS| V |  | V | V | string | AM class |
+| #AM_SCORE| V |  | V | V | double? | AM score |
+| #AMP_SCORE|  |  |  | V |  |  |
+| #BAYESDEL| V |  | V | V | double? | BayesDel score |
+| #BVF|  | V | V | V | int? | Breakend-supporting fragments |
+| #CADD_PHRED| V |  | V | V | double? | CADD phred score |
+| #CADD_RAW| V |  | V | V | double? | CADD raw score |
+| #CAMO|  | V | V | V | double? | CAMO score |
+| #CHR| V | V | V | V | string | Chromosome |
+| #CHRPOS| V | V | V | V | string | Chromosome and position as string |
+| #CIVIC| V |  | V | V | string | CIVIC ID |
+| #CLIN_GEN_HAPLO|  | V | V | V | int? | ClinGen haploinsufficiency score |
+| #CLIN_GEN_TRIPLO|  | V | V | V | int? | ClinGen triplosensitivity score |
+| #CODON| V |  | V | V | string | Codon change |
+| #COLOR_AF| V | V | V | V | double? | CoLoRS allele frequency |
+| #COLOR_HEMI| V | V | V | V | int? | CoLoRS hemizygous count |
+| #COLOR_HET| V | V | V | V | int? | CoLoRS heterozygous count |
+| #COLOR_HOM| V | V | V | V | int? | CoLoRS homozygous count |
+| #COSM| V |  | V | V | string | COSMIC ID |
+| #COVERAGE|  | V | V | V | int? | Total coverage |
+| #CV_CLINSIG| V | V | V | V | string | ClinVar clinical significance |
+| #CV_CLINSIG_VALS| V | V | V | V | string\[\] | ClinVar clinical significance values (lowecase) |
+| #CV_INDIRECT_VALS| V |  | V | V | string\[\] | ClinVar indirect values |
+| #CV_MAX_VAL| V | V | V | V | int | ClinVar max value |
+| #CV_RS| V |  | V | V | string | ClinVar rs number |
+| #CVR_AF| V |  | V | V | double? | CVR allele frequency |
+| #DARK|  | V | V | V | double? | DARK score |
+| #DBGMAF| V |  | V | V | double? | dbGMAF allele frequency |
+| #DBVER| V |  | V | V | string | Database version |
+| #DEPTH| V | V | V | V | int? | Read depth |
+| #DP2_ALT| V | V | V | V | int? | Alternate reads (DP2) |
+| #DP2_REF| V | V | V | V | int? | Reference reads (DP2) |
+| #DP4_ALT_M| V |  | V | V | int? | Reverse alternate reads |
+| #DP4_ALT_P| V |  | V | V | int? | Forward alternate reads |
+| #DP4_REF_M| V |  | V | V | int? | Reverse reference reads |
+| #DP4_REF_P| V |  | V | V | int? | Forward reference reads |
+| #DR|  | V | V | V | int? | Reference read depth |
+| #DV|  | V | V | V | int? | Variant read depth |
+| #EFFECT| V |  | V | V | string | Variant effect |
+| #ESP6500_AA_AF| V |  | V | V | double? | ESP6500 African American allele frequency |
+| #ESP6500_EA_AF| V |  | V | V | double? | ESP6500 European American allele frequency |
+| #EXON| V |  | V | V | int? | Exon number |
+| #FAST_TRACK_CLASSIFICATION|  |  |  | V |  |  |
+| #FAST_TRACK_CLINICAL|  |  |  | V |  |  |
+| #FAST_TRACK_IMPACT|  |  |  | V |  |  |
+| #FAST_TRACK_POPULATION|  |  |  | V |  |  |
+| #FAST_TRACK_QUALITY|  |  |  | V |  |  |
+| #FATHER_AFF| V | V | V | V | string | Father affected status |
+| #FATHER_GT| V | V | V | V | string | Father genotype |
+| #FFPM|  | V | V | V | double? | FFPM score |
+| #FILTER| V | V | V | V | string | VCF filter status |
+| #GENE| V |  | V | V | bool | Gene presence |
+| #GENE_RECORDS_COUNT| V |  | V | V | int | Gene records count |
+| #GENES_RECORDS_COUNT|  |  |  | V |  |  |
+| #GERP_NR| V |  | V | V | double? | GERP neutral rate |
+| #GERP_RS| V |  | V | V | double? | GERP rejected substitutions |
+| #GN4_HEMI_TOTAL| V |  | V | V | int? | GnomAD v4 total hemizygotes |
+| #GN4_HET_TOTAL| V |  | V | V | int? | GnomAD v4 total heterozygotes |
+| #GN4_HOM_TOTAL| V |  | V | V | int? | GnomAD v4 total homozygotes |
+| #GN4_UNION_FLT| V |  | V | V | string\[\] | GnomAD v4 union filter |
+| #GN4E_AC| V |  | V | V | int? | GnomAD v4 exome allele count |
+| #GN4E_AF| V |  | V | V | double? | GnomAD v4 exome allele frequency |
+| #GN4E_AN| V |  | V | V | int? | GnomAD v4 exome allele number |
+| #GN4E_FLT| V |  | V | V | string | GnomAD v4 exome filter |
+| #GN4E_HEMI| V |  | V | V | int? | GnomAD v4 exome hemizygous count |
+| #GN4E_HET| V |  | V | V | int? | GnomAD v4 exome heterozygous count |
+| #GN4E_HOM| V |  | V | V | int? | GnomAD v4 exome homozygous count |
+| #GN4E_NUK_AC| V |  | V | V | int? | GnomAD v4 exome non-UKB allele count |
+| #GN4E_NUK_AF| V |  | V | V | double? | GnomAD v4 exome non-UKB allele frequency |
+| #GN4E_NUK_AN| V |  | V | V | int? | GnomAD v4 exome non-UKB allele number |
+| #GN4E_NUK_HEMI| V |  | V | V | int? | GnomAD v4 exome non-UKB hemizygous count |
+| #GN4E_NUK_HET| V |  | V | V | int? | GnomAD v4 exome non-UKB heterozygous count |
+| #GN4E_NUK_HOM| V |  | V | V | int? | GnomAD v4 exome non-UKB homozygous count |
+| #GN4G_AC| V |  | V | V | int? | GnomAD v4 genome allele count |
+| #GN4G_AF| V |  | V | V | double? | GnomAD v4 genome allele frequency |
+| #GN4G_AN| V |  | V | V | int? | GnomAD v4 genome allele number |
+| #GN4G_FLT| V |  | V | V | string | GnomAD v4 genome filter |
+| #GN4G_HEMI| V |  | V | V | int? | GnomAD v4 genome hemizygous count |
+| #GN4G_HET| V |  | V | V | int? | GnomAD v4 genome heterozygous count |
+| #GN4G_HOM| V |  | V | V | int? | GnomAD v4 genome homozygous count |
+| #GN4T_PLI| V |  | V | V | double? | GnomAD v4 transcript PLI |
+| #GNE_AC_HET| V |  | V | V | int? | GnomAD exome heterozygous count |
+| #GNE_AC_HOM| V |  | V | V | int? | GnomAD exome homozygous count |
+| #GNE_AF| V |  | V | V | double? | GnomAD exome allele frequency |
+| #GNE_AF_AFR|  |  |  | V |  |  |
+| #GNE_AF_AMR|  |  |  | V |  |  |
+| #GNE_AF_ASJ|  |  |  | V |  |  |
+| #GNE_AF_CTRL|  |  |  | V |  |  |
+| #GNE_AF_EAS|  |  |  | V |  |  |
+| #GNE_AF_FIN|  |  |  | V |  |  |
+| #GNE_AF_NFE|  |  |  | V |  |  |
+| #GNE_AF_OTH|  |  |  | V |  |  |
+| #GNE_AF_SAS|  |  |  | V |  |  |
+| #GNE_AN_ADJ| V |  | V | V | int? | GnomAD exome adjusted allele number |
+| #GNE_AN_AFR| V |  | V | V | int? | GnomAD exome AFR allele number |
+| #GNE_AN_AMR| V |  | V | V | int? | GnomAD exome AMR allele number |
+| #GNE_AN_ASJ| V |  | V | V | int? | GnomAD exome ASJ allele number |
+| #GNE_AN_CTRL| V |  | V | V | int? | GnomAD exome control allele number |
+| #GNE_AN_EAS| V |  | V | V | int? | GnomAD exome EAS allele number |
+| #GNE_AN_FIN| V |  | V | V | int? | GnomAD exome FIN allele number |
+| #GNE_AN_NFE| V |  | V | V | int? | GnomAD exome NFE allele number |
+| #GNE_AN_OTH| V |  | V | V | int? | GnomAD exome OTH allele number |
+| #GNE_AN_SAS| V |  | V | V | int? | GnomAD exome SAS allele number |
+| #GNE_FLT| V |  | V | V | string | GnomAD exome filter |
+| #GNE_HEMI| V |  | V | V | int? | GnomAD exome hemizygous count |
+| #GNE_HEMI_AFR| V |  | V | V | int? | GnomAD exome AFR hemizygous count |
+| #GNE_HEMI_AMR| V |  | V | V | int? | GnomAD exome AMR hemizygous count |
+| #GNE_HEMI_ASJ| V |  | V | V | int? | GnomAD exome ASJ hemizygous count |
+| #GNE_HEMI_CTRL| V |  | V | V | int? | GnomAD exome control hemizygous count |
+| #GNE_HEMI_EAS| V |  | V | V | int? | GnomAD exome EAS hemizygous count |
+| #GNE_HEMI_FIN| V |  | V | V | int? | GnomAD exome FIN hemizygous count |
+| #GNE_HEMI_NFE| V |  | V | V | int? | GnomAD exome NFE hemizygous count |
+| #GNE_HEMI_OTH| V |  | V | V | int? | GnomAD exome OTH hemizygous count |
+| #GNE_HEMI_SAS| V |  | V | V | int? | GnomAD exome SAS hemizygous count |
+| #GNE_HET_AFR| V |  | V | V | int? | GnomAD exome AFR heterozygous count |
+| #GNE_HET_AMR| V |  | V | V | int? | GnomAD exome AMR heterozygous count |
+| #GNE_HET_ASJ| V |  | V | V | int? | GnomAD exome ASJ heterozygous count |
+| #GNE_HET_CTRL| V |  | V | V | int? | GnomAD exome control heterozygous count |
+| #GNE_HET_EAS| V |  | V | V | int? | GnomAD exome EAS heterozygous count |
+| #GNE_HET_FIN| V |  | V | V | int? | GnomAD exome FIN heterozygous count |
+| #GNE_HET_NFE| V |  | V | V | int? | GnomAD exome NFE heterozygous count |
+| #GNE_HET_OTH| V |  | V | V | int? | GnomAD exome OTH heterozygous count |
+| #GNE_HET_SAS| V |  | V | V | int? | GnomAD exome SAS heterozygous count |
+| #GNE_HOM_AFR| V |  | V | V | int? | GnomAD exome AFR homozygous count |
+| #GNE_HOM_AMR| V |  | V | V | int? | GnomAD exome AMR homozygous count |
+| #GNE_HOM_ASJ| V |  | V | V | int? | GnomAD exome ASJ homozygous count |
+| #GNE_HOM_CTRL| V |  | V | V | int? | GnomAD exome control homozygous count |
+| #GNE_HOM_EAS| V |  | V | V | int? | GnomAD exome EAS homozygous count |
+| #GNE_HOM_FIN| V |  | V | V | int? | GnomAD exome FIN homozygous count |
+| #GNE_HOM_NFE| V |  | V | V | int? | GnomAD exome NFE homozygous count |
+| #GNE_HOM_OTH| V |  | V | V | int? | GnomAD exome OTH homozygous count |
+| #GNE_HOM_SAS| V |  | V | V | int? | GnomAD exome SAS homozygous count |
+| #GNG_AC_HET| V |  | V | V | int? | GnomAD genome heterozygous count |
+| #GNG_AC_HOM| V |  | V | V | int? | GnomAD genome homozygous count |
+| #GNG_AF| V |  | V | V | double? | GnomAD genome allele frequency |
+| #GNG_AF_AFR| V |  | V | V | int? | GnomAD genome AFR allele frequency |
+| #GNG_AF_AMR| V |  | V | V | int? | GnomAD genome AMR allele frequency |
+| #GNG_AF_ASJ| V |  | V | V | int? | GnomAD genome ASJ allele frequency |
+| #GNG_AF_CTRL| V |  | V | V | int? | GnomAD genome control allele frequency |
+| #GNG_AF_EAS| V |  | V | V | int? | GnomAD genome EAS allele frequency |
+| #GNG_AF_FIN| V |  | V | V | int? | GnomAD genome FIN allele frequency |
+| #GNG_AF_NFE| V |  | V | V | int? | GnomAD genome NFE allele frequency |
+| #GNG_AF_OTH| V |  | V | V | int? | GnomAD genome OTH allele frequency |
+| #GNG_AF_SAS| V |  | V | V | int? | GnomAD genome SAS allele frequency |
+| #GNG_AN_ADJ| V |  | V | V | int? | GnomAD genome adjusted allele number |
+| #GNG_AN_AFR| V |  | V | V | int? | GnomAD genome AFR allele number |
+| #GNG_AN_AMR| V |  | V | V | int? | GnomAD genome AMR allele number |
+| #GNG_AN_ASJ| V |  | V | V | int? | GnomAD genome ASJ allele number |
+| #GNG_AN_CTRL| V |  | V | V | int? | GnomAD genome control allele number |
+| #GNG_AN_EAS| V |  | V | V | int? | GnomAD genome EAS allele number |
+| #GNG_AN_FIN| V |  | V | V | int? | GnomAD genome FIN allele number |
+| #GNG_AN_NFE| V |  | V | V | int? | GnomAD genome NFE allele number |
+| #GNG_AN_OTH| V |  | V | V | int? | GnomAD genome OTH allele number |
+| #GNG_AN_SAS| V |  | V | V | int? | GnomAD genome SAS allele number |
+| #GNG_FLT| V |  | V | V | string | GnomAD genome filter |
+| #GNG_HEMI| V |  | V | V | int? | GnomAD genome hemizygous count |
+| #GNG_HEMI_AFR| V |  | V | V | int? | GnomAD genome AFR hemizygous count |
+| #GNG_HEMI_AMR| V |  | V | V | int? | GnomAD genome AMR hemizygous count |
+| #GNG_HEMI_ASJ| V |  | V | V | int? | GnomAD genome ASJ hemizygous count |
+| #GNG_HEMI_CTRL| V |  | V | V | int? | GnomAD genome control hemizygous count |
+| #GNG_HEMI_EAS| V |  | V | V | int? | GnomAD genome EAS hemizygous count |
+| #GNG_HEMI_FIN| V |  | V | V | int? | GnomAD genome FIN hemizygous count |
+| #GNG_HEMI_NFE| V |  | V | V | int? | GnomAD genome NFE hemizygous count |
+| #GNG_HEMI_OTH| V |  | V | V | int? | GnomAD genome OTH hemizygous count |
+| #GNG_HEMI_SAS| V |  | V | V | int? | GnomAD genome SAS hemizygous count |
+| #GNG_HET_AFR| V |  | V | V | int? | GnomAD genome AFR heterozygous count |
+| #GNG_HET_AMR| V |  | V | V | int? | GnomAD genome AMR heterozygous count |
+| #GNG_HET_ASJ| V |  | V | V | int? | GnomAD genome ASJ heterozygous count |
+| #GNG_HET_CTRL| V |  | V | V | int? | GnomAD genome control heterozygous count |
+| #GNG_HET_EAS| V |  | V | V | int? | GnomAD genome EAS heterozygous count |
+| #GNG_HET_FIN| V |  | V | V | int? | GnomAD genome FIN heterozygous count |
+| #GNG_HET_NFE| V |  | V | V | int? | GnomAD genome NFE heterozygous count |
+| #GNG_HET_OTH| V |  | V | V | int? | GnomAD genome OTH heterozygous count |
+| #GNG_HET_SAS| V |  | V | V | int? | GnomAD genome SAS heterozygous count |
+| #GNG_HOM_AFR| V |  | V | V | int? | GnomAD genome AFR homozygous count |
+| #GNG_HOM_AMR| V |  | V | V | int? | GnomAD genome AMR homozygous count |
+| #GNG_HOM_ASJ| V |  | V | V | int? | GnomAD genome ASJ homozygous count |
+| #GNG_HOM_CTRL| V |  | V | V | int? | GnomAD genome control homozygous count |
+| #GNG_HOM_EAS| V |  | V | V | int? | GnomAD genome EAS homozygous count |
+| #GNG_HOM_FIN| V |  | V | V | int? | GnomAD genome FIN homozygous count |
+| #GNG_HOM_NFE| V |  | V | V | int? | GnomAD genome NFE homozygous count |
+| #GNG_HOM_OTH| V |  | V | V | int? | GnomAD genome OTH homozygous count |
+| #GNG_HOM_SAS| V |  | V | V | int? | GnomAD genome SAS homozygous count |
+| #GQ| V |  | V | V | int? | Genotype quality |
+| #GT| V | V | V | V | string | Genotype |
+| #GXAI_SCORE|  |  |  | V |  |  |
+| #HAS_CLINGEN_CRITERIA| V |  | V | V | bool | Indicates that this gene has ClinGen Expert Panel specifications for the ACMG/AMP variant interpretation guidelines. |
+| #HEMI_TOTAL| V |  | V | V | int? | Total hemizygotes |
+| #HET_TOTAL| V |  | V | V | int? | Total heterozygotes |
+| #HGVSC| V |  | V | V | string | HGVS coding |
+| #HGVSP| V |  | V | V | string | HGVS protein |
+| #HOM_TOTAL| V |  | V | V | int? | Total homozygotes |
+| #IMPACT| V |  | V | V | string | Variant effect impact |
+| #IMPRINT_GENE_EXPRESSED_ALLELE| V |  | V | V | string | Imprinted gene expressed allele |
+| #IMPRINT_GENE_STATUS| V |  | V | V | string | Imprinted gene status detail |
+| #INT_DOMAIN| V |  | V | V | string | Internal domain |
+| #INT_WES_AF| V |  | V | V | double? | Internal WES allele frequency |
+| #INT_WGS_AF| V |  | V | V | double? | Internal WGS allele frequency |
+| #IS_EXONS_SUFFIX| V |  | V | V | bool | Exons suffix status |
+| #IS_EXONS_SUFIX|  |  |  | V |  |  |
+| #IS_GENE_HAS_PARALOG| V |  | V | V | bool | Gene has paralog |
+| #IS_GTN|  |  |  | V |  |  |
+| #IS_IMPRINT_GENE| V |  | V | V | string | Imprinted gene status |
+| #IS_LTN|  |  |  | V |  |  |
+| #IS_MANE| V |  | V |  | bool | MANE transcript status |
+| #IS_PAR_GENE|  |  |  | V |  |  |
+| #IS_PSEUDO_GENE| V |  | V | V | bool | Has a related pseudogene (homology may drive read misalignment) |
+| #IS_TRIO| V | V | V | V | bool | Trio status |
+| #ISCOMPHET| V |  | V | V | bool | Compound HET |
+| #ISTRIOCOMPHET|  |  |  | V |  |  |
+| #JUNC_READ_COUNT|  | V | V | V | int? | Junction read count |
+| #LAF_SNV_SAMPLES|  |  |  | V |  |  |
+| #LAF_SV_SAMPLES|  |  |  | V |  |  |
+| #LITVAR2| V |  | V | V | int? | LitVar2 count |
+| #LOCAL_AF| V |  | V | V | float? | Local allele frequency |
+| #LOCAL_EXAC_HEM|  |  |  | V |  |  |
+| #LOCAL_EXAC_HET|  |  |  | V |  |  |
+| #LOCAL_EXAC_HOM|  |  |  | V |  |  |
+| #LOCAL_EXAC_TOTAL|  |  |  | V |  |  |
+| #LOCAL_G|  |  |  | V |  |  |
+| #LOCAL_HEM| V | V | V | V | int? | Local hemizygous count |
+| #LOCAL_HET| V | V | V | V | int? | Local heterozygous count |
+| #LOCAL_HOM| V | V | V | V | int? | Local homozygous count |
+| #LOCAL_TAGS| V | V | V | V | string\[\] | Local variant tags |
+| #LOCAL_TOTAL|  |  |  | V |  |  |
+| #LOCAL_V| V | V | V | V | string\[\] | Local variant classifications (lowercase) |
+| #LOEUF| V |  | V | V | double? | GnomAD v4 transcript loss-of-function constraint (LOEUF) |
+| #LRT_PRED| V |  | V | V | string | LRT prediction |
+| #LRT_SCORE| V |  | V | V | double? | LRT score |
+| #LV2_CNT| V |  | V | V | int? | LV2 count |
+| #LV2_SCORE| V |  | V | V | double? | LV2 score |
+| #MANE| V |  | V | V | string | MANE status |
+| #MATCHED_PHENO| V |  | V | V | string\[\] | Matched phenotypes |
+| #MATCHED_PHENO_CNT| V |  | V | V | int | Matched phenotypes count |
+| #MAX_AF| V | V | V | V | double? | Maximum allele frequency |
+| #MAX_PHENO|  |  |  | V |  |  |
+| #MAX_PHENO_PCT|  |  |  | V |  |  |
+| #MM| V |  | V | V | int? | MM count |
+| #MM_AF| V |  | V | V | double? | MM allele frequency |
+| #MOTHER_AFF| V | V | V | V | string | Mother affected status |
+| #MOTHER_GT| V | V | V | V | string | Mother genotype |
+| #MUTATIONTASTER_PRED| V |  | V | V | string | MutationTaster prediction |
+| #MUTATIONTASTER_SCORE| V |  | V | V | double? | MutationTaster score |
+| #NOTES|  |  |  | V |  |  |
+| #NUM_OF_EXONS| V |  | V | V | int? | Number of exons |
+| #OMIM_GENE| V |  | V | V | bool | OMIM gene presence |
+| #OMIM_GENE_ABBR| V |  | V | V | string\[\] | OMIM gene abbreviations |
+| #PAF| V | V | V | V | double | Population allele frequency |
+| #PATHOGENIC|  |  |  | V |  |  |
+| #PHENO| V |  | V | V | double? | Phenotype score |
+| #PHENO_PVALUE| V |  | V |  | double? | Phenotype p-value |
+| #PHENOPCT|  |  |  | V |  |  |
+| #PHYLOP| V |  | V | V | double? | PhyloP score |
+| #PL_HET| V |  | V | V | int? | PL heterozygous |
+| #PL_HOM_ALT| V |  | V | V | int? | PL homozygous alternate |
+| #PL_HOM_REF| V |  | V | V | int? | PL homozygous reference |
+| #PLI| V |  | V | V | double? | Probability of loss-of-function intolerance |
+| #POS| V | V | V | V | int | Genomic position |
+| #POS_END| V | V | V |  | int | End position on the chromosome |
+| #PR|  | V | V | V | int? | Paired reads (PR) |
+| #PR_ALT|  | V | V | V | int? | Paired reads supporting alternate |
+| #PR_ALTPCT|  | V | V | V | double? | Percent of paired reads supporting alternate |
+| #PR_REF|  | V | V | V | int? | Paired reads supporting reference |
+| #PR_SR_ALTPCT|  | V | V | V | double? | Percent of split reads and paired reads supporting alternate |
+| #QR_SCORE| V |  | V | V | double? | Quality ratio score |
+| #REF| V | V | V | V | string | Reference allele |
+| #REF_PAIR|  | V | V | V | int? | Reference paired reads |
+| #REFSEQ| V |  | V | V | string | RefSeq transcript ID |
+| #REFSEQEXT|  |  |  | V |  |  |
+| #RELEVANCE|  |  |  | V |  |  |
+| #REVEL_SCORE| V |  | V | V | double? | REVEL score |
+| #RF_SCORE| V |  | V | V | double? | Random forest score |
+| #RMSK| V |  | V | V | string | RepeatMasker annotation |
+| #ROH_SCORE|  | V | V | V | double? | ROH score |
+| #RS_NUMBER| V |  | V | V | string | dbSNP rs number |
+| #SAIS| V |  | V | V | double? | SAIS score |
+| #SEVERITY| V |  | V | V | int | Variant severity: 0 - low. 1 - med, 2 - high |
+| #SIFT_SCORE| V |  | V | V | double? | SIFT score |
+| #SNV_DEL_VARS|  |  |  | V |  |  |
+| #SNV_LEN| V |  | V | V | int | SNV length |
+| #SNV_VARS|  |  |  | V |  |  |
+| #SPAN_FRAG_COUNT|  | V | V | V | int? | Spanning fragment count |
+| #SPLICE_DISTAL| V |  | V | V | int? | Splice distal score |
+| #SR|  | V | V | V | int? | Split reads (SR) |
+| #SR_ALT|  | V | V | V | int? | Split reads supporting alternate |
+| #SR_ALTPCT|  | V | V | V | double? | Percent of split reads supporting alternate |
+| #SR_REF|  | V | V | V | int? | Split reads supporting reference |
+| #SV_CHR_END|  | V | V | V | string | SV End chromosome |
+| #SV_CHR_START|  |  |  | V |  |  |
+| #SV_COPY_NUMBER|  | V | V | V | int? | Copy number for SV |
+| #SV_CYTO_REGIONS|  | V | V | V | string\[\] | Cytogenetic regions for SV |
+| #SV_DEL_VARS| V |  | V | V | int | Total number of deleterious SV variants |
+| #SV_DGV_AF|  | V | V | V | double? | DGV allele frequency for SV |
+| #SV_DGVG_AF|  | V | V | V | double? | DGVG allele frequency for SV |
+| #SV_EFFECT|  | V | V | V | string | Structural variant effect |
+| #SV_ENHANCERS|  | V | V | V | int | Number of enhancers in SV |
+| #SV_EXONS|  | V | V | V | int? | Total number of coding exons in SV |
+| #SV_EXONS_ALL|  | V | V | V | int? | Total number of exons in SV |
+| #SV_GD_AF|  | V | V | V | double? | GD allele frequency for SV |
+| #SV_GD4_AF|  | V | V | V | double? | GnomAD v4.1 SV allele frequency |
+| #SV_GD4_AF_CB|  | V | V | V | double? | GnomAD v4.1 SV controls-and-biobanks allele frequency |
+| #SV_GD4_AF_NN|  | V | V | V | double? | GnomAD v4.1 SV non-neuro allele frequency |
+| #SV_GD4_ECNV_SF|  | V | V | V | double? | GnomAD v4.1 exome CNV sample frequency |
+| #SV_GD4_ECNV_SF_NN|  | V | V | V | double? | GnomAD v4.1 exome CNV non-neuro sample frequency |
+| #SV_GD4_ECNV_SF_NNC|  | V | V | V | double? | GnomAD v4.1 exome CNV non-neuro-controls sample frequency |
+| #SV_GENE_MAP|  | V | V | V | HashSet\<string\> | Gene map for SV |
+| #SV_GENE_REGION_EXON|  | V | V | V | bool | Indicates an exon gene region for SV |
+| #SV_GENE_REGION_INTERGENIC|  | V | V | V | bool | Indicates an intergenic gene region for SV |
+| #SV_GENE_REGION_INTRON|  | V | V | V | bool | Indicates an intron gene region for SV |
+| #SV_GENE_REGION_UTR3|  | V | V | V | bool | Indicates a UTR3 gene region for SV |
+| #SV_GENE_REGION_UTR5|  | V | V | V | bool | Indicates a UTR5 gene region for SV |
+| #SV_GENES|  | V | V | V | int | Number of genes in SV |
+| #SV_GNE_AF|  | V | V | V | double? | gnomAD exomes allele frequency for SV |
+| #SV_GNG_AF|  | V | V | V | double? | gnomAD genomes allele frequency for SV |
+| #SV_LEN|  | V | V | V | int? | Structural variant length |
+| #SV_LV|  | V | V | V | int? | Local LV for SV |
+| #SV_MAX_PHENO_PCT|  |  |  | V |  |  |
+| #SV_MAX_PHENO_SCORE|  | V | V | V | double? | Maximum phenotype score for SV |
+| #SV_OMIM_GENE_ABBR|  |  |  | V |  |  |
+| #SV_POS_END|  | V | V | V | int | SV End position on the chromosome |
+| #SV_POS_START|  | V | V | V | int | SV Start position on the chromosome |
+| #SV_REPEAT_CAT|  | V | V | V | string | Repeat category for SV |
+| #SV_REPEAT_UNIT|  | V | V | V | string | Repeat unit for SV |
+| #SV_REPEAT_VAL|  | V | V | V | string | Repeat value for SV |
+| #SV_RMSK_PERCENT|  | V | V | V | double? | RepeatMasker percent for SV |
+| #SV_SCORE|  | V | V | V | double? | Structural variant score |
+| #SV_VARS|  |  |  | V |  |  |
+| #T_CODING_EXON|  | V | V | V | int? | Total number of coding exons in SV |
+| #T_NON_CODING_EXON|  | V | V | V | int? | Total number of non-coding exons in SV |
+| #ULTIMA_REF|  | V | V | V | int? | Reference reads mapping across the breakend (REF READS) |
+| #UNION_FLT| V |  | V | V | string\[\] | Union filter |
+| #UNIPROT_ACC| V |  | V | V | string | UniProt accession |
+| #VF|  | V | V | V | int? | Variant-supporting fragments |
+| #ZSCORE| V |  | V | V | double? | GnomAD v4 transcript missense Z-score |
 
 ## Counts
 
